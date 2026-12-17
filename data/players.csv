@@ -1,0 +1,563 @@
+player_id,name,sub_position,age
+3333,James Milner,Central Midfield,39
+14086,Ashley Young,Right-Back,39
+16306,Casemiro,Defensive Midfield,33
+29692,Lukasz Fabianski,Goalkeeper,40
+42412,Jonny Evans,Centre-Back,37
+43530,Adam Lallana,Attacking Midfield,37
+51471,Mateo Kovacic,Central Midfield,31
+52570,Fraser Forster,Goalkeeper,37
+52769,Willian,Left Winger,36
+53622,İlkay Gündoğan,Central Midfield,34
+61841,Adam Smith,Right-Back,34
+67063,Danny Welbeck,Centre-Forward,34
+68390,Séamus Coleman,Right-Back,36
+69633,Christian Eriksen,Attacking Midfield,33
+72476,Bernd Leno,Goalkeeper,33
+73564,Jason Steele,Goalkeeper,34
+74230,Pablo Sarabia,Attacking Midfield,33
+74810,Ben Mee,Centre-Back,35
+74960,Martin Dúbravka,Goalkeeper,36
+75458,Robin Olsen,Goalkeeper,35
+75489,Niclas Füllkrug,Centre-Forward,32
+85177,Nathaniel Clyne,Right-Back,34
+85941,Stefan Ortega,Goalkeeper,32
+88755,Kevin De Bruyne,Attacking Midfield,34
+91845,Heung-min Son,Left Winger,32
+92571,Aaron Cresswell,Left-Back,35
+92572,Joel Ward,Right-Back,35
+95424,Kyle Walker,Right-Back,35
+95810,Kieran Trippier,Right-Back,34
+95976,Alex McCarthy,Goalkeeper,35
+99331,Jannik Vestergaard,Centre-Back,32
+102017,Jorginho,Defensive Midfield,33
+104124,Michail Antonio,Centre-Forward,35
+105470,Alisson,Goalkeeper,32
+108354,Jordan Ayew,Centre-Forward,33
+108725,Chris Wood,Centre-Forward,33
+110864,Sam Johnstone,Goalkeeper,32
+111195,Joël Veltman,Right-Back,33
+111819,Neto,Goalkeeper,35
+111873,Emiliano Martínez,Goalkeeper,32
+118534,Michael Keane,Centre-Back,32
+120629,Alphonse Areola,Goalkeeper,32
+121477,Craig Dawson,Centre-Back,35
+123275,Tom Cairney,Central Midfield,34
+123551,Sam Morsy,Central Midfield,33
+123682,Callum Wilson,Centre-Forward,33
+125714,Mark Flekken,Goalkeeper,32
+126664,Lucas Digne,Left-Back,31
+126665,Idrissa Gueye,Defensive Midfield,35
+127187,Abdoulaye Doucouré,Attacking Midfield,32
+127202,Matz Sels,Goalkeeper,33
+128901,Conor Coady,Centre-Back,32
+130164,Jordan Pickford,Goalkeeper,31
+131978,Ross Barkley,Central Midfield,31
+134270,Dan Burn,Centre-Back,33
+134294,Danny Ings,Centre-Forward,32
+134425,Raheem Sterling,Right Winger,30
+135343,Fabian Schär,Centre-Back,33
+136401,Daniel Bentley,Goalkeeper,31
+139208,Virgil van Dijk,Centre-Back,33
+142310,Willy Boly,Centre-Back,34
+144028,Leandro Trossard,Left Winger,30
+146310,Wataru Endo,Defensive Midfield,32
+146509,Conor Townsend,Left-Back,32
+146795,Ryan Fraser,Left Winger,31
+148153,Lewis Dunk,Centre-Back,33
+148367,Christian Nørgaard,Defensive Midfield,31
+148455,Mohamed Salah,Right Winger,33
+157506,Jeffrey Schlupp,Left Midfield,32
+157672,Vladimír Coufal,Right-Back,32
+163744,Jack Stephens,Centre-Back,31
+170527,Timo Werner,Centre-Forward,29
+170934,Mario Lemina,Defensive Midfield,31
+171679,Matt Doherty,Right-Back,33
+173504,James Tarkowski,Centre-Back,32
+177476,Nathan Aké,Centre-Back,30
+177907,Harry Maguire,Centre-Back,32
+181579,James Ward-Prowse,Central Midfield,30
+181687,Massimo Luongo,Central Midfield,32
+181778,Emerson,Left-Back,30
+183288,Luke Shaw,Left-Back,29
+184528,Emil Krafth,Right-Back,30
+184573,Victor Lindelöf,Centre-Back,30
+186186,Bobby De Cordova-Reid,Attacking Midfield,32
+186590,John Stones,Centre-Back,31
+188077,Ryan Christie,Central Midfield,30
+192080,Nick Pope,Goalkeeper,33
+192279,Kepa Arrizabalaga,Goalkeeper,30
+192765,Ben Davies,Centre-Back,32
+193098,Álex Moreno,Left-Back,32
+193116,John McGinn,Central Midfield,30
+195633,Charlie Taylor,Left-Back,31
+197838,Jamie Vardy,Centre-Forward,38
+198516,Harry Toffolo,Left-Back,29
+199527,Jacob Murphy,Right Winger,30
+203026,Danny Ward,Goalkeeper,32
+203394,Andreas Pereira,Central Midfield,29
+203460,Jack Grealish,Left Winger,29
+203853,Oleksandr Zinchenko,Left-Back,28
+204103,Adama Traoré,Right Winger,29
+206040,Raúl Jiménez,Centre-Forward,34
+206746,Kenny Tete,Right-Back,29
+207014,Will Hughes,Central Midfield,30
+208379,Christian Walton,Goalkeeper,29
+209212,Solly March,Right Winger,30
+212847,Adam Webster,Centre-Back,30
+215810,Tom King,Goalkeeper,30
+215876,Ricardo Pereira,Right-Back,31
+225122,Gonçalo Guedes,Left Winger,28
+226973,Harrison Reed,Central Midfield,30
+230784,Thomas Partey,Defensive Midfield,32
+231572,Nélson Semedo,Right-Back,31
+234509,André Onana,Goalkeeper,29
+234781,Maxwel Cornet,Left Winger,28
+234803,Andrew Robertson,Left-Back,31
+236490,Ola Aina,Right-Back,28
+238223,Ederson,Goalkeeper,31
+240306,Bruno Fernandes,Attacking Midfield,30
+241641,Bernardo Silva,Attacking Midfield,30
+242631,Alex Iwobi,Left Winger,29
+243028,Jan Bednarek,Centre-Back,29
+245056,Saša Lukić,Central Midfield,28
+245625,Alex Palmer,Goalkeeper,28
+249089,Lewis Cook,Central Midfield,28
+249126,Harry Winks,Defensive Midfield,29
+249565,Youri Tielemans,Central Midfield,28
+249994,José Sá,Goalkeeper,32
+250426,Adam Armstrong,Centre-Forward,28
+250478,Matt Targett,Left-Back,29
+251106,Enes Ünal,Centre-Forward,28
+253677,Tyrone Mings,Centre-Back,32
+255731,Wes Burns,Right Midfield,30
+255788,Cameron Burgess,Centre-Back,29
+256178,Joe Gomez,Centre-Back,28
+256977,Daniel Podence,Left Winger,29
+258004,Rúben Dias,Centre-Back,28
+258878,Tosin Adarabioyo,Centre-Back,27
+258889,Dominic Solanke,Centre-Forward,27
+258919,Dean Henderson,Goalkeeper,28
+258923,Marcus Rashford,Left Winger,27
+260827,Joachim Andersen,Centre-Back,29
+262226,Timothy Castagne,Right-Back,29
+262300,Ryan Manning,Left-Back,29
+262749,David Raya,Goalkeeper,29
+262980,Jefferson Lerma,Defensive Midfield,30
+263236,Kevin Danso,Centre-Back,26
+270171,Vitaly Janelt,Defensive Midfield,27
+272622,Issa Diop,Centre-Back,28
+272855,Paul Onuachu,Centre-Forward,31
+272999,Miguel Almirón,Right Winger,31
+274839,Wilfred Ndidi,Defensive Midfield,28
+277033,David Brooks,Right Winger,27
+279455,Harry Wilson,Right Winger,28
+282429,Sergio Reguilón,Left-Back,28
+283628,Tomáš Souček,Defensive Midfield,30
+284730,Manuel Akanji,Centre-Back,29
+284857,Marc Cucurella,Left-Back,26
+286047,Guglielmo Vicario,Goalkeeper,28
+288323,Marcus Harness,Attacking Midfield,29
+289592,Orel Mangala,Defensive Midfield,27
+292139,Sammie Szmodics,Attacking Midfield,29
+292246,Hee-chan Hwang,Centre-Forward,29
+292808,Wout Faes,Centre-Back,27
+294057,James Maddison,Attacking Midfield,28
+295313,Taiwo Awoniyi,Centre-Forward,27
+296622,Marco Asensio,Attacking Midfield,29
+300716,Kieran Tierney,Left-Back,28
+306024,Dominic Calvert-Lewin,Centre-Forward,28
+309400,Kai Havertz,Centre-Forward,26
+314353,Trent Alexander-Arnold,Right-Back,26
+314875,Jarrod Bowen,Right Winger,28
+315969,Scott McTominay,Central Midfield,28
+316125,Ben Chilwell,Left-Back,28
+316264,Martin Ødegaard,Attacking Midfield,26
+319859,Mathias Jensen,Central Midfield,29
+320411,Philip Billing,Central Midfield,29
+321247,Emiliano Buendía,Left Winger,28
+324223,James Bree,Right-Back,27
+324358,Ollie Watkins,Centre-Forward,29
+326029,Donyell Malen,Centre-Forward,26
+326031,Matthijs de Ligt,Centre-Back,25
+328658,Kristoffer Ajer,Centre-Back,27
+329145,Diego Carlos,Centre-Back,32
+330659,Justin Kluivert,Attacking Midfield,26
+331560,Takehiro Tomiyasu,Centre-Back,26
+332705,Tyler Adams,Defensive Midfield,26
+333014,Sander Berge,Defensive Midfield,27
+333241,Joelinton,Central Midfield,28
+335721,Ben White,Right-Back,27
+336077,Altay Bayındır,Goalkeeper,27
+336367,Joe Lumley,Goalkeeper,30
+338070,Konstantinos Tsimikas,Left-Back,29
+338424,Mikel Merino,Central Midfield,29
+339340,Tyrell Malacia,Left-Back,25
+339556,Rico Henry,Left-Back,27
+340324,Eddie Nketiah,Centre-Forward,26
+340325,Reiss Nelson,Left Winger,25
+340328,Stephy Mavididi,Left Winger,27
+340329,Joe Willock,Central Midfield,25
+340456,Noussair Mazraoui,Right-Back,27
+340918,Caoimhín Kelleher,Goalkeeper,26
+340950,Diogo Jota,Left Winger,28
+341051,Kyle Walker-Peters,Right-Back,28
+341092,Federico Chiesa,Right Winger,27
+341501,Hamza Choudhury,Defensive Midfield,27
+342046,Axel Tuanzebe,Centre-Back,27
+342385,Guido Rodríguez,Defensive Midfield,31
+343475,Ben Godfrey,Centre-Back,27
+344009,Nathan Broadhead,Left Winger,27
+344152,Odsonne Édouard,Centre-Forward,27
+344381,Christopher Nkunku,Centre-Forward,27
+344605,Boubakary Soumaré,Defensive Midfield,26
+346314,Trevoh Chalobah,Centre-Back,25
+346483,Mason Mount,Attacking Midfield,26
+346707,Sean Longstaff,Central Midfield,27
+348623,Mason Holgate,Centre-Back,28
+349066,Alexander Isak,Centre-Forward,25
+349503,Conor Chaplin,Second Striker,28
+349599,Pervis Estupiñán,Left-Back,27
+349701,Antonee Robinson,Left-Back,27
+351749,Kalvin Phillips,Defensive Midfield,29
+354362,Rodrigo Bentancur,Defensive Midfield,28
+355915,Cristian Romero,Centre-Back,27
+356141,Daichi Kamada,Attacking Midfield,28
+357119,Ibrahima Konaté,Centre-Back,26
+357147,Diogo Dalot,Right-Back,26
+357565,Rodri,Defensive Midfield,29
+357658,Mark Travers,Goalkeeper,26
+357662,Declan Rice,Central Midfield,26
+361093,Sven Botman,Centre-Back,25
+363205,Gabriel Jesus,Centre-Forward,28
+365172,Patson Daka,Centre-Forward,26
+369316,Ferdi Kadıoğlu,Left-Back,25
+371021,Arijanet Murić,Goalkeeper,26
+372246,Carlos Soler,Central Midfield,28
+375885,Ibrahim Sangaré,Defensive Midfield,27
+378710,Richarlison,Centre-Forward,28
+380350,Igor Julio,Centre-Back,27
+384461,Jakub Moder,Central Midfield,26
+385848,George Edmundson,Centre-Back,27
+386047,Axel Disasi,Centre-Back,27
+387626,Leon Bailey,Right Winger,27
+388165,Yoane Wissa,Centre-Forward,28
+391005,Mads Roerslev,Right-Back,26
+392591,Chiedozie Ogbene,Right Winger,28
+392757,Marc Guéhi,Centre-Back,24
+392765,Emile Smith Rowe,Attacking Midfield,24
+392768,Callum Hudson-Odoi,Left Winger,24
+392775,Ryan Sessegnon,Left-Back,25
+394327,Boubacar Kamara,Defensive Midfield,25
+397033,Sandro Tonali,Defensive Midfield,25
+398065,Harvey Barnes,Left Winger,27
+399434,Marcus Tavernier,Attacking Midfield,26
+399776,Pau Torres,Centre-Back,28
+400536,Mads Hermansen,Goalkeeper,24
+401173,Jadon Sancho,Left Winger,25
+401320,Dara O'Shea,Centre-Back,26
+401356,Edson Álvarez,Defensive Midfield,27
+403151,Robert Sánchez,Goalkeeper,27
+404842,Vitaliy Mykolenko,Left-Back,26
+405385,Yukinari Sugawara,Right-Back,25
+406634,Matt O'Riley,Central Midfield,24
+406635,Phil Foden,Attacking Midfield,25
+406638,Oliver Skipp,Defensive Midfield,24
+410225,Ismaïla Sarr,Right Winger,27
+410425,Yves Bissouma,Defensive Midfield,28
+413039,Bryan Mbeumo,Right Winger,25
+413220,James Justin,Right-Back,27
+413403,Ezri Konsa,Centre-Back,27
+413507,Nikola Milenković,Centre-Back,27
+414908,Marshall Munetsi,Central Midfield,29
+415381,Mats Wieffer,Right-Back,25
+415912,Konstantinos Mavropanos,Centre-Back,27
+417346,Jack Harrison,Left Winger,28
+418560,Erling Haaland,Centre-Forward,24
+420002,Jean-Philippe Mateta,Centre-Forward,28
+420243,Jurriën Timber,Right-Back,24
+420808,George Hirst,Centre-Forward,26
+421637,Frank Onyeka,Central Midfield,27
+423744,Billy Gilmour,Defensive Midfield,24
+424015,Nathan Patterson,Right-Back,23
+425334,Matty Cash,Right-Back,27
+425902,Ryan Yates,Central Midfield,27
+425918,Jakub Kiwior,Centre-Back,25
+426192,Ben Brereton Díaz,Centre-Forward,26
+427568,Aaron Ramsdale,Goalkeeper,27
+428016,Brandon Austin,Goalkeeper,26
+429014,Morgan Gibbs-White,Attacking Midfield,25
+429983,Jørgen Strand Larsen,Centre-Forward,25
+430310,Andrew Irving,Central Midfield,25
+431755,Dejan Kulusevski,Attacking Midfield,25
+433177,Bukayo Saka,Right Winger,23
+433183,Tommy Doyle,Central Midfield,23
+433188,Curtis Jones,Central Midfield,24
+434224,Maxence Lacroix,Centre-Back,25
+434675,Cody Gakpo,Left Winger,26
+435338,Gabriel,Centre-Back,27
+435648,Joshua Zirkzee,Centre-Forward,24
+438001,Santiago Bueno,Centre-Back,26
+442248,Ethan Pinnock,Centre-Back,32
+444211,Will Smallbone,Central Midfield,25
+444523,Lucas Paquetá,Attacking Midfield,27
+445939,Omar Marmoush,Centre-Forward,26
+447995,Ross Stewart,Centre-Forward,28
+450050,Jean-Ricner Bellegarde,Central Midfield,27
+451276,Dominik Szoboszlai,Attacking Midfield,24
+458178,Jack Taylor,Central Midfield,27
+461833,Caleb Okoli,Centre-Back,23
+461883,Calvin Bassey,Centre-Back,25
+462250,João Félix,Second Striker,25
+463603,Benoît Badiashile,Centre-Back,24
+466805,Nico González,Defensive Midfield,23
+467563,Armel Bella-Kotchap,Centre-Back,23
+468002,Ben Johnson,Right-Back,25
+468066,Jens Cajuste,Defensive Midfield,25
+468198,Joe Aribo,Central Midfield,28
+469050,Nathan Collins,Centre-Back,24
+469781,Marcos Senesi,Centre-Back,28
+470596,Paris Maghoma,Central Midfield,24
+470607,Brennan Johnson,Right Winger,24
+471690,Max Aarons,Right-Back,25
+472423,Reece James,Right-Back,25
+473050,Kevin Schade,Left Winger,23
+474701,Crysencio Summerville,Left Winger,23
+475188,Kiernan Dewsbury-Hall,Central Midfield,26
+475411,Wesley Fofana,Centre-Back,24
+475959,Josko Gvardiol,Centre-Back,23
+476701,Manuel Ugarte,Defensive Midfield,24
+477758,Aaron Wan-Bissaka,Right-Back,27
+478573,Ryan Gravenberch,Defensive Midfield,23
+479999,Eberechi Eze,Attacking Midfield,27
+480116,Lloyd Kelly,Centre-Back,26
+480692,Luis Díaz,Left Winger,28
+480762,Lisandro Martínez,Centre-Back,27
+483348,Djed Spence,Left-Back,24
+485585,Ian Maatsen,Left-Back,23
+485706,Amadou Onana,Defensive Midfield,23
+486049,Jérémy Doku,Left Winger,23
+486144,Jakub Stolarczyk,Goalkeeper,24
+486604,Vitezslav Jaros,Goalkeeper,23
+487465,Pedro Neto,Right Winger,25
+488935,Hákon Valdimarsson,Goalkeeper,23
+493003,Daniel Muñoz,Right-Back,29
+494880,Jorge Cuenca,Centre-Back,25
+495666,William Saliba,Centre-Back,24
+497291,Nicolás Domínguez,Central Midfield,27
+502821,Riccardo Calafiori,Left-Back,23
+503680,Neco Williams,Left-Back,24
+503733,Anthony Gordon,Left Winger,24
+503743,Morgan Rogers,Attacking Midfield,22
+503749,Jacob Ramsey,Central Midfield,24
+503866,Albert Grønbaek,Attacking Midfield,24
+503977,Taylor Harwood-Bellis,Centre-Back,23
+503981,Tino Livramento,Right-Back,22
+503987,Noni Madueke,Right Winger,23
+503990,Nathan Wood,Centre-Back,23
+504148,Tariq Lamptey,Right-Back,24
+504849,Kaoru Mitoma,Left Winger,28
+505194,Luke Thomas,Left-Back,24
+505219,James Garner,Defensive Midfield,24
+506189,Flynn Downes,Defensive Midfield,26
+512385,Luis Sinisterra,Left Winger,26
+513245,Jesper Lindstrøm,Right Winger,25
+513970,Julián Araujo,Right-Back,23
+517894,Matheus Cunha,Centre-Forward,26
+520624,Bruno Guimarães,Central Midfield,27
+525247,Maximilian Kilman,Centre-Back,28
+525287,Carlos Vinícius,Centre-Forward,30
+527425,Luke Woolfenden,Centre-Back,26
+528892,Harry Clarke,Right-Back,24
+533662,Cameron Archer,Centre-Forward,23
+534033,Alexis Mac Allister,Central Midfield,26
+536835,Amad Diallo,Right Winger,22
+537860,Mykhaylo Mudryk,Left Winger,24
+538977,Georginio Rutter,Centre-Forward,23
+540941,Mikkel Damsgaard,Attacking Midfield,24
+541231,Sepp van den Berg,Centre-Back,23
+543387,Cheick Doucouré,Defensive Midfield,25
+543499,Mohammed Kudus,Right Winger,24
+546543,Darwin Núñez,Centre-Forward,26
+553875,Pedro Porro,Right-Back,25
+556385,Destiny Udogie,Left-Back,22
+557459,Micky van de Ven,Centre-Back,24
+559263,Fábio Carvalho,Attacking Midfield,22
+559794,Jack Clarke,Left Winger,24
+564529,Victor Kristiansen,Left-Back,22
+565093,Bart Verbruggen,Goalkeeper,22
+565822,Harvey Elliott,Attacking Midfield,22
+567576,Elliot Anderson,Central Midfield,22
+568005,Jeremy Sarmiento,Left Winger,23
+568177,Cole Palmer,Attacking Midfield,23
+568559,Radu Drăgușin,Centre-Back,23
+568693,Pape Matar Sarr,Central Midfield,22
+571743,Armando Broja,Centre-Forward,23
+576314,Jan Paul van Hecke,Centre-Back,25
+578391,Rayan Aït-Nouri,Left-Back,24
+578539,Chris Richards,Centre-Back,25
+581330,Eiran Cashin,Centre-Back,23
+583189,Anthony Elanga,Right Winger,23
+583199,James McAtee,Attacking Midfield,22
+583255,Antoine Semenyo,Right Winger,25
+584769,Dwight McNeil,Left Winger,25
+585323,Filip Jørgensen,Goalkeeper,23
+592975,Woyo Coulibaly,Right-Back,26
+595809,Beto,Centre-Forward,27
+596446,Leif Davis,Left-Back,25
+601883,Matheus Nunes,Right-Back,26
+602105,Antony,Right Winger,25
+605184,Jean-Clair Todibo,Centre-Back,25
+606718,Toti,Centre-Back,26
+609556,William Osula,Centre-Forward,21
+610442,Rasmus Højlund,Centre-Forward,22
+610581,Ali Al-Hamadi,Centre-Forward,23
+610849,Liam Delap,Centre-Forward,22
+611793,James Hill,Centre-Back,23
+614258,Levi Colwill,Centre-Back,22
+620322,Malo Gusto,Right-Back,22
+621193,Kasey McAteer,Right Midfield,23
+623570,Iliman Ndiaye,Right Winger,25
+624258,Conor Bradley,Right-Back,21
+626724,João Pedro,Centre-Forward,23
+628451,Roméo Lavia,Defensive Midfield,21
+632349,Jarell Quansah,Centre-Back,22
+638964,Nathan Butler-Oyedeji,Centre-Forward,22
+644401,Keane Lewis-Potter,Left Midfield,24
+645686,Lamare Bogarde,Defensive Midfield,21
+648046,Evan Ferguson,Centre-Forward,20
+648195,Enzo Fernández,Central Midfield,24
+649020,Boubacar Traoré,Defensive Midfield,23
+649317,Jhon Durán,Centre-Forward,21
+654253,Toby Collyer,Defensive Midfield,21
+654982,Bilal El Khannouss,Attacking Midfield,21
+655488,Gabriel Martinelli,Left Winger,24
+658536,Simon Adingra,Left Winger,23
+659089,Ilya Zabarnyi,Centre-Back,22
+660867,Julio Enciso,Attacking Midfield,21
+661053,Jarrad Branthwaite,Centre-Back,23
+661207,Oscar Bobb,Right Winger,21
+663244,Jota Silva,Left Winger,25
+665390,Jaden Philogene,Left Winger,23
+667121,Rodrigo Gomes,Left Midfield,21
+667287,Yasin Ayari,Central Midfield,21
+670688,Youssef Chermiti,Centre-Forward,21
+670848,Divin Mubama,Centre-Forward,20
+670858,Lewis Hall,Left-Back,20
+670883,Dane Scarlett,Centre-Forward,21
+673492,Morato,Centre-Back,24
+680806,Samuel Edozie,Left Winger,22
+683895,Emmanuel Agbadou,Centre-Back,28
+687626,Moisés Caicedo,Defensive Midfield,23
+689637,Chadi Riad,Centre-Back,22
+693095,Jacob Greaves,Centre-Back,24
+695454,Chiquinho,Left Winger,25
+696346,Jay Stansfield,Centre-Forward,22
+696589,Tim Iroegbunam,Central Midfield,22
+700106,Brajan Gruda,Attacking Midfield,21
+701057,Rico Lewis,Right-Back,20
+709767,Ji-soo Kim,Centre-Back,20
+711337,Evanilson,Centre-Forward,25
+711544,Jake O'Brien,Right-Back,24
+711999,Lesley Ugochukwu,Defensive Midfield,21
+716276,Yerson Mosquera,Centre-Back,24
+717411,Yegor Yarmolyuk,Central Midfield,21
+725912,Antonín Kinský,Goalkeeper,22
+729264,Welington,Left-Back,24
+730861,Milos Kerkez,Left-Back,21
+730893,Tyrick Mitchell,Left-Back,25
+732165,Ronnie Edwards,Centre-Back,22
+735570,João Gomes,Central Midfield,24
+735571,Rodrigo Muniz,Centre-Forward,24
+739443,Igor Thiago,Centre-Forward,24
+741238,Omari Hutchinson,Attacking Midfield,21
+742451,Carlos Forbs,Right Winger,21
+743413,Nico O'Reilly,Left-Back,20
+743498,Wilson Odobert,Left Winger,20
+743591,Savinho,Left Winger,21
+743597,Matheus França,Attacking Midfield,21
+744149,Adam Wharton,Defensive Midfield,21
+745191,Ramón Sosa,Second Striker,25
+746695,Kamaldeen Sulemana,Left Winger,23
+746740,Daniel Jebbison,Centre-Forward,21
+747009,Justin Devenny,Attacking Midfield,21
+748319,Carlos Alcaraz,Central Midfield,22
+763079,Abdukodir Khusanov,Centre-Back,21
+776890,Nicolas Jackson,Centre-Forward,24
+777308,Zain Silcott-Duberry,Left Midfield,19
+796300,Alfie Dorrington,Centre-Back,20
+800176,André,Defensive Midfield,23
+801734,Mathys Tel,Centre-Forward,20
+805714,Renato Veiga,Centre-Back,21
+808509,Danilo,Central Midfield,24
+811779,Alejandro Garnacho,Left Winger,20
+820374,Kobbie Mainoo,Central Midfield,20
+821522,Alfie Pond,Centre-Back,21
+823231,Dango Ouattara,Right Winger,23
+823486,Michael Kayode,Right-Back,20
+845321,Kaelan Casey,Centre-Back,20
+845809,Lewis Orford,Central Midfield,19
+848682,Kosta Nedeljkovic,Right-Back,19
+854721,Ben Winterburn,Defensive Midfield,20
+855256,Alex Scott,Central Midfield,21
+856479,Roman Dixon,Right-Back,20
+862297,Nasser Djiga,Centre-Back,22
+864121,Abdul Fatawu,Right Winger,21
+866246,Lucas Bergvall,Central Midfield,19
+866655,Tyler Dibling,Right Winger,19
+867688,Jack Hinshelwood,Defensive Midfield,20
+867711,Will Alves,Attacking Midfield,20
+874538,Ryan Trevitt,Central Midfield,22
+879768,Will Lankshear,Centre-Forward,20
+880245,Mateus Fernandes,Central Midfield,20
+890290,Dean Huijsen,Centre-Back,20
+890719,Ethan Nwaneri,Attacking Midfield,18
+890721,Myles Lewis-Skelly,Left-Back,18
+897481,Eric da Silva Moreira,Right-Back,19
+911424,Tyler Fredricson,Centre-Back,20
+922563,Oliver Scarles,Left-Back,19
+922693,Archie Gray,Defensive Midfield,19
+922769,Lewis Miley,Central Midfield,19
+923831,Leny Yoro,Centre-Back,19
+926952,Patrick Dorgu,Left Winger,20
+933900,Samuel Amo-Ameyaw,Right Winger,18
+936842,Michael Golding,Central Midfield,19
+936874,Tyrique George,Left Winger,19
+938158,Marc Guiu,Centre-Forward,19
+939290,Jayden Danns,Centre-Forward,19
+942497,Jahmai Simpson-Pusey,Centre-Back,19
+954104,Jayden Meghoma,Left-Back,19
+967319,Romain Esse,Right Winger,20
+973085,Carlos Baleba,Defensive Midfield,21
+982097,Shumaira Mheuka,Centre-Forward,17
+983989,Facundo Buonanotte,Attacking Midfield,20
+986298,Joachim Kayi Sanda,Centre-Back,18
+991800,Luís Guilherme,Right Winger,19
+992686,Martial Godo,Left Winger,22
+994536,Claudio Echeverri,Attacking Midfield,19
+996897,Diego Gómez,Central Midfield,22
+1004708,Josh Acheampong,Right-Back,19
+1005575,Vitor Reis,Centre-Back,19
+1005649,Murillo,Centre-Back,22
+1009658,Julio Soler,Left-Back,20
+1010854,Mathis Amougou,Central Midfield,19
+1011131,Josh King,Attacking Midfield,18
+1011147,Mikey Moore,Left Winger,17
+1011738,Harry Amass,Left-Back,18
+1012534,Yankuba Minteh,Right Winger,20
+1042886,Chido Obi,Centre-Forward,17
+1045124,Jay Robinson,Left Winger,18
+1047256,Asher Agbinone,Left Winger,19
+1047261,Caleb Kporha,Right-Back,18
+1063329,Andrés García,Right-Back,22
+1067168,Harry Howell,Attacking Midfield,17
+1078163,Ayden Heaven,Centre-Back,18
+1086375,Gustavo Nunes,Left Winger,19
+1089802,Remy Rees-Dottin,Centre-Forward,19
+1107733,Harrison Armstrong,Central Midfield,18
+1135364,Olabade Aluko,Right-Back,18
+1141628,Yunus Konak,Defensive Midfield,19
+1171764,Jake Evans,Centre-Forward,16
+1193867,Pedro Lima,Right-Back,18
+1230661,Mateus Mané,Attacking Midfield,17
+1245948,Jeremy Monga,Left Winger,15

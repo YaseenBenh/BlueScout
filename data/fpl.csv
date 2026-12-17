@@ -1,0 +1,684 @@
+id,code,team,name,position,age,goals_scored,assists,minutes,expected_goals,expected_assists,now_cost,status
+1,154561,1,David Raya Martín,Goalkeeper,31,0,0,1329,0.00,0.01,62,a
+2,109745,1,Kepa Arrizabalaga Revuelta,Goalkeeper,32,0,0,20,0.00,0.00,49,a
+3,437495,1,Illan Meslier,Goalkeeper,26,0,0,0,0.00,0.00,49,a
+4,226597,1,Gabriel dos Santos Magalhães,Defender,28,2,0,1350,2.07,0.36,83,a
+5,445122,1,Jurriën Timber,Defender,25,1,0,634,0.67,0.73,65,a
+6,462424,1,William Saliba,Defender,25,0,0,180,0.26,0.00,59,a
+7,499169,1,Myles Lewis-Skelly,Midfielder,20,0,0,501,0.22,0.68,52,a
+8,466075,1,Riccardo Calafiori,Defender,24,1,3,1032,1.26,1.12,56,a
+9,448104,1,Piero Hincapié,Defender,24,0,0,250,0.02,0.11,52,a
+10,198869,1,Benjamin White,Defender,29,0,3,682,0.18,1.35,52,a
+11,500040,1,Cristhian Mosquera,Defender,22,0,0,168,0.00,0.01,50,a
+12,223340,1,Bukayo Saka,Midfielder,25,3,0,596,3.63,1.20,94,i
+13,204480,1,Declan Rice,Midfielder,27,0,6,1121,0.61,3.23,74,a
+14,232413,1,Eberechi Eze,Midfielder,28,2,1,519,1.65,0.65,62,a
+15,184029,1,Martin Ødegaard,Midfielder,28,5,1,1211,3.71,3.65,67,a
+16,248857,1,Noni Madueke,Midfielder,24,2,1,815,1.69,2.12,62,a
+17,195384,1,Mikel Merino Zazón,Midfielder,30,0,1,366,1.50,0.68,56,a
+18,444145,1,Gabriel Martinelli Silva,Midfielder,25,0,0,0,0.00,0.00,63,u
+19,481655,1,Martín Zubimendi Ibáñez,Midfielder,27,0,0,100,0.21,0.05,52,d
+20,616077,1,Max Dowman,Midfielder,16,0,0,67,0.00,0.13,52,a
+22,499175,1,Ethan Nwaneri,Midfielder,19,0,0,0,0.00,0.00,54,u
+23,438098,1,Fábio Ferreira Vieira,Midfielder,26,0,0,0,0.00,0.00,55,u
+24,200641,1,Reiss Nelson,Midfielder,27,0,0,0,0.00,0.00,55,u
+25,224117,1,Viktor Gyökeres,Forward,28,0,1,334,2.02,1.14,69,a
+26,219847,1,Kai Havertz,Forward,27,5,1,1057,4.31,0.84,74,a
+27,205651,1,Gabriel Fernando de Jesus,Forward,29,0,0,0,0.00,0.00,59,u
+31,199798,1,Ezri Konsa Ngoyo,Defender,29,1,0,1001,0.64,0.07,46,a
+452,208706,1,Bruno Guimarães Rodriguez Moura,Midfielder,29,3,0,774,1.50,0.74,67,a
+557,439509,1,Christos Tzolis,Midfielder,24,0,4,682,1.07,1.65,60,a
+29,72147,2,Marco Bizot,Goalkeeper,35,0,0,90,0.00,0.00,45,a
+30,101188,2,Lucas Digne,Defender,33,0,0,0,0.00,0.00,45,u
+32,199796,2,Matty Cash,Defender,29,0,1,846,0.21,0.74,43,a
+33,149484,2,Tyrone Mings,Defender,33,0,0,515,0.20,0.03,44,a
+34,244954,2,Pau Torres,Defender,29,0,1,845,1.21,0.58,44,a
+35,515597,2,Lamare Bogarde,Midfielder,22,0,0,16,0.00,0.00,48,a
+36,441302,2,Ian Maatsen,Defender,24,0,0,1055,0.56,0.82,44,a
+37,184667,2,Victor Lindelöf,Defender,32,0,0,1226,0.60,0.25,45,d
+38,606798,2,Andrés García,Defender,,0,0,0,0.00,0.00,40,u
+39,578545,2,Kosta Nedeljkovic,Defender,21,0,0,0,0.00,0.00,40,u
+41,195546,2,Emiliano Buendía Stati,Midfielder,29,1,4,811,2.15,1.79,57,a
+44,215711,2,Leon Bailey,Midfielder,29,0,0,0,0.00,0.00,54,u
+45,122806,2,John McGinn,Midfielder,32,2,5,1154,3.47,2.36,54,a
+46,88894,2,Ross Barkley,Midfielder,33,0,0,425,0.66,0.23,48,a
+47,226944,2,Boubacar Kamara,Midfielder,27,0,1,1196,0.49,0.45,50,a
+48,449871,2,Amadou Onana,Midfielder,25,0,0,0,0.00,0.00,49,i
+49,469247,2,Samuel Iling-Junior,Midfielder,23,0,0,0,0.00,0.00,50,u
+50,645618,2,Bradley Burrowes,Midfielder,18,0,0,0,0.00,0.00,43,a
+51,577285,2,George Hemmings,Midfielder,19,0,0,316,0.07,0.18,42,a
+52,653481,2,Alysson Edward Franco da Rocha dos Santos,Midfielder,20,6,2,591,1.69,0.21,50,a
+53,614071,2,Johan Manzambi,Midfielder,21,3,5,794,2.67,1.98,63,a
+54,448089,2,Joao Gomes,Midfielder,25,2,2,694,0.74,0.41,55,a
+55,178301,2,Ollie Watkins,Forward,30,0,0,0,0.00,0.00,78,u
+56,173879,2,Tammy Abraham,Forward,29,0,0,71,0.00,0.00,55,a
+160,493105,2,Alejandro Garnacho Ferreyra,Midfielder,22,0,0,34,0.09,0.05,56,n
+166,517052,2,Nicolas Jackson,Forward,25,9,2,1098,6.46,1.22,71,a
+582,690838,2,Brian Madjo,Forward,17,2,0,82,1.16,0.00,53,a
+596,487992,2,Matteo Ruggeri,Defender,24,0,0,158,0.03,0.02,43,a
+597,433969,2,Zion Suzuki,Goalkeeper,24,0,0,1260,0.00,0.01,51,a
+606,569577,2,Triston Rowe,Defender,20,0,0,0,0.00,0.00,40,a
+607,571380,2,Luka Lynch,Midfielder,19,0,0,0,0.00,0.00,45,u
+611,214590,2,Aaron Wan-Bissaka,Defender,29,0,0,363,0.00,0.14,45,a
+618,119090,2,Leon Goretzka,Midfielder,31,1,0,304,0.84,0.26,59,d
+630,245719,2,Taylor Harwood-Bellis,Defender,24,0,0,472,0.22,0.30,45,a
+631,638987,2,Ibrahim Mbaye,Midfielder,18,1,2,320,0.51,0.78,60,a
+667,481283,2,James Wright,Goalkeeper,22,0,0,0,0.00,0.00,40,a
+672,671103,2,Modou Kéba Cissé,Defender,21,0,0,0,0.00,0.00,45,a
+57,457569,3,Đorđe Petrović,Goalkeeper,27,0,0,1350,0.00,0.00,45,a
+58,40383,3,Fraser Forster,Goalkeeper,38,0,0,0,0.00,0.00,39,a
+59,444172,3,Will Dennis,Goalkeeper,26,0,0,0,0.00,0.00,40,u
+60,463981,3,James Hill,Defender,24,1,1,1350,1.02,1.08,59,a
+61,494521,3,Adrien Truffert,Defender,25,0,1,1343,0.22,1.30,54,a
+62,242882,3,Bafodé Diakité,Defender,25,0,0,33,0.00,0.00,49,a
+63,620487,3,Veljko Milosavljevic,Defender,19,0,0,0,0.00,0.00,49,a
+64,54469,3,Adam Smith,Defender,35,0,0,1232,0.63,0.52,45,a
+65,436893,3,Julián Araujo Zúñiga,Defender,25,0,0,0,0.00,0.00,44,i
+66,575901,3,Julio Soler Barreto,Defender,21,0,0,6,0.00,0.00,40,a
+67,499604,3,Rayan Vitor Simplício Rocha,Midfielder,20,1,0,1260,3.61,1.24,63,a
+68,201658,3,Marcus Tavernier,Midfielder,27,6,1,1194,4.82,2.85,69,a
+69,503139,3,Alex Scott,Midfielder,23,1,3,716,1.32,1.41,59,a
+70,222683,3,Justin Kluivert,Midfielder,27,3,3,769,2.92,1.40,59,a
+71,155408,3,Lewis Cook,Midfielder,29,0,1,425,0.08,0.38,48,a
+72,496208,3,Ben Gannon-Doak,Midfielder,21,0,0,105,0.12,0.30,47,a
+73,200785,3,Tyler Adams,Midfielder,27,0,0,1127,0.18,0.60,50,a
+74,111317,3,David Brooks,Midfielder,29,0,0,162,0.32,0.27,49,a
+75,158499,3,Ryan Christie,Midfielder,31,0,1,614,1.18,0.99,50,a
+76,614574,3,Alex Tóth,Midfielder,21,0,0,17,0.00,0.00,48,i
+77,489888,3,Amine Adli,Midfielder,26,1,0,120,0.78,0.48,48,a
+78,560262,3,Junior Kroupi,Midfielder,20,0,1,241,1.59,0.43,73,a
+79,444102,3,Francisco Evanilson de Lima Barbosa,Forward,27,6,5,1250,6.07,1.38,67,a
+80,168636,3,Enes Ünal,Forward,29,0,0,0,0.00,0.00,55,u
+81,561245,3,Álvaro Rodríguez,Forward,22,0,0,74,0.64,0.05,60,a
+566,483067,3,António João Pereira de Albuquerque Tavares da Silva,Defender,23,0,0,1350,1.88,0.71,52,a
+573,494928,3,Juanlu Sánchez,Defender,23,0,0,18,0.00,0.00,43,i
+608,523700,3,Daniel Jebbison,Forward,23,0,0,31,0.10,0.00,49,a
+615,230650,3,Michele Di Gregorio,Goalkeeper,29,0,0,0,0.00,0.00,45,a
+82,200720,4,Caoimhín Kelleher,Goalkeeper,28,0,0,1350,0.00,0.05,50,a
+83,507433,4,Hákon Rafn Valdimarsson,Goalkeeper,25,0,0,0,0.00,0.00,44,a
+84,432830,4,Nathan Collins,Defender,25,0,0,241,0.51,0.05,54,i
+85,444765,4,Sepp van den Berg,Defender,24,0,0,768,0.22,0.23,49,a
+86,249231,4,Keane Lewis-Potter,Midfielder,25,5,1,1155,2.78,1.78,56,a
+87,191866,4,Kristoffer Ajer,Defender,28,2,0,1260,1.25,0.40,47,d
+88,607464,4,Michael Kayode,Defender,22,1,1,1191,1.04,1.38,45,a
+89,194010,4,Rico Henry,Defender,29,0,0,2,0.00,0.00,43,i
+90,472713,4,Aaron Hickey,Defender,24,0,0,350,0.08,0.08,44,i
+92,570241,4,Kim Ji-soo,Defender,21,0,0,0,0.00,0.00,44,a
+93,513086,4,Jannik Schuster,Defender,20,0,1,298,0.10,0.54,43,i
+94,513418,4,Kevin Schade,Midfielder,25,4,2,980,3.78,0.78,58,a
+95,533463,4,Dango Ouattara,Midfielder,24,2,5,831,2.19,1.39,63,a
+96,440089,4,Mikkel Damsgaard,Midfielder,26,0,1,771,0.49,2.66,52,a
+97,207283,4,Mathias Jensen,Midfielder,30,0,2,418,0.18,0.94,54,a
+98,204580,4,Vitaly Janelt,Midfielder,28,3,0,1240,0.61,0.91,50,a
+99,543295,4,Antoni Milambo,Midfielder,21,0,0,0,0.00,0.00,50,a
+100,244858,4,Fábio Freitas Gouveia Carvalho,Midfielder,24,2,1,25,1.18,0.60,50,a
+102,508395,4,Yehor Yarmoliuk,Midfielder,22,1,2,545,0.19,0.93,46,d
+103,183656,4,Josh Dasilva,Midfielder,28,0,0,0,0.00,0.00,48,a
+105,444180,4,Jaidon Anthony,Midfielder,27,2,4,873,3.20,1.28,59,a
+106,502500,4,Igor Thiago Nascimento Rodrigues,Forward,25,3,3,1004,5.90,1.30,77,a
+107,593174,4,Kaye Furo,Forward,19,0,0,0,0.00,0.00,44,d
+108,75115,4,Callum Wilson,Forward,34,2,0,199,0.81,0.29,53,i
+565,513545,4,Mamadou Sangaré,Midfielder,24,0,2,931,0.69,0.89,52,a
+620,613804,4,El Hadji Malick Diouf,Defender,21,0,0,252,0.11,0.25,44,a
+657,626464,4,Gustavo Nunes Fernandes Gomes,Midfielder,21,0,0,0,0.00,0.00,45,a
+660,612534,4,Benjamin Fredrick,Defender,21,0,0,0,0.00,0.00,40,a
+661,235448,4,Ellery Balcombe,Goalkeeper,27,0,0,0,0.00,0.00,40,a
+109,489639,5,Bart Verbruggen,Goalkeeper,24,0,0,1350,0.00,0.23,49,a
+111,49262,5,Jason Steele,Goalkeeper,36,0,0,0,0.00,0.00,38,a
+113,231416,5,Ferdi Kadıoğlu,Defender,27,0,0,829,0.23,0.50,43,a
+114,204120,5,Olivier Boscagli,Defender,29,0,1,973,0.17,1.54,45,a
+115,465730,5,Maxim De Cuyper,Defender,25,2,4,1228,3.49,2.87,57,a
+116,83299,5,Lewis Dunk,Defender,35,1,0,839,0.05,0.21,45,i
+117,550090,5,Diego Coppola,Defender,,0,0,0,0.00,0.00,45,a
+118,223434,5,Igor Julio dos Santos de Paulo,Defender,28,0,0,0,0.00,0.00,45,u
+119,451490,5,João Pedro Loureiro da Costa,Defender,26,0,0,632,0.65,0.71,45,a
+120,454490,5,Michael Svoboda,Defender,28,0,0,96,0.01,0.03,50,a
+121,451340,5,Mitoma Kaoru,Midfielder,29,0,0,0,0.00,0.00,59,i
+122,592031,5,Yankuba Minteh,Midfielder,22,0,0,76,0.14,0.03,58,a
+123,532529,5,Jack Hinshelwood,Midfielder,21,3,0,342,3.28,0.30,58,a
+124,60307,5,Pascal Groß,Midfielder,35,5,6,1330,4.51,3.64,63,a
+125,463067,5,Georginio Rutter,Forward,24,0,2,432,1.18,1.04,52,a
+126,219249,5,Matt O'Riley,Midfielder,26,0,0,10,0.28,0.01,54,a
+127,514254,5,Diego Gómez Amarilla,Midfielder,23,2,5,1265,2.87,2.12,50,a
+128,536916,5,Facundo Buonanotte,Midfielder,21,0,0,0,0.00,0.00,50,u
+129,509416,5,Yasin Ayari,Midfielder,23,3,1,1014,2.87,0.75,53,a
+130,467779,5,Mats Wieffer,Defender,27,0,0,349,0.25,0.23,48,a
+132,597320,5,Harry Howell,Midfielder,,0,0,0,0.00,0.00,45,u
+133,549074,5,Tom Watson,Midfielder,20,0,0,0,0.00,0.00,50,u
+134,556637,5,Nehemiah Oriola,Midfielder,19,0,0,0,0.00,0.00,43,a
+135,700308,5,Zadok Yohanna,Midfielder,19,0,0,12,0.00,0.03,47,i
+137,608181,5,Stefanos Tzimas,Forward,20,0,0,0,0.00,0.00,54,d
+138,647850,5,Charalampos Kostoulas,Forward,19,4,4,915,3.58,0.28,54,a
+139,487117,5,Evan Ferguson,Forward,22,0,0,0,0.00,0.00,49,i
+328,222694,5,Pascal Struijk,Defender,27,0,0,470,0.64,0.14,49,a
+504,610799,5,Luka Vušković,Defender,19,1,2,1290,1.58,0.43,55,a
+594,538007,5,Promise David,Forward,25,0,0,23,0.42,0.00,59,a
+600,612855,5,Ibrahim Osman,Midfielder,22,0,0,53,0.05,0.12,49,a
+605,611695,5,Malick Yalcouyé,Midfielder,21,2,0,322,1.46,0.62,43,i
+614,512123,5,Jaouen Hadjam,Defender,23,1,0,88,0.15,0.05,45,a
+624,519324,5,Amario Cozier-Duberry,Midfielder,,0,0,0,0.00,0.00,50,u
+639,592984,5,José María Andrés Baixauli,Midfielder,21,1,1,810,0.63,0.49,55,a
+652,471551,5,Femi Azeez,Midfielder,25,0,0,11,0.00,0.00,55,a
+658,661016,5,Younes Ibrahim,Midfielder,18,0,0,0,0.00,0.00,45,a
+28,98980,6,Emiliano Martínez Romero,Goalkeeper,34,0,0,974,0.00,0.04,49,a
+40,244850,6,Morgan Rogers,Midfielder,24,6,2,1330,3.92,2.16,80,a
+101,56979,6,Jordan Henderson,Midfielder,36,2,1,683,0.48,0.65,49,a
+136,50175,6,Danny Welbeck,Forward,36,0,0,310,0.38,0.20,57,a
+140,215059,6,Robert Lynch Sánchez,Goalkeeper,29,0,0,90,0.00,0.01,49,u
+141,508479,6,Filip Jörgensen,Goalkeeper,24,0,0,0,0.00,0.00,50,u
+142,225796,6,Reece James,Defender,27,0,0,292,0.33,0.26,52,i
+143,180736,6,Trevoh Chalobah,Defender,27,0,0,0,0.00,0.00,55,u
+144,482609,6,Malo Gusto,Defender,23,0,0,414,0.20,0.46,47,a
+145,444463,6,Wesley Fofana,Defender,26,0,1,637,0.19,0.13,50,a
+146,242880,6,Benoît Badiashile Mukinayi,Defender,25,0,0,0,0.00,0.00,45,u
+148,551210,6,Jorrel Hato,Defender,20,0,3,412,0.01,0.23,44,i
+149,460028,6,Levi Samuels Colwill,Defender,23,2,0,1140,1.64,0.36,48,a
+150,574458,6,Mamadou Sarr,Defender,21,0,0,0,0.00,0.00,45,u
+151,577016,6,Josh Acheampong,Defender,20,0,1,945,0.23,0.10,45,a
+152,620109,6,Marco Palestra,Defender,21,0,0,330,0.14,0.16,52,a
+154,244851,6,Cole Palmer,Midfielder,24,4,5,1320,3.48,1.82,95,a
+156,247632,6,Pedro Lomba Neto,Midfielder,26,3,6,1116,2.03,2.59,65,a
+157,624773,6,Estêvão Almeida de Oliveira Gonçalves,Midfielder,19,2,0,290,0.64,0.87,63,a
+158,463936,6,Jamie Bynoe-Gittens,Midfielder,22,0,0,0,0.00,0.00,58,a
+159,486672,6,Moisés Caicedo Corozo,Midfielder,25,1,1,806,0.19,0.66,53,a
+161,514356,6,Roméo Lavia,Midfielder,22,1,1,892,0.96,0.26,50,a
+163,491007,6,Dário Luís Essugo,Midfielder,21,0,0,0,0.00,0.00,45,u
+164,593117,6,Geovany Quenda,Midfielder,19,0,0,133,0.13,0.03,52,a
+165,475168,6,João Pedro Junqueira de Jesus,Forward,25,5,3,521,3.05,0.31,75,d
+168,499309,6,Marc Guiu Paz,Forward,20,0,0,0,0.00,0.00,50,u
+169,567119,6,Shumaira Mheuka,Forward,,0,0,0,0.00,0.00,45,a
+170,503037,6,Emmanuel Emegha,Forward,23,4,0,255,3.14,0.00,49,i
+200,437499,6,Maxence Lacroix,Defender,26,0,1,634,0.40,0.22,58,a
+560,549939,6,Mike Penders,Goalkeeper,21,0,0,285,0.00,0.00,44,a
+561,622758,6,Aaron Anselmino,Defender,21,0,0,0,0.00,0.00,45,i
+568,543158,6,Valentín Barco,Midfielder,22,0,1,131,0.58,0.23,53,a
+583,498444,6,Pep Chavarría,Defender,28,0,1,817,0.10,0.62,49,a
+662,636846,6,Mahdi Nicoll-Jazuli,Midfielder,16,0,0,3,0.00,0.00,45,a
+669,499857,6,Teddy Sharman-Lowe,Goalkeeper,23,0,0,0,0.00,0.00,39,a
+670,616109,6,Olutayo Subuloye,Defender,18,0,0,0,0.00,0.00,40,a
+91,231065,7,Ethan Pinnock,Defender,33,0,0,1182,0.44,0.24,45,a
+104,428580,7,Frank Onyeka,Midfielder,28,0,0,473,0.14,0.24,47,a
+110,472739,7,Carl Rushworth,Goalkeeper,25,0,1,1350,0.00,0.03,44,a
+171,484389,7,Oliver Dovin,Goalkeeper,24,0,0,0,0.00,0.00,40,u
+172,110690,7,Ben Wilson,Goalkeeper,34,0,0,0,0.00,0.00,44,a
+173,461102,7,Bobby Thomas,Defender,25,0,0,1126,0.63,0.82,39,a
+174,436761,7,Liam Kitching,Defender,27,0,0,0,0.00,0.00,40,u
+175,451284,7,Milan van Ewijk,Defender,26,0,1,1232,0.04,0.63,38,a
+176,173878,7,Jay Dasilva,Defender,28,1,1,1093,0.53,0.79,40,a
+177,465390,7,Kaine Kesler-Hayden,Defender,24,0,0,3,0.00,0.00,39,a
+178,80178,7,Jake Bidwell,Defender,33,0,0,0,0.00,0.00,40,a
+179,204813,7,Joel Latibeaudiere,Defender,26,0,0,1,0.00,0.00,39,a
+180,220583,7,Luke Woolfenden,Defender,28,0,0,0,0.00,0.00,39,i
+181,577411,7,Miguel Brau,Defender,24,0,0,0,0.00,0.00,40,u
+182,539142,7,Aurèle Amenda,Defender,23,0,0,360,0.02,0.39,38,a
+183,480457,7,Jack Rudoni,Midfielder,25,4,3,1152,3.51,2.21,51,a
+184,168144,7,Matt Grimes,Midfielder,31,0,0,958,0.17,0.46,47,a
+185,501459,7,Tatsuhiro Sakamoto,Midfielder,30,2,0,803,0.89,0.73,48,a
+186,241293,7,Ephron Mason-Clark,Midfielder,27,0,0,392,0.57,0.44,52,a
+187,439668,7,Josh Eccles,Midfielder,26,0,0,0,0.00,0.00,47,i
+188,226965,7,Victor Torp,Midfielder,27,0,1,548,0.60,0.88,52,a
+189,684268,7,George Shepherd,Midfielder,,0,0,0,0.00,0.00,43,a
+190,469272,7,Loum Tchaouna,Midfielder,23,0,0,215,0.39,0.18,52,a
+191,492498,7,Raphael Borges Rodrigues,Midfielder,23,0,0,0,0.00,0.00,45,u
+192,629397,7,Kai Andrews,Midfielder,20,0,0,0,0.00,0.00,45,u
+193,176412,7,Haji Wright,Forward,28,0,0,0,0.00,0.00,53,i
+194,230730,7,Brandon Thomas-Asante,Forward,27,2,3,781,3.14,0.13,50,a
+195,218997,7,Ellis Simms,Forward,25,1,0,143,0.40,0.01,47,a
+196,551262,7,Jahnoah Markelo,Forward,23,0,0,0,0.00,0.00,50,u
+197,549653,7,Norman Bassette,Forward,,0,0,0,0.00,0.00,45,u
+492,210156,7,Taiwo Awoniyi,Forward,29,2,0,487,2.90,0.05,54,i
+575,661888,7,Caleb Yirenkyi,Midfielder,20,0,0,664,0.15,0.20,46,a
+584,196100,7,Gustavo Hamer,Midfielder,29,0,0,270,0.17,0.53,52,a
+599,627221,7,Sidiki Cherif,Forward,20,1,1,389,0.57,0.02,50,a
+623,79602,7,Dan Bentley,Goalkeeper,33,0,0,0,0.00,0.00,39,a
+655,242893,7,Yann Gboho,Midfielder,25,1,0,377,0.54,0.25,55,a
+656,566213,7,Stephen Mfuni,Defender,18,1,0,757,0.61,0.42,40,a
+42,485337,8,Evann Guessand,Midfielder,25,0,0,146,0.14,0.27,53,a
+153,220362,8,Axel Disasi,Defender,28,0,1,769,0.60,0.15,44,a
+198,172649,8,Dean Henderson,Goalkeeper,29,0,0,900,0.00,0.00,49,a
+199,121709,8,Walter Benítez,Goalkeeper,33,0,0,450,0.00,0.00,44,a
+202,427623,8,Chris Richards,Defender,26,0,0,1350,0.26,0.13,48,a
+203,651426,8,Jaydee Canvot,Defender,20,0,0,1007,0.05,0.17,47,a
+204,244723,8,Tyrick Mitchell,Defender,27,2,0,1098,0.79,1.08,42,d
+205,218364,8,Borna Sosa,Defender,28,0,0,0,0.00,0.00,45,u
+206,515621,8,Chadi Riad Dnanou,Defender,23,0,0,72,0.00,0.01,43,i
+207,242313,8,Oscar Mingueza,Defender,27,0,0,392,0.07,0.14,42,a
+208,232185,8,Ismaïla Sarr,Midfielder,28,0,0,15,0.00,0.01,62,i
+210,496221,8,Adam Wharton,Midfielder,22,1,1,1330,0.58,1.54,53,a
+211,488024,8,Yéremy Pino Santos,Midfielder,24,3,4,991,2.31,1.98,55,a
+212,108413,8,Will Hughes,Midfielder,31,0,0,44,0.00,0.04,42,a
+213,152551,8,Jefferson Lerma Solís,Midfielder,32,1,0,418,1.02,0.06,48,a
+214,209400,8,Daichi Kamada,Midfielder,30,1,3,1308,1.39,0.93,50,a
+215,489706,8,Justin Devenny,Midfielder,23,0,0,0,0.00,0.00,50,u
+216,606921,8,Romain Esse,Midfielder,21,0,0,0,0.00,0.00,50,u
+217,536694,8,Matheus França de Oliveira,Midfielder,22,0,0,0,0.00,0.00,49,u
+218,438464,8,Cheick Doucouré,Midfielder,26,0,0,0,0.00,0.00,47,a
+219,450542,8,Jesurun Rak-Sakyi,Midfielder,24,0,0,0,0.00,0.00,49,u
+220,590014,8,Rio Cardines,Defender,20,0,0,0,0.00,0.00,45,u
+221,672492,8,Joél Drakes-Thomas,Midfielder,17,0,0,0,0.00,0.00,43,a
+222,247412,8,Jørgen Strand Larsen,Forward,26,3,2,712,2.60,0.57,59,a
+223,231747,8,Jean-Philippe Mateta,Forward,29,5,0,399,4.92,0.05,64,a
+224,205533,8,Eddie Nketiah,Forward,27,1,1,316,2.15,0.63,53,a
+225,660392,8,Christantus Uche,Forward,,0,0,0,0.00,0.00,50,u
+241,433154,8,Dwight McNeil,Midfielder,27,0,0,540,0.71,0.56,52,a
+555,169593,8,Remi Matthews,Goalkeeper,32,0,0,0,0.00,0.00,39,a
+577,223723,8,Takehiro Tomiyasu,Defender,28,0,0,189,0.00,0.03,43,a
+588,570794,8,Anan Khalaili,Defender,22,1,0,894,1.28,1.04,49,a
+595,559152,8,Zavier Gozo,Midfielder,19,0,0,36,0.44,0.03,48,a
+633,605972,8,Honest Ahanor,Defender,18,0,0,160,0.00,0.01,45,a
+643,172850,8,Ben Chilwell,Defender,29,1,0,235,0.27,0.11,43,a
+644,450063,8,Quinten Timber,Midfielder,25,0,2,598,0.49,0.40,49,a
+647,533646,8,Darío Osorio,Midfielder,22,0,5,234,0.33,1.06,54,a
+21,128295,9,Christian Nørgaard,Midfielder,32,0,0,10,0.00,0.00,48,i
+209,242898,9,Brennan Johnson,Midfielder,25,0,0,438,1.16,0.39,57,a
+226,111234,9,Jordan Pickford,Goalkeeper,32,0,0,1350,0.00,0.09,55,a
+227,229600,9,Mark Travers,Goalkeeper,27,0,0,0,0.00,0.00,50,a
+228,138001,9,Tom King,Goalkeeper,31,0,0,0,0.00,0.00,44,a
+229,17761,9,James Tarkowski,Defender,34,1,1,1029,0.18,0.14,61,a
+230,480455,9,Jarrad Branthwaite,Defender,24,0,1,1249,1.18,0.26,55,a
+231,106611,9,Michael Keane,Defender,33,0,0,323,0.18,0.02,46,a
+232,512462,9,Jake O'Brien,Defender,25,1,0,486,0.51,0.09,48,a
+233,224967,9,Vitalii Mykolenko,Defender,27,0,1,1243,0.23,0.83,45,a
+234,243571,9,Nathan Patterson,Defender,25,0,0,0,0.00,0.00,45,u
+235,499300,9,Adam Aznou,Defender,20,0,0,0,0.00,0.00,40,u
+236,215413,9,Kiernan Dewsbury-Hall,Midfielder,28,4,2,1321,3.17,1.72,67,a
+238,114283,9,Jack Grealish,Midfielder,31,0,0,679,0.28,1.85,65,a
+239,232928,9,James Garner,Midfielder,25,0,0,1222,0.77,1.66,60,a
+242,550615,9,Tyrique George,Midfielder,20,1,1,732,0.62,1.22,55,a
+243,502697,9,Carlos Alcaraz Durán,Midfielder,24,0,0,50,0.39,0.06,47,a
+244,609873,9,Harrison Armstrong,Midfielder,19,0,1,1020,1.07,0.81,50,a
+245,496661,9,Tyler Dibling,Midfielder,20,1,1,366,0.72,0.62,53,a
+246,513466,9,Merlin Röhl,Midfielder,24,0,1,923,0.11,0.46,49,a
+247,244860,9,Hayden Hackney,Midfielder,24,0,1,489,0.17,0.50,52,a
+248,486385,9,Norberto Bercique Gomes Betuncal,Forward,28,0,0,31,0.09,0.00,54,u
+249,586309,9,Thierno Barry,Forward,24,7,2,1242,9.24,0.51,57,a
+649,154043,9,Ainsley Maitland-Niles,Defender,29,1,1,374,0.06,0.75,43,a
+654,629068,9,Braiden Graham,Midfielder,19,0,0,0,0.00,0.00,44,a
+676,565410,9,George Pickford,Goalkeeper,19,0,0,0,0.00,0.00,40,a
+250,80201,10,Bernd Leno,Goalkeeper,34,0,0,1350,0.00,0.00,45,a
+251,86873,10,Benjamin Lecomte,Goalkeeper,35,0,0,0,0.00,0.00,39,i
+252,505079,10,Alfie McNally,Goalkeeper,,0,0,0,0.00,0.00,40,u
+253,174874,10,Joachim Andersen,Defender,30,0,0,213,0.01,0.10,50,a
+254,169528,10,Antonee Robinson,Defender,29,0,1,1109,0.43,0.92,43,a
+255,246301,10,Jorge Cuenca Barreno,Defender,27,0,0,156,0.00,0.04,44,a
+256,167074,10,Kenny Tete,Defender,31,1,0,511,0.35,0.37,44,a
+257,232892,10,Calvin Bassey,Defender,26,0,1,1260,0.47,0.17,45,a
+258,166477,10,Timothy Castagne,Defender,31,0,2,836,0.81,0.97,45,a
+261,153133,10,Alex Iwobi,Midfielder,30,1,1,1134,1.73,3.18,54,a
+262,209289,10,Emile Smith Rowe,Midfielder,26,0,0,41,0.06,0.02,52,d
+263,560552,10,Kevin Santos Lopes de Macedo,Midfielder,23,0,0,227,0.31,0.44,51,a
+264,477555,10,Oscar Bobb,Midfielder,23,1,1,805,2.13,1.76,54,i
+265,207189,10,Sander Berge,Midfielder,28,0,1,1186,1.06,0.96,48,a
+266,76357,10,Tom Cairney,Midfielder,35,0,0,114,0.05,0.28,49,a
+268,577725,10,Josh King,Midfielder,19,2,2,1063,2.38,1.39,52,i
+269,184349,10,Ryan Sessegnon,Defender,26,1,0,402,0.43,0.55,43,i
+270,153366,10,Harrison Reed,Midfielder,31,0,0,0,0.00,0.00,42,a
+271,244042,10,Rodrigo Muniz Carvalho,Forward,25,4,1,519,2.84,0.31,53,a
+272,631786,10,Jonah Kusi-Asare,Forward,19,0,0,0,0.00,0.00,42,a
+569,551466,10,Gonzalo García,Forward,22,1,0,948,4.80,0.79,56,a
+570,571779,10,César Palacios,Midfielder,22,1,1,433,1.32,0.16,52,a
+580,463210,10,Shea Charles,Midfielder,23,0,1,1147,0.83,1.61,49,a
+610,547686,10,Luc De Fougerolles,Defender,21,0,0,0,0.00,0.00,40,u
+626,616069,10,Macaulay Zepa,Midfielder,18,0,0,13,0.05,0.19,44,a
+635,551050,10,Hugo Larsson,Midfielder,22,1,0,203,0.73,0.32,50,d
+636,500033,10,Manuel Ángel Morán Ibáñez,Midfielder,22,0,0,32,0.00,0.03,50,a
+650,442299,10,David Affengruber,Defender,25,0,0,1080,0.66,0.25,44,a
+674,605845,10,Dino Kaiser,Goalkeeper,19,0,0,0,0.00,0.00,40,a
+680,628799,10,Dan Casey,Midfielder,19,0,0,0,0.00,0.00,45,a
+240,490094,11,Tim Iroegbunam,Midfielder,23,1,1,405,0.52,0.16,50,i
+273,167825,11,Dillon Phillips,Goalkeeper,31,0,0,0,0.00,0.00,39,a
+274,105666,11,Jack Butland,Goalkeeper,33,0,0,0,0.00,0.00,44,a
+275,494950,11,Harvey Cartwright,Goalkeeper,24,0,0,0,0.00,0.00,40,u
+276,444307,11,Thimothée Lo-Tutala,Goalkeeper,23,0,0,0,0.00,0.00,40,u
+277,108416,11,John Egan,Defender,34,0,0,1112,0.35,0.20,39,a
+278,501902,11,Charlie Hughes,Defender,23,0,0,0,0.00,0.00,39,a
+279,146426,11,Semi Ajayi,Defender,33,1,0,1301,1.11,0.05,42,a
+280,193278,11,Lewie Coyle,Defender,31,0,0,982,0.33,0.14,40,a
+281,433590,11,Cody Drameh,Defender,25,0,0,65,0.05,0.00,40,u
+282,232351,11,Ryan Giles,Defender,26,0,2,934,0.02,0.83,40,a
+283,449428,11,Matty Jacob,Defender,25,0,0,0,0.00,0.00,40,u
+284,661800,11,Cathal McCarthy,Defender,,0,0,0,0.00,0.00,40,a
+285,160817,11,Paddy McNair,Defender,31,0,0,27,0.00,0.00,39,a
+286,540324,11,Mohamed Belloumi,Midfielder,24,4,4,981,3.12,1.52,51,a
+287,232905,11,Liam Millar,Midfielder,27,1,0,50,0.58,0.00,50,u
+288,171270,11,Kieran Dowell,Midfielder,29,0,0,0,0.00,0.00,43,a
+289,101282,11,Matt Crooks,Midfielder,32,0,1,695,0.29,0.19,43,a
+290,243413,11,Regan Slater,Midfielder,27,1,2,1300,0.70,1.21,45,a
+291,465525,11,Eliot Matazo,Midfielder,24,0,0,0,0.00,0.00,45,i
+292,208481,11,Abdülkadir Ömür,Midfielder,27,0,0,0,0.00,0.00,48,a
+293,490161,11,Abu Kamara,Midfielder,23,0,0,0,0.00,0.00,50,u
+294,553783,11,Óscar Zambrano,Midfielder,22,0,0,0,0.00,0.00,44,a
+295,169432,11,Oli McBurnie,Forward,30,7,4,1204,5.22,0.41,56,i
+296,213292,11,David Akintola,Midfielder,30,0,0,0,0.00,0.00,50,u
+297,470294,11,Darko Gyabi,Midfielder,22,0,0,0,0.00,0.00,44,d
+298,500957,11,Enis Destan,Forward,24,0,0,0,0.00,0.00,45,u
+299,534392,11,Mason Burstow,Forward,23,0,0,0,0.00,0.00,45,u
+340,462635,11,Joe Gelhardt,Midfielder,24,1,0,128,1.24,0.08,50,a
+556,169359,11,Matt Targett,Defender,31,0,0,5,0.00,0.00,38,i
+563,445028,11,Hidemasa Morita,Midfielder,31,0,0,106,0.00,0.01,49,i
+572,473284,11,Konstantinos Tzolakis,Goalkeeper,24,0,0,1350,0.00,0.00,47,a
+574,552946,11,Jens Hjertø-Dahl,Midfielder,21,0,0,68,0.13,0.01,47,a
+576,608227,11,Elliot Stroud,Midfielder,24,0,1,700,0.18,0.32,49,i
+585,597462,11,Lucas Herrington,Defender,19,0,0,455,0.02,0.06,39,a
+586,606930,11,Nobel Mendy,Defender,22,1,1,969,0.70,0.01,41,a
+589,469266,11,Lucas Gourna-Douath,Midfielder,23,1,1,522,0.20,0.31,49,a
+617,490884,11,Mohamed-Ali Cho,Midfielder,22,1,0,314,1.11,0.92,50,a
+632,626751,11,Ilyas Ansah,Forward,22,0,0,59,0.04,0.01,49,a
+637,631000,11,Robinio Vaz,Forward,19,0,0,50,0.00,0.01,50,a
+638,496181,11,Brooke Norton-Cuffy,Defender,22,0,0,369,0.10,0.03,39,a
+642,243951,11,Sorba Thomas,Midfielder,27,1,1,620,0.79,0.89,55,a
+645,647839,11,Christos Mouzakitis,Midfielder,19,0,0,18,0.00,0.01,50,a
+259,219924,12,Issa Diop,Defender,29,0,0,1305,0.12,0.18,38,a
+267,212314,12,Saša Lukić,Midfielder,30,0,1,874,0.02,0.52,49,a
+300,108813,12,Christian Walton,Goalkeeper,31,0,0,990,0.00,0.04,44,a
+301,112520,12,Alex Palmer,Goalkeeper,30,0,0,0,0.00,0.00,39,a
+302,50093,12,David Button,Goalkeeper,37,0,0,0,0.00,0.00,39,a
+303,183015,12,Cédric Kipré,Defender,30,0,0,47,0.04,0.00,38,a
+304,216616,12,Dara O'Shea,Defender,27,1,0,1350,0.54,0.43,39,a
+305,455084,12,Leif Davis,Defender,26,3,2,1342,1.94,0.90,40,a
+306,449429,12,Jacob Greaves,Defender,26,0,0,634,0.10,0.10,38,a
+307,222018,12,Ben Johnson,Defender,26,0,0,0,0.00,0.00,40,u
+308,176420,12,Darnell Furlong,Defender,31,0,0,107,0.00,0.00,39,i
+309,501390,12,Marcelino Núñez,Midfielder,26,0,0,142,0.03,0.09,47,a
+310,241117,12,Azor Matusiwa,Midfielder,28,0,1,108,0.00,0.03,49,a
+311,149929,12,Wes Burns,Midfielder,32,0,0,0,0.00,0.00,50,u
+312,231899,12,Jack Taylor,Midfielder,28,0,0,0,0.00,0.00,44,a
+313,443261,12,Jack Clarke,Midfielder,26,2,2,467,1.30,0.79,52,a
+314,229164,12,Chiedozie Ogbene,Midfielder,29,0,0,0,0.00,0.00,49,u
+315,531442,12,Abdul Fatawu,Midfielder,22,0,2,904,0.94,2.04,53,a
+316,543968,12,Emersonn Correia da Silva,Forward,22,3,1,930,3.47,0.26,53,a
+317,222625,12,George Hirst,Forward,27,0,0,0,0.00,0.00,50,u
+318,481624,12,Jaden Philogene,Midfielder,24,0,0,368,0.25,0.13,53,a
+319,172453,12,Sam Szmodics,Midfielder,31,0,0,0,0.00,0.00,50,u
+320,147675,12,Chuba Akpom,Forward,31,1,0,124,1.30,0.00,49,a
+321,557012,12,Sindre Walle Egeli,Forward,20,0,0,19,0.10,0.00,43,a
+322,462387,12,Ali Al-Hamadi,Forward,24,0,0,0,0.00,0.00,50,u
+323,461587,12,Kasey McAteer,Midfielder,25,0,0,42,0.05,0.00,42,a
+324,232457,12,Anis Mehmeti,Midfielder,25,0,0,0,0.00,0.00,47,a
+554,546600,12,Kayne van Oevelen,Goalkeeper,23,0,0,0,0.00,0.00,45,u
+562,442967,12,Daizen Maeda,Midfielder,29,1,0,591,1.24,0.08,51,a
+564,240514,12,Kjell Scherpen,Goalkeeper,26,0,0,360,0.00,0.01,43,a
+571,216055,12,Florentino Ibrain Morris Luís,Midfielder,27,2,0,637,0.48,0.26,48,a
+591,474120,12,Julio Enciso,Midfielder,22,2,3,1230,2.79,2.78,55,a
+592,572584,12,Abdoul Ouattara,Defender,21,1,3,987,0.29,0.54,40,a
+602,524180,12,Cameron Humphreys,Midfielder,23,0,0,0,0.00,0.00,45,u
+619,218543,12,Exequiel Palacios,Midfielder,28,0,0,868,0.02,0.44,50,i
+640,431639,12,Zian Flemming,Forward,28,2,0,338,2.07,0.06,54,a
+260,153682,13,Harry Wilson,Midfielder,29,0,1,482,0.59,0.55,61,a
+326,201595,13,Lucas Estella Perri,Goalkeeper,29,0,0,0,0.00,0.00,45,u
+327,434752,13,Jaka Bijol,Defender,27,0,0,259,0.13,0.00,49,a
+329,214225,13,Joe Rodon,Defender,29,0,0,218,0.10,0.06,42,a
+330,226182,13,Jayden Bogle,Defender,26,2,1,1165,2.45,1.25,49,a
+331,243526,13,Gabriel Gudmundsson,Defender,27,0,2,983,0.30,0.66,45,d
+332,220627,13,James Justin,Defender,28,1,0,1271,0.83,1.40,46,d
+333,437738,13,Sebastiaan Bornauw,Defender,27,0,0,0,0.00,0.00,45,u
+334,522047,13,Tarik Muharemović,Defender,23,0,2,1350,1.16,0.33,54,a
+335,466525,13,Anton Stach,Midfielder,28,1,0,771,1.54,0.71,59,a
+336,435997,13,Noah Okafor,Midfielder,26,4,0,735,1.40,0.71,57,i
+337,427637,13,Brenden Aaronson,Midfielder,26,1,0,379,0.23,0.06,51,i
+338,199598,13,Ethan Ampadu,Midfielder,26,0,3,1350,0.59,0.99,53,a
+339,180135,13,Sean Longstaff,Midfielder,29,2,1,492,1.11,0.65,48,a
+341,492859,13,Wilfried Gnonto,Midfielder,23,0,0,0,0.00,0.00,50,u
+342,221399,13,Jack Harrison,Midfielder,30,0,0,0,0.00,0.00,50,u
+343,200617,13,Daniel James,Midfielder,29,0,0,161,0.41,0.05,49,a
+344,486520,13,Ilia Gruev,Midfielder,26,0,0,11,0.00,0.00,50,a
+345,248056,13,Tanaka Ao,Midfielder,28,0,2,986,1.93,0.34,49,a
+346,177815,13,Dominic Calvert-Lewin,Forward,29,7,2,1299,7.57,0.74,64,d
+347,174594,13,Lukas Nmecha,Forward,28,0,2,256,0.78,0.36,52,a
+348,235826,13,Joël Piroe,Forward,27,0,0,0,0.00,0.00,50,u
+349,565297,13,Mateo Joseph Fernández-Regatillo,Forward,23,0,0,0,0.00,0.00,44,i
+385,432720,13,James Trafford,Goalkeeper,24,0,0,1350,0.00,0.02,52,a
+598,173774,13,Nico Elvedi,Defender,30,0,1,1118,0.66,0.96,45,a
+603,643970,13,Jayden Lienou,Defender,18,0,0,0,0.00,0.00,40,a
+604,592740,13,Alfie Cresswell,Midfielder,19,0,0,0,0.00,0.00,44,a
+625,97846,13,Alex Cairns,Goalkeeper,33,0,0,0,0.00,0.00,39,a
+629,155465,13,Michael Zetterer,Goalkeeper,31,0,0,0,0.00,0.00,40,a
+641,437497,13,Melvin Bard,Defender,26,0,0,161,0.00,0.04,45,a
+648,587982,13,Jean-Mattéo Bahoya,Midfielder,21,0,0,11,0.02,0.03,48,a
+350,116535,14,Alisson Becker,Goalkeeper,34,0,0,1350,0.00,0.01,55,a
+351,449027,14,Giorgi Mamardashvili,Goalkeeper,26,0,0,0,0.00,0.00,48,a
+352,155503,14,Freddie Woodman,Goalkeeper,29,0,0,0,0.00,0.00,39,a
+353,586268,14,Armin Pecsi,Goalkeeper,,0,0,0,0.00,0.00,40,u
+354,432987,14,Vitezslav Jaros,Goalkeeper,25,0,0,0,0.00,0.00,40,i
+355,464353,14,Harvey Davies,Goalkeeper,23,0,0,0,0.00,0.00,39,a
+356,97032,14,Virgil van Dijk,Defender,35,0,0,1260,0.75,0.52,65,d
+357,216094,14,Jeremie Frimpong,Defender,26,0,0,299,0.06,0.86,51,a
+358,544877,14,Milos Kerkez,Defender,23,0,0,1209,0.27,0.57,52,a
+359,171287,14,Joe Gomez,Defender,29,0,0,105,0.10,0.01,49,a
+360,492777,14,Conor Bradley,Defender,23,0,0,0,0.00,0.00,49,i
+361,519440,14,Wellity Lucky,Defender,20,0,0,0,0.00,0.00,39,a
+362,606702,14,Jeremy Jacquet,Defender,21,0,0,1312,1.05,0.36,52,a
+363,647681,14,Giovanni Leoni,Defender,19,0,0,0,0.00,0.00,39,i
+364,214285,14,Kostas Tsimikas,Defender,30,0,0,137,0.04,0.14,48,a
+365,489580,14,Calvin Ramsay,Defender,23,0,0,0,0.00,0.00,40,u
+366,494595,14,Florian Wirtz,Midfielder,23,3,7,1231,3.28,3.73,81,a
+367,243298,14,Cody Gakpo,Midfielder,27,1,3,691,1.51,2.03,70,a
+368,424876,14,Dominik Szoboszlai,Midfielder,26,3,1,1021,2.97,2.44,69,a
+369,611922,14,Rio Ngumoha,Midfielder,18,1,1,433,1.07,1.91,57,a
+370,223541,14,Federico Chiesa,Midfielder,29,0,0,2,0.00,0.00,53,a
+371,441266,14,Ryan Gravenberch,Midfielder,24,0,1,341,0.17,0.17,58,i
+372,243016,14,Alexis Mac Allister,Midfielder,27,1,1,1007,1.38,1.34,54,a
+373,206915,14,Curtis Jones,Midfielder,25,0,0,0,0.00,0.00,55,u
+374,158983,14,Endo Wataru,Midfielder,33,0,0,0,0.00,0.00,48,i
+375,591386,14,Trey Nyoni,Midfielder,19,0,0,450,0.31,0.41,48,a
+376,535928,14,Stefan Bajčetić Maquieira,Midfielder,22,0,0,0,0.00,0.00,50,u
+377,551499,14,Victor Munoz,Midfielder,23,3,2,718,2.00,0.65,64,a
+378,491501,14,James McConnell,Midfielder,22,0,0,1,0.00,0.00,43,a
+379,219168,14,Alexander Isak,Forward,27,7,1,1153,7.65,0.64,93,a
+380,510663,14,Hugo Ekitiké,Forward,24,0,0,0,0.00,0.00,74,i
+381,514514,14,Lewis Koumas,Midfielder,21,0,0,184,0.90,0.04,49,a
+382,500058,14,Jayden Danns,Forward,20,0,0,0,0.00,0.00,45,a
+383,444884,14,Harvey Elliott,Midfielder,23,0,0,0,0.00,0.00,54,u
+579,445087,14,Ronald Araujo,Defender,27,0,0,1019,1.32,0.43,55,a
+627,482616,14,Bradley Barcola,Midfielder,24,1,4,809,2.84,1.65,80,a
+678,462491,14,Luke Chambers,Defender,22,0,0,0,0.00,0.00,40,a
+682,718875,14,Talla Ndiaye,Defender,18,0,0,0,0.00,0.00,40,a
+155,448047,15,Enzo Fernández,Midfielder,25,3,0,927,2.49,1.73,68,a
+237,440993,15,Iliman Ndiaye,Midfielder,26,1,5,1079,3.14,1.99,56,a
+384,204936,15,Gianluigi Donnarumma,Goalkeeper,27,0,0,1350,0.00,0.00,54,a
+386,122074,15,Marcus Bettinelli,Goalkeeper,34,0,0,0,0.00,0.00,44,a
+387,472769,15,Nico O'Reilly,Defender,21,0,1,543,1.56,0.70,62,a
+388,209036,15,Marc Guéhi,Defender,26,1,1,1170,0.95,0.90,59,a
+389,465351,15,Matheus Nunes,Defender,28,0,0,783,0.15,0.66,59,a
+390,171314,15,Rúben dos Santos Gato Alves Dias,Defender,29,0,0,1170,0.92,0.92,55,a
+391,477424,15,Joško Gvardiol,Defender,24,1,6,1006,1.08,1.29,55,a
+392,448514,15,Rayan Aït-Nouri,Defender,25,0,0,0,0.00,0.00,51,a
+393,578153,15,Abdukodir Khusanov,Defender,22,0,0,912,0.15,0.37,53,a
+394,494307,15,Max Alleyne,Defender,21,0,0,0,0.00,0.00,50,u
+395,477064,15,Rico Lewis,Defender,22,0,0,101,0.17,0.03,43,a
+396,616222,15,Vitor de Oliveira Nunes dos Reis,Defender,20,0,0,1,0.00,0.00,44,a
+397,437730,15,Antoine Semenyo,Midfielder,26,2,3,691,1.03,1.56,81,a
+398,209244,15,Phil Foden,Midfielder,26,1,2,488,2.53,1.81,68,a
+399,466052,15,Rayan Cherki,Midfielder,23,5,2,603,2.04,1.89,75,a
+400,248875,15,Jérémy Doku,Midfielder,24,1,4,746,1.00,2.50,74,a
+402,220566,15,Rodrigo 'Rodri' Hernandez Cascante,Midfielder,30,0,0,0,0.00,0.00,65,u
+404,433036,15,Tijjani Reijnders,Midfielder,28,0,0,0,0.00,0.00,60,u
+406,91651,15,Mateo Kovačić,Midfielder,32,0,1,173,0.24,0.26,53,d
+407,575204,15,Claudio Echeverri,Midfielder,20,0,0,0,0.00,0.00,49,u
+408,155405,15,Kalvin Phillips,Midfielder,31,0,0,0,0.00,0.00,50,u
+409,590039,15,Divine Mukasa,Midfielder,19,0,0,0,0.00,0.00,45,u
+410,649208,15,Jeremy Monga,Midfielder,17,0,0,0,0.00,0.00,49,u
+411,223094,15,Erling Haaland,Forward,26,13,0,1339,11.51,1.03,158,a
+481,215379,15,Elliot Anderson,Midfielder,24,1,2,1220,0.61,2.46,62,a
+587,106921,15,Gerónimo Rulli,Goalkeeper,34,0,0,0,0.00,0.00,49,a
+616,637238,15,Ayyoub Bouaddi,Midfielder,19,0,1,556,0.23,0.44,55,a
+621,616288,15,Ryan McAidoo,Midfielder,18,0,0,32,0.10,0.07,43,a
+622,554054,15,Kaden Braithwaite,Defender,18,0,0,1,0.00,0.00,39,a
+628,624777,15,Allan Andrade Elias,Midfielder,22,0,0,41,0.02,0.04,60,a
+653,595480,15,Floyd Samba,Midfielder,17,0,0,0,0.00,0.00,44,a
+43,166989,16,Youri Tielemans,Midfielder,29,1,1,1025,1.17,1.32,56,a
+131,535301,16,Carlos Baleba,Midfielder,22,0,0,232,0.14,0.05,48,i
+162,532605,16,Andrey Nascimento dos Santos,Midfielder,22,0,0,506,0.24,0.37,46,a
+325,59735,16,Karl Darlow,Goalkeeper,36,0,0,0,0.00,0.00,44,a
+412,465247,16,Senne Lammens,Goalkeeper,24,0,0,1350,0.00,0.04,47,a
+413,451302,16,Altay Bayındır,Goalkeeper,28,0,0,0,0.00,0.00,45,u
+414,21205,16,Tom Heaton,Goalkeeper,40,0,0,0,0.00,0.00,40,a
+415,596777,16,Patrick Dorgu,Midfielder,22,1,2,421,1.87,0.42,57,a
+416,209365,16,Matthijs de Ligt,Defender,27,0,0,256,0.16,0.11,49,d
+417,216051,16,Diogo Dalot Teixeira,Defender,27,0,1,1083,0.37,1.15,47,a
+418,95658,16,Harry Maguire,Defender,33,0,1,1179,1.38,0.62,45,a
+419,221820,16,Lisandro Martínez,Defender,28,0,0,791,0.29,0.88,48,d
+420,550864,16,Leny Yoro,Defender,21,0,0,630,0.18,0.39,48,i
+421,606745,16,Ayden Heaven,Defender,20,0,0,340,0.12,0.05,42,a
+422,230001,16,Noussair Mazraoui,Defender,29,0,1,271,0.24,0.13,43,a
+423,106760,16,Luke Shaw,Defender,31,1,1,695,0.63,0.78,42,a
+424,577974,16,Harry Amass,Defender,19,0,0,0,0.00,0.00,39,a
+425,547676,16,Tyler Fredricson,Defender,21,0,0,0,0.00,0.00,40,u
+426,141746,16,Bruno Borges Fernandes,Midfielder,32,5,4,1260,5.02,3.93,117,a
+427,446008,16,Bryan Mbeumo,Midfielder,27,5,2,1168,6.62,2.28,76,a
+428,430871,16,Matheus Santos Carneiro da Cunha,Midfielder,27,3,4,872,2.45,1.52,78,d
+429,176297,16,Marcus Rashford,Midfielder,29,0,1,397,0.94,1.01,68,a
+430,184341,16,Mason Mount,Midfielder,27,0,0,376,1.40,0.44,54,a
+431,493250,16,Amad Diallo,Midfielder,24,0,0,474,1.56,0.55,57,a
+432,516895,16,Kobbie Mainoo,Midfielder,21,0,1,859,0.51,0.89,55,a
+433,232112,16,Manuel Ugarte Ribeiro,Midfielder,25,0,0,0,0.00,0.00,50,i
+434,547037,16,Jack Fletcher,Midfielder,19,0,0,0,0.00,0.00,48,a
+435,576628,16,Shea Lacey,Midfielder,19,0,0,84,0.43,0.15,49,a
+436,490881,16,Toby Collyer,Midfielder,22,0,0,0,0.00,0.00,50,u
+437,576620,16,Bendito Mantato,Midfielder,,0,0,0,0.00,0.00,43,a
+438,519913,16,Tyler Fletcher,Midfielder,19,0,0,0,0.00,0.00,43,a
+439,485711,16,Benjamin Sesko,Forward,23,1,0,76,0.39,0.01,68,i
+440,458249,16,Joshua Zirkzee,Forward,25,1,0,345,1.37,0.64,53,a
+441,596047,16,Chido Obi,Forward,19,0,0,0,0.00,0.00,45,u
+683,576622,16,Daniel Armer,Defender,19,0,0,0,0.00,0.00,40,a
+405,465694,17,Nico González Iglesias,Midfielder,24,0,1,682,0.05,0.81,55,a
+442,98747,17,Nick Pope,Goalkeeper,34,0,0,0,0.00,0.00,48,a
+443,81441,17,Mark Gillespie,Goalkeeper,34,0,0,0,0.00,0.00,44,a
+444,554578,17,Ewen Jaouen,Goalkeeper,20,0,0,0,0.00,0.00,44,i
+445,465642,17,Malick Thiaw,Defender,25,1,1,1165,0.60,1.10,49,a
+446,119471,17,Fabian Schär,Defender,34,0,0,210,0.12,0.04,48,a
+447,220237,17,Sven Botman,Defender,26,1,0,633,0.21,0.22,50,a
+448,78916,17,Dan Burn,Defender,34,0,0,719,0.51,0.22,48,a
+449,487838,17,Lewis Hall,Defender,22,1,1,1349,0.78,1.42,52,a
+450,441191,17,Tino Livramento,Defender,24,0,1,183,0.02,0.01,48,i
+451,545477,17,Alex Murphy,Defender,22,0,0,0,0.00,0.00,40,u
+453,201666,17,Harvey Barnes,Midfielder,29,6,3,1321,4.73,1.69,65,a
+454,449434,17,Anthony Elanga,Midfielder,24,2,1,629,1.21,0.86,60,d
+456,232653,17,Jacob Ramsey,Midfielder,25,1,0,455,0.42,0.32,48,a
+457,114243,17,Jacob Murphy,Midfielder,31,1,3,621,0.45,1.36,59,a
+458,180974,17,Joelinton Cássio Apolinário de Lira,Midfielder,30,0,1,365,0.18,0.20,54,a
+459,547719,17,Lewis Miley,Midfielder,20,0,0,1023,0.33,0.54,55,a
+460,200089,17,Joe Willock,Midfielder,27,2,2,844,2.60,0.46,50,d
+461,611665,17,Bazoumana Touré,Midfielder,20,1,0,132,0.37,0.28,56,a
+462,636852,17,Sean Steur,Midfielder,18,0,0,372,0.06,0.12,46,a
+463,470313,17,Nick Woltemade,Forward,24,0,1,19,0.02,0.01,59,u
+464,216646,17,Yoane Wissa,Forward,30,1,1,763,3.48,0.19,57,a
+465,538207,17,William Osula,Forward,23,1,2,665,0.91,0.35,58,a
+466,599303,17,Sean Neave,Forward,19,0,0,0,0.00,0.00,45,u
+559,632794,17,Aladji Bamba,Midfielder,20,0,0,63,0.00,0.04,47,a
+567,470551,17,Lukás Hornícek,Goalkeeper,24,0,0,1350,0.03,0.00,50,a
+593,463726,17,Amar Dedic,Defender,24,0,2,794,0.18,0.40,43,a
+609,553746,17,Leo Shahar,Defender,19,0,0,0,0.00,0.00,40,u
+634,613221,17,Matias Fernandez-Pardo,Forward,21,2,0,403,1.36,0.41,58,a
+659,665243,17,Mason Miley,Midfielder,18,0,0,0,0.00,0.00,45,a
+663,578512,17,Miodrag Pivas,Defender,21,0,0,0,0.00,0.00,40,a
+664,601767,17,Vakhtang Salia,Forward,19,0,0,0,0.00,0.00,45,a
+665,655585,17,Michael Mills,Midfielder,17,0,0,0,0.00,0.00,45,a
+666,671875,17,Kyran Thompson,Midfielder,17,0,0,0,0.00,0.00,45,a
+681,749271,17,Afner Bernardinho Cá,Forward,19,0,0,0,0.00,0.00,45,a
+167,463034,18,Liam Delap,Forward,23,4,2,993,4.22,0.79,53,a
+201,247348,18,Daniel Muñoz Mejía,Defender,30,0,2,1077,1.10,1.02,52,a
+467,85633,18,Matz Sels,Goalkeeper,34,0,0,1350,0.00,0.07,49,a
+468,221389,18,John Victor Maciel Furtado,Goalkeeper,30,0,0,0,0.00,0.00,44,a
+469,215136,18,Neco Williams,Defender,25,1,1,1302,1.06,1.40,48,a
+470,485047,18,Felipe Rodrigues da Silva,Defender,25,0,0,0,0.00,0.00,50,u
+471,227444,18,Nikola Milenković,Defender,29,0,0,720,0.21,0.14,54,a
+472,575476,18,Murillo Costa dos Santos,Defender,24,0,1,1349,1.40,0.75,55,s
+473,159506,18,Ola Aina,Defender,30,0,0,441,0.06,0.54,41,a
+474,575458,18,Jair Paula da Cunha Filho,Defender,21,1,0,1164,0.65,0.21,44,a
+475,500151,18,Nicolò Savona,Defender,23,0,0,0,0.00,0.00,45,i
+476,204822,18,Omar Richards,Defender,28,0,0,0,0.00,0.00,39,a
+477,549067,18,Zach Abbott,Defender,20,0,0,0,0.00,0.00,40,u
+478,470315,18,Luca Netz,Defender,23,0,0,97,0.00,0.03,44,a
+479,538638,18,Tyler Bindon,Defender,21,0,0,0,0.00,0.00,40,u
+480,222531,18,Morgan Gibbs-White,Midfielder,26,3,4,1260,5.06,3.34,80,a
+482,209046,18,Callum Hudson-Odoi,Midfielder,26,0,0,76,0.21,0.10,57,a
+483,456512,18,Dan Ndoye,Midfielder,26,3,1,804,3.30,1.39,54,a
+484,503301,18,Omari Hutchinson,Midfielder,23,0,0,0,0.00,0.00,54,u
+485,476887,18,Dilane Bakwa,Midfielder,24,0,0,0,0.00,0.00,55,u
+486,432714,18,James McAtee,Midfielder,24,0,0,995,1.43,1.79,55,i
+487,250199,18,Nicolás Domínguez,Midfielder,28,0,0,74,0.00,0.01,47,i
+488,210462,18,Ibrahim Sangaré,Midfielder,29,0,0,231,0.11,0.12,46,a
+489,204968,18,Ryan Yates,Midfielder,29,1,0,367,0.65,0.05,43,a
+490,60689,18,Chris Wood,Forward,35,0,0,204,1.65,0.02,56,a
+491,482973,18,Igor Jesus Maciel da Cruz,Forward,25,2,0,526,2.14,0.14,56,d
+493,465680,18,Arnaud Kalimuendo,Forward,24,0,0,67,0.03,0.00,53,a
+558,204561,18,Xaver Schlager,Midfielder,29,0,2,1154,0.49,1.06,49,a
+581,568420,18,Ousmane Diomande,Defender,23,0,0,613,0.45,0.03,53,a
+590,428971,18,Steven Benda,Goalkeeper,28,0,0,0,0.00,0.00,45,a
+679,595085,18,Grady McDonnell,Midfielder,18,0,0,0,0.00,0.00,45,a
+112,469142,19,Jan Paul van Hecke,Defender,26,2,0,1215,1.81,0.90,53,d
+147,109646,19,Tosin Adarabioyo,Defender,29,0,0,120,0.09,0.04,43,d
+401,438234,19,Omar Marmoush,Forward,27,1,1,843,1.18,0.43,70,a
+403,510281,19,Sávio Moreira de Oliveira,Midfielder,22,0,0,355,0.59,0.95,64,i
+455,432422,19,Sandro Tonali,Midfielder,26,0,1,1147,1.38,1.55,52,d
+494,184254,19,Guglielmo Vicario,Goalkeeper,30,0,0,0,0.00,0.00,45,u
+495,214572,19,Brandon Austin,Goalkeeper,27,0,0,0,0.00,0.00,40,a
+496,485055,19,Antonín Kinský,Goalkeeper,23,0,0,1350,0.00,0.00,45,a
+497,67089,19,Martin Dubravka,Goalkeeper,37,0,0,0,0.00,0.00,38,a
+498,221466,19,Marcos Senesi Barón,Defender,29,0,0,358,0.00,0.18,56,a
+499,441164,19,Pedro Porro Sauceda,Defender,27,0,1,647,1.23,1.11,53,a
+500,221632,19,Cristian Romero,Defender,28,0,0,0,0.00,0.00,50,u
+502,122798,19,Andrew Robertson,Defender,32,0,4,942,0.27,2.43,43,a
+503,491279,19,Micky van de Ven,Defender,25,0,0,1096,0.76,0.32,50,a
+505,232859,19,Djed Spence,Defender,26,0,0,0,0.00,0.00,45,u
+506,487053,19,Destiny Udogie,Defender,24,0,0,342,0.00,0.85,44,a
+507,548308,19,Ashley Phillips,Defender,21,0,0,0,0.00,0.00,45,u
+508,115556,19,Ben Davies,Defender,33,1,0,22,0.04,0.00,39,a
+509,640419,19,Jun'ai Byfield,Defender,,0,0,0,0.00,0.00,40,a
+510,499716,19,James Rowswell,Defender,,0,0,0,0.00,0.00,39,a
+511,616221,19,João Victor de Souza Menezes,Defender,20,0,0,0,0.00,0.00,40,u
+512,460842,19,Mohammed Kudus,Midfielder,26,1,3,922,1.60,1.41,65,a
+513,493362,19,Xavi Simons,Midfielder,23,0,0,0,0.00,0.00,59,i
+514,511499,19,Mathys Tel,Midfielder,21,1,0,495,0.75,0.54,56,a
+515,172780,19,James Maddison,Midfielder,30,3,0,475,1.82,0.93,62,a
+516,202993,19,Rodrigo Bentancur,Midfielder,29,0,0,676,0.60,0.25,54,a
+517,550839,19,Wilson Odobert,Midfielder,22,0,0,0,0.00,0.00,55,i
+518,482442,19,Pape Matar Sarr,Midfielder,24,0,0,0,0.00,0.00,49,u
+519,232787,19,Conor Gallagher,Midfielder,26,1,0,470,1.43,0.33,52,a
+520,570526,19,Lucas Bergvall,Midfielder,20,1,0,233,0.18,0.31,53,a
+521,445044,19,Dejan Kulusevski,Midfielder,26,0,0,73,0.05,0.06,65,a
+522,547701,19,Archie Gray,Midfielder,20,1,0,973,0.64,0.77,49,a
+523,499721,19,Mikey Moore,Midfielder,19,0,0,89,0.40,0.02,50,u
+524,499726,19,Callum Olusesi,Midfielder,19,0,0,0,0.00,0.00,43,a
+525,551226,19,Mateus Fernandes,Midfielder,22,0,1,694,0.38,1.04,56,a
+526,154566,19,Dominic Solanke-Mitchell,Forward,29,2,1,820,3.74,0.37,58,a
+527,212319,19,Richarlison de Andrade,Forward,29,0,0,67,0.00,0.00,59,u
+528,490145,19,Dane Scarlett,Forward,22,0,0,0,0.00,0.00,45,u
+578,465920,19,Mykhailo Mudryk,Midfielder,25,0,0,16,0.00,0.00,52,i
+601,611917,19,Luca Williams-Barnett,Midfielder,18,1,1,340,1.19,0.66,44,a
+671,536108,19,Luca Gunter,Goalkeeper,21,0,0,0,0.00,0.00,40,a
+501,135720,20,Kevin Danso,Defender,28,0,0,646,0.30,0.24,50,a
+529,498016,20,Robin Roefs,Goalkeeper,23,0,0,1350,0.00,0.06,48,a
+530,232571,20,Anthony Patterson,Goalkeeper,26,0,0,0,0.00,0.00,40,u
+531,515046,20,Melker Ellborg,Goalkeeper,23,0,0,0,0.00,0.00,44,a
+532,223827,20,Daniel Ballard,Defender,27,0,0,450,0.31,0.16,47,i
+533,200834,20,Nordi Mukiele,Defender,29,0,1,1130,1.08,0.88,53,a
+534,487676,20,Trai Hume,Defender,24,1,2,1090,1.44,1.17,41,a
+535,201895,20,Omar Alderete,Defender,29,0,0,209,0.02,0.02,48,d
+536,434399,20,Reinildo Mandava,Defender,32,0,0,1242,0.03,0.40,44,a
+537,519634,20,Jenson Seelt,Defender,23,0,0,0,0.00,0.00,45,u
+538,477547,20,Leo Fuhr Hjelde,Defender,23,0,0,0,0.00,0.00,40,u
+539,167512,20,Luke O'Nien,Defender,32,1,1,817,1.33,0.29,39,a
+540,105717,20,Arthur Masuaku,Defender,33,0,0,0,0.00,0.00,40,u
+541,93605,20,Thomas Meunier,Defender,35,0,1,635,0.49,0.66,44,a
+542,484420,20,Enzo Le Fée,Midfielder,26,3,1,1021,3.99,1.95,56,i
+543,547027,20,Habib Diarra,Midfielder,22,0,1,83,0.07,0.17,53,a
+544,84450,20,Granit Xhaka,Midfielder,34,0,1,813,0.15,1.82,52,i
+545,577669,20,Noah Sadiki,Midfielder,22,0,0,1195,0.59,0.53,48,d
+546,535818,20,Simon Adingra,Midfielder,24,0,0,0,0.00,0.00,49,u
+547,461199,20,Romaine Mundle,Midfielder,23,0,0,1,0.17,0.00,48,i
+548,554197,20,Chris Rigg,Midfielder,19,0,0,520,0.42,0.25,47,d
+549,549912,20,Chemsdine Talbi,Midfielder,21,0,0,501,0.54,0.49,52,i
+550,699989,20,Djiamgone Jocelin Ta Bi,Midfielder,21,0,0,25,0.00,0.03,49,a
+551,536661,20,Nilson Angulo,Midfielder,23,1,1,667,0.79,0.36,49,a
+552,441264,20,Brian Brobbey,Forward,24,3,1,664,4.21,0.14,56,a
+553,437505,20,Wilson Isidor,Forward,26,3,2,629,3.72,0.23,53,d
+612,638411,20,Dayann Méthalie,Defender,20,0,0,108,0.03,0.01,45,a
+613,696104,20,Jules Ahoka,Midfielder,20,0,0,561,0.54,0.28,44,a
+646,549940,20,Malick Fofana,Midfielder,21,0,0,195,0.42,0.03,53,a
+651,661313,20,Juan Angulo,Forward,18,0,0,9,0.00,0.00,44,a
+668,604211,20,Tymur Tutierov,Midfielder,21,0,0,92,0.02,0.00,46,a
+673,171422,20,Alan Browne,Midfielder,31,0,0,0,0.00,0.00,45,i
+675,629583,20,Tom Proctor,Midfielder,17,0,0,0,0.00,0.00,45,a
+677,232356,20,Jenson Jones,Defender,20,0,0,0,0.00,0.00,40,a
