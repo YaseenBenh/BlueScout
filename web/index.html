@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>BlueScout • Football recruitment</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap mast">
+<button class="brand" onclick="go('discover')" aria-label="BlueScout home">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40" fill="none">
+<circle cx="20" cy="20" r="16.5" stroke="#5e9dff" stroke-width="3" stroke-dasharray="23 3"/>
+<path d="M30 9 24 24 10 31 16 16Z" fill="#53e7c5"/><path fill="#fff" d="m10 31 6-15 8 8Z"/>
+<circle cx="20" cy="20" r="2.3" fill="#0a1b34"/></svg>Blue<span>Scout</span></button>
+<nav id="nav"></nav>
+<div class="toptools">
+<button onclick="sources()" class="sourceBtn" title="Sources & method" aria-label="Sources and method"><i data-icon="book"></i><span>Sources</span></button>
+<label class="club"><i data-icon="shield"></i><select id="club" aria-label="Your recruiting club"></select><i data-icon="chev"></i></label>
+</div></div></header>
+<main class="wrap">
+<div class="headline"><div><h1 id="title">Find players</h1><div id="sub"></div></div>
+<div id="planning"></div></div>
+<div id="filters"></div>
+<div id="view"></div>
+<footer><button onclick="sources()"><i data-icon="book"></i> Data &amp; methodology</button>
+<span>Independent scouting project · Match stats via Pannadata · Player IDs via Reep</span></footer>
+</main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>

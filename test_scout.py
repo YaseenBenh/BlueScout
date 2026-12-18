@@ -1,55 +1,90 @@
+"""Run with python -m unittest -v from this directory."""
+
 import unittest
 import pandas as pd
-from streamlit.testing.v1 import AppTest
-from scout import ROOT, load_players, shortlist
+from app import ROOT, MIN_PEER, PROFILES, totals, score
+from prepare import lineup
 
-class Tests(unittest.TestCase):
-    def test_join(self):
-        a = pd.read_csv(ROOT/'data/appearances.csv')
-        p = load_players()
-        self.assertEqual(a.game_id.nunique(),380)
-        self.assertEqual(len(p),562)
-        self.assertTrue(p.player_id.is_unique)
-        for key in ['goals','assists','minutes']:
-            self.assertEqual(p[key].sum(),a['minutes_played' if key=='minutes' else key].sum())
 
-    def test_filters(self):
-        p = load_players()
-        s = shortlist(p)
-        self.assertEqual(len(s),10)
-        self.assertAlmostEqual(s.iloc[0].ga90,9*90/950)
-        self.assertFalse(s.club.str.contains('Chelsea').any())
-        self.assertTrue(s.value_m.between(0.01,50).all())
-        self.assertEqual(shortlist(p,minutes=1500).iloc[0]['name'],'João Pedro')
+class SnapshotTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.frame, cls.coverage = totals(ROOT / "data")
+        cls.ranks = score(cls.frame)
 
-    def test_europe(self):
-        from europe import candidates
-        for year in (2024,2025):
-            frame=candidates(year)
-            self.assertTrue(frame.player_id.is_unique)
-            self.assertEqual(frame.league.nunique(),5)
-            self.assertFalse(frame.club.eq('Chelsea FC').any())
-            self.assertTrue(frame.percentile.between(0,100).all())
+    def test_snapshot_counts(self):
+        self.assertEqual(len(self.frame), 7742)
+        self.assertEqual(self.frame.apps.sum(), 130641)
+        self.assertEqual(self.frame.player_id.nunique(), 4133)
+        self.assertFalse(self.frame.duplicated(["season", "player_id"]).any())
+        current = self.coverage.query("season==2026")
+        self.assertEqual(current.matches.sum(), 705)
+        self.assertEqual(current.clubs.sum(), 96)
+        self.assertEqual(len(self.frame.query("season==2026")), 2343)
 
-    def test_ui(self):
-        app=AppTest.from_file(str(ROOT/'app.py'),default_timeout=15).run()
-        self.assertFalse(app.exception)
-        self.assertEqual(app.sidebar.selectbox[1].value,'Chelsea')
-        for year in ['2024/25','2025/26','2026/27']:
-            app.sidebar.selectbox[0].select(year).run()
-            self.assertEqual(len(app.sidebar.selectbox[1].options),20)
-            for club in app.sidebar.selectbox[1].options:
-                app.sidebar.selectbox[1].select(club).run()
-                self.assertFalse(app.exception)
-                self.assertIn(club,app.title[0].value)
-                if len(app.dataframe)>1:
-                    self.assertNotIn(club,app.dataframe[1].value.Team.tolist())
-        app.sidebar.radio[0].set_value('Compare seasons').run()
-        self.assertFalse(app.exception)
-        app.sidebar.radio[0].set_value('Scout Europe').run()
-        self.assertFalse(app.exception)
-        app.toggle[0].set_value(True).run()
-        self.assertFalse(app.exception)
-        self.assertTrue((app.dataframe[0].value.Change>=0).all())
-        app.sidebar.radio[1].set_value('2024/25').run()
-        self.assertFalse(app.exception)
+    def test_transfer_totals(self):
+        raw = pd.read_csv(ROOT / "data/appearances.csv.gz")
+        key = ["season", "player_id"]
+        old = raw.groupby(key).agg(
+            {
+                "team_id": "nunique",
+                "minsPlayed": "sum",
+                "goals": "sum",
+                "attPenGoal": "sum",
+            }
+        )
+        new = self.frame.set_index(key).loc[old.index]
+        self.assertTrue(old.team_id.gt(1).any())
+        self.assertTrue(new.mins.eq(old.minsPlayed).all())
+        self.assertTrue(new.goals.eq(old.goals).all())
+        self.assertTrue(
+            ((old.goals - old.attPenGoal) * 90 / old.minsPlayed - new.np)
+            .abs()
+            .lt(1e-6)
+            .all()
+        )
+
+    def test_all_roles(self):
+        self.assertEqual(len(PROFILES), 23)
+        for year, groups in self.ranks.items():
+            self.assertEqual(set(groups), set(PROFILES))
+            for role, spec in groups.items():
+                self.assertEqual(len(PROFILES[role]["weights"]), 5)
+                self.assertEqual(sum(PROFILES[role]["weights"].values()), 100)
+                self.assertGreater(spec["peers"], 1)
+                for i, fit, *ranks in spec["rows"]:
+                    self.assertEqual(self.frame.at[i, "season"], int(year))
+                    self.assertEqual(fit is None, self.frame.at[i, "mins"] < MIN_PEER)
+                    if fit is not None:
+                        self.assertTrue(0 <= fit <= 100)
+                        self.assertTrue(all(r is None or 0 <= r <= 100 for r in ranks))
+
+    def test_no_future_leakage_in_score(self):
+        prior = self.frame[self.frame.season == 2025]
+        self.assertEqual(score(prior)["2025"], self.ranks["2025"])
+
+    def test_keeper_and_inverted_positions(self):
+        for i, *_ in self.ranks["2026"]["Goalkeeper"]["rows"]:
+            self.assertIn("GK", self.frame.at[i, "slot"].split())
+        for i, *_ in self.ranks["2026"]["Inverted Winger"]["rows"]:
+            self.assertIn(
+                {"left": "RW", "right": "LW"}[self.frame.at[i, "foot"]],
+                self.frame.at[i, "slot"].split(),
+            )
+
+    def test_formations(self):
+        self.assertEqual(lineup(("Striker", "Centre/Right", "433")), "RW")
+        self.assertEqual(lineup(("Striker", "Centre/Right", "442")), "ST")
+        self.assertEqual(lineup(("Midfielder", "Left", "3421")), "LWB")
+        self.assertEqual(lineup(("Substitute", "", "433")), "")
+
+    def test_club_choices(self):
+        for season, df in self.frame[self.frame.league == "Premier League"].groupby(
+            "season"
+        ):
+            self.assertEqual(df.club.nunique(), 20)
+            self.assertIn("Chelsea", set(df.club))
+
+
+if __name__ == "__main__":
+    unittest.main()

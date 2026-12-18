@@ -1,0 +1,834 @@
+"use strict";
+const $ = (id) => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const players = data.players.map((values, i) =>
+  Object.assign(
+    { i },
+    Object.fromEntries(data.headers.map((k, j) => [k, values[j]])),
+  ),
+);
+const years = Object.keys(data.roles)
+  .map(Number)
+  .sort((a, b) => b - a);
+const roles = Object.keys(data.profiles);
+const positions = {
+  ST: "Striker",
+  SS: "Second striker",
+  RW: "Right winger",
+  LW: "Left winger",
+  AM: "Attacking midfield",
+  CM: "Central midfield",
+  DM: "Defensive midfield",
+  CB: "Center back",
+  RB: "Right back",
+  LB: "Left back",
+  LWB: "Left wing-back",
+  RWB: "Right wing-back",
+  GK: "Goalkeeper",
+};
+const labels = {
+  xg: "Expected goals¹",
+  np: "Goals¹",
+  sot: "Shots on target",
+  box: "Touches in the box",
+  layoffs: "Layoffs completed",
+  xa: "Expected assists",
+  key: "Chances created",
+  big: "Big chances created",
+  int: "Interceptions",
+  tack: "Tackles won",
+  save: "Save rate",
+  sweep: "Sweeper actions",
+  long: "Long passes completed",
+  accuracy: "Pass accuracy",
+  drib: "Dribbles completed",
+  cross: "Crosses completed",
+  entry: "Attacking third entries",
+  rec: "Ball recoveries",
+  duel: "Duels won",
+  claims: "High balls claimed",
+};
+const leagues = [
+  "Premier League",
+  "La Liga",
+  "Serie A",
+  "Bundesliga",
+  "Ligue 1",
+];
+const paths = {
+  discover: '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+  compare: '<path d="M3 7h17l-4-4m5 14H4l4 4M4 17l4-4M20 7l-4 4"/>',
+  list: '<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/>',
+  book: '<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>',
+  shield:
+    '<path d="m12 2 9 3v6q-1 7-9 11-8-4-9-11V5z"/><path d="m8 12 3 3 5-6"/>',
+  chev: '<path d="m6 9 6 6 6-6"/>',
+  close: '<path d="m6 6 12 12M6 18 18 6"/>',
+  right: '<path d="m9 6 6 6-6 6"/>',
+  reset: '<path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/>',
+  trend: '<path d="m2 17 7-7 4 4 9-10m-7 0h7v7"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  target:
+    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  globe:
+    '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+  user: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/>',
+  calendar:
+    '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+  brief:
+    '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V3h8v4M2 13h20m-10-1v3"/>',
+  check: '<path d="m4 13 5 5L20 6"/>',
+  plus: '<path d="M4 12h16M12 4v16"/>',
+};
+const icon = (key, size = 18) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">${paths[key]}</svg>`;
+document
+  .querySelectorAll("[data-icon]")
+  .forEach((i) => (i.innerHTML = icon(i.dataset.icon)));
+const h = (v) =>
+  String(v ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+const norm = (v) =>
+  v
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+const comma = (n) => n.toLocaleString("en-US");
+const season = (y) => y + "/" + String(y + 1).slice(-2);
+const when = (date) =>
+  new Date(date + "T12:00:00").toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+const metric = (k) => labels[k] || data.metrics[k][0];
+const isPct = (k) => data.percent.includes(k);
+const fmt = (p, k) =>
+  p[k] == null ? "—" : isPct(k) ? p[k].toFixed(1) + "%" : p[k].toFixed(2);
+const photo = (p, cls = "") => {
+  const urls = [];
+  if (p.fotmob)
+    urls.push(
+      "https://images.fotmob.com/image_resources/playerimages/" +
+        p.fotmob +
+        ".png",
+    );
+  if (p.league === leagues[0] && p.numeric)
+    urls.push(
+      "https://resources.premierleague.com/premierleague25/photos/players/110x140/" +
+        p.numeric +
+        ".png",
+    );
+  if (p.sofascore)
+    urls.push(
+      "https://img.sofascore.com/api/v1/player/" + p.sofascore + "/image",
+    );
+  const initials = p.name
+    .split(" ")
+    .slice(0, 2)
+    .map((t) => t[0])
+    .join("");
+  return `<span class="face ${cls}"><span>${h(initials)}</span>${urls.length ? `<img alt="${h(p.name)}" src="${h(urls.shift())}" data-next="${h(urls.join(" "))}" decoding="async" referrerpolicy="no-referrer" onload="this.previousElementSibling.hidden=true" onerror="retry(this)">` : ""}</span>`;
+};
+function retry(img) {
+  const u = img.dataset.next.split(" ").filter(Boolean);
+  if (!u.length) {
+    img.remove();
+    return;
+  }
+  img.src = u.shift();
+  img.dataset.next = u.join(" ");
+}
+const opt = (v, t, active) =>
+  `<option value="${h(v)}" ${String(active) === String(v) ? "selected" : ""}>${h(t)}</option>`;
+
+const groups = [
+  "Forwards",
+  "Wingers",
+  "Midfielders",
+  "Defenders",
+  "Goalkeepers",
+];
+function options(k) {
+  switch (k) {
+    case "role":
+      return [0, 4, 10, 16, 22]
+        .map(
+          (i, j, a) =>
+            `<optgroup label="${groups[j]}">${roles
+              .slice(i, a[j + 1])
+              .map((r) => opt(r, r, state.role))
+              .join("")}</optgroup>`,
+        )
+        .join("");
+    case "year":
+      return years.map((y) => opt(y, season(y), state.year)).join("");
+    case "window":
+      return ["January", "Summer"]
+        .map((w) => opt(w, w + " " + (state.year + 1), state.window))
+        .join("");
+    case "league":
+      return [
+        opt("", "All five leagues", state.league),
+        ...leagues.map((t) => opt(t, t, state.league)),
+      ].join("");
+    case "min":
+      return [
+        [0, "Any minutes"],
+        [270, "270+ min"],
+        [450, "450+ min"],
+        [600, "600+ min"],
+        [900, "900+ min"],
+        [1200, "1,200+ min"],
+        [1800, "1,800+ min"],
+        [2400, "2,400+ min"],
+      ]
+        .map(([v, t]) => opt(v, t, state.min))
+        .join("");
+    case "age":
+      return [0, 19, 21, 23, 25, 27, 30, 32]
+        .map((n) => opt(n, n ? n + " or younger" : "All ages", state.age))
+        .join("");
+  }
+}
+const field = (k, label, pic) =>
+  `<label class="field ${k}">${icon(pic, 19)}<span>${label}<select title="${label}" id="${k}" onchange="setFilter('${k}',this.value)">${options(k)}</select></span>${icon("chev", 15)}</label>`;
+const defaults = {
+  league: "",
+  min: 450,
+  age: 0,
+  query: "",
+  rising: false,
+  page: 0,
+  sort: "fit",
+};
+const state = {
+  ...defaults,
+  year: years[0],
+  window: "January",
+  role: "Striker",
+  club: "Chelsea",
+  view: "discover",
+  pick: null,
+  left: null,
+  right: null,
+};
+let list = {},
+  persistent = true,
+  pool = [],
+  visible = [],
+  peers = 0,
+  byId = {},
+  timer;
+const storeKey = "bluescout.scout.lists.v2";
+try {
+  list = JSON.parse(localStorage.getItem(storeKey) || "{}");
+} catch {
+  persistent = false;
+}
+const plan = () => [state.club, state.year, state.window].join("|");
+const saved = () => list[plan()] || [];
+const getSaved = (p, r = state.role) =>
+  saved().find((e) => e.id === p.player_id && e.role === r);
+const roleRows = (year = state.year, role = state.role) =>
+  data.roles[year]?.[role]?.rows || [];
+function entry(row) {
+  const [index, fit, ...pct] = row;
+  return { ...players[index], fit, pct };
+}
+function refresh() {
+  const prev = new Map(
+    roleRows(state.year - 1).map((row) => [
+      players[row[0]].player_id,
+      entry(row),
+    ]),
+  );
+  pool = roleRows().map(entry);
+  byId = {};
+  peers = data.roles[state.year][state.role].peers;
+  for (const p of pool) {
+    p.prev = prev.get(p.player_id);
+    byId[p.i] = p;
+    p.gain =
+      p.fit != null && p.prev?.fit != null
+        ? +(p.fit - p.prev.fit).toFixed(1)
+        : null;
+  }
+  pool.sort(
+    (a, b) =>
+      (b.fit ?? -1) - (a.fit ?? -1) ||
+      b.mins - a.mins ||
+      a.name.localeCompare(b.name),
+  );
+}
+function filter() {
+  const s = state;
+  visible = pool.filter(
+    (p) =>
+      p.club !== s.club &&
+      (!s.league || p.league === s.league) &&
+      p.mins >= s.min &&
+      (!s.age || (p.age != null && p.age <= s.age)) &&
+      (!s.query || norm(p.name + " " + p.club).includes(norm(s.query))) &&
+      (!s.rising || (p.gain >= 10 && p.prev.mins >= s.min)),
+  );
+  if (s.sort === "mins") visible.sort((a, b) => b.mins - a.mins);
+  if (s.sort === "age") visible.sort((a, b) => (a.age ?? 100) - (b.age ?? 100));
+  if (s.sort === "growth")
+    visible.sort((a, b) => (b.gain ?? -200) - (a.gain ?? -200));
+  if (!visible.some((p) => p.i === s.pick)) s.pick = visible[0]?.i;
+  const idx = visible.findIndex((p) => p.i === s.pick);
+  s.page = Math.max(0, Math.floor(idx / 8));
+}
+function setFilter(k, v) {
+  if (["min", "age", "year"].includes(k)) v = Number(v);
+  state[k] = v;
+  if (["year", "role"].includes(k)) {
+    if (state.year === years.at(-1)) {
+      state.rising = false;
+      state.sort = "fit";
+    }
+    state.query = "";
+    state.left = state.right = null;
+  }
+  if (!["window"].includes(k)) state.pick = null;
+  if (k === "club") state.right = null;
+  render();
+}
+function reset() {
+  Object.assign(state, defaults, { pick: null });
+  render();
+}
+function go(view) {
+  if (view === "compare" && state.view === "discover") {
+    state.left = state.pick;
+    state.right = null;
+  }
+  state.view = view;
+  render();
+  scrollTo(0, 0);
+}
+function nav() {
+  $("nav").innerHTML = [
+    ["discover", "Discover"],
+    ["compare", "Compare"],
+    ["list", "Shortlist"],
+  ]
+    .map(
+      ([k, t]) =>
+        `<button class="${state.view === k ? "active" : ""}" onclick="go('${k}')">${icon(k)}${t}${k === "list" ? "<small>" + saved().length + "</small>" : ""}</button>`,
+    )
+    .join("");
+}
+function render() {
+  refresh();
+  filter();
+  const s = state,
+    cov = data.coverage.filter((c) => c.season === s.year);
+  const clubs = [
+    ...new Set(
+      players
+        .filter((p) => p.season === s.year && p.league === leagues[0])
+        .map((p) => p.club),
+    ),
+  ].sort();
+  if (!clubs.includes(s.club)) {
+    s.club = "Chelsea";
+    filter();
+  }
+  $("club").innerHTML = clubs.map((t) => opt(t, t, s.club)).join("");
+  $("club").onchange = (e) => setFilter("club", e.target.value);
+  $("club").style.width = Math.max(7, Math.min(19, s.club.length + 2)) + "ch";
+  nav();
+  const titles = {
+    discover: "Find players",
+    compare: "Compare players",
+    list: "Your shortlist",
+  };
+  $("title").textContent = titles[s.view];
+  $("sub").textContent =
+    s.view === "list"
+      ? s.club + " · " + s.window + " " + (s.year + 1) + " transfer plan"
+      : s.view === "compare"
+        ? "Choose two players and see how they fit the same role."
+        : `${cov.reduce((a, c) => a + c.clubs, 0)} clubs · 5 leagues · Matches through ${when(
+            cov
+              .map((c) => c.date)
+              .sort()
+              .at(-1),
+          )}`;
+  $("planning").innerHTML =
+    field("year", "Season", "calendar") +
+    field("window", "Transfer plan", "brief");
+  $("filters").className = s.view;
+  $("filters").innerHTML =
+    s.view === "discover"
+      ? field("role", "Scouting role", "target") +
+        field("league", "League", "globe") +
+        field("min", "Playing time", "clock") +
+        field("age", "Age", "user") +
+        `<button class="reset" onclick="reset()" title="Reset filters">${icon("reset")}<span>Reset</span></button>`
+      : "";
+  if (s.view === "discover") discover();
+  else if (s.view === "compare") compare();
+  else shortlist();
+}
+function discover() {
+  $("view").innerHTML = `<div class="grid"><section class="card results">
+ <div class="resultsHead"><h2>Candidates <small id="count"></small></h2>
+ <label class="search">${icon("discover", 17)}<input type="search" id="query" autocomplete="off" aria-label="Search the current results" placeholder="Player or club" value="${h(state.query)}"></label>
+ <button class="square" aria-label="Export results" title="Export results as CSV" onclick="exportRows(false)">${icon("download")}</button></div>
+ <div class="resulttools">${state.year !== years.at(-1) ? `<button class="trend ${state.rising ? "on" : ""}" aria-pressed="${state.rising}" onclick="setFilter('rising',!state.rising)" title="Up at least 10 role points since last season with the selected minimum minutes in both seasons">${icon("trend", 16)} Rising players</button>` : ""}
+ <label>Sort by <select aria-label="Sort results" onchange="setFilter('sort',this.value)">${[["fit", "Role score"], ["mins", "Minutes"], ["age", "Youngest"], ...(state.year !== years.at(-1) ? [["growth", "Improvement"]] : [])].map(([v, t]) => opt(v, t, state.sort)).join("")}</select>${icon("chev", 13)}</label></div>
+ <div id="rows"></div></section><aside id="detail" class="card"></aside></div>`;
+  $("query").oninput = (e) => {
+    state.query = e.target.value;
+    state.pick = null;
+    filter();
+    rows();
+  };
+  rows();
+}
+function scoreBadge(p) {
+  return `<span class="score ${p.fit == null ? "na" : p.fit < 60 ? "mid" : ""}">${p.fit ?? "—"}</span>`;
+}
+function saveIcon(p, r = state.role) {
+  const on = getSaved(p, r);
+  return `<button title="${on ? "Remove from" : "Add to"} shortlist" aria-label="${on ? "Remove" : "Save"} ${h(p.name)}" class="save ${on ? "on" : ""}" onclick="toggleSave(${p.i},${roles.indexOf(r)})">${icon("list", 19)}</button>`;
+}
+const who = (p) =>
+  `<span class="id">${photo(p)}<span class="bio"><b>${h(p.name)}</b><span>${h(p.club)} <em>· ${h(p.league)}</em></span></span></span>`;
+function rows() {
+  $("count").textContent = visible.length;
+  const end = Math.ceil(visible.length / 8);
+  const slice = visible.slice(state.page * 8, state.page * 8 + 8);
+  const growth = state.rising || state.sort === "growth";
+  $("rows").innerHTML =
+    (!slice.length
+      ? `<div class="empty"><h3>No matches for these filters</h3><p>Try more leagues, fewer minutes or another role.</p><button class="primary" onclick="reset()">Clear filters</button></div>`
+      : `<div class="line headings"><span>Player</span><span>${growth ? "Change" : "Age"}</span><span>Minutes</span><span>Score</span><span></span></div>` +
+        slice
+          .map(
+            (
+              p,
+            ) => `<div class="line ${state.pick === p.i ? "selected" : ""}"><button class="rowpick" aria-label="Open ${h(p.name)} report" onclick="selectPlayer(${p.i})"></button>${who(p)}
+ <span>${growth ? (p.gain == null ? "—" : (p.gain > 0 ? "+" : "") + p.gain) : (p.age ?? "—")}</span><span>${comma(p.mins)}</span><span>${scoreBadge(p)}</span>${saveIcon(p)}</div>`,
+          )
+          .join("") +
+        `<div class="pager"><span>${state.page * 8 + 1}–${state.page * 8 + slice.length} of ${visible.length}</span>
+ <button ${state.page ? "" : "disabled"} onclick="page(-1)">Previous</button><button ${state.page + 1 < end ? "" : "disabled"} onclick="page(1)">Next ${icon("right", 13)}</button></div>`) +
+    `<div class="help">${state.rising ? "Up 10+ score points from last season, meeting the minutes filter in both. " : ""}${h(state.club)} players are kept for comparison. <button onclick="method()">How scoring works</button></div>`;
+  $("detail").innerHTML = byId[state.pick]
+    ? report(byId[state.pick])
+    : '<div class="empty">Select a candidate to see their report.</div>';
+}
+function selectPlayer(i) {
+  state.pick = i;
+  rows();
+  if (matchMedia("(max-width:900px)").matches)
+    $("detail").scrollIntoView({ block: "start" });
+}
+function page(dir) {
+  state.page += dir;
+  state.pick = visible[state.page * 8].i;
+  rows();
+  document.querySelector(".results").scrollIntoView({ block: "nearest" });
+}
+const attributes = (p) =>
+  [
+    p.age != null ? p.age + " yrs" : null,
+    p.foot
+      ? p.foot === "both"
+        ? "Both feet"
+        : p.foot[0].toUpperCase() + p.foot.slice(1) + " foot"
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+const metrics = () => Object.keys(data.profiles[state.role].weights);
+const footnote = () =>
+  metrics().some((k) => ["np", "xg"].includes(k))
+    ? "¹ Excludes penalties."
+    : "";
+function explain(k) {
+  const [name, , text] = data.metrics[k];
+  openModal(
+    name,
+    "<p>" +
+      h(text) +
+      ".</p><h4>Reading the number</h4><p>" +
+      (isPct(k)
+        ? "This is a percentage. For example, 75% means three out of four."
+        : "Per 90 shows what the player averaged over a full match. For example, two goals in 180 minutes is one per 90.") +
+      "</p><h4>Role score</h4><p>This stat accounts for " +
+      data.profiles[state.role].weights[k] +
+      "% of the " +
+      h(state.role.toLowerCase()) +
+      ' score.</p><p><button class="textbtn" onclick="method()">View all five weights</button></p>',
+  );
+}
+const explainBtn = (k) =>
+  `<button class="term" title="What does this mean?" onclick="explain('${k}')">${metric(k)}</button>`;
+const isGK = () => state.role === "Goalkeeper";
+function totals(p) {
+  const stats = [
+    ["Minutes", comma(p.mins)],
+    ["Starts", p.starts],
+    ...(isGK()
+      ? [
+          ["Saves", Math.round((p.stops * p.mins) / 90)],
+          ["Conceded", p.conceded],
+        ]
+      : [
+          ["Goals", p.goals],
+          ["Assists", p.assists],
+        ]),
+  ];
+  return `<div class="stats">${stats.map(([k, n]) => `<div><strong>${n}</strong>${k}</div>`).join("")}</div>`;
+}
+function report(p) {
+  const own = !!getSaved(p);
+  const bars = metrics()
+    .map(
+      (k, j) => `<div class="stat" title="${h(data.metrics[k][2])}">
+ ${explainBtn(k)}<div class="track"><b style="width:${p.pct[j] ?? 0}%"></b></div><strong>${fmt(p, k)}</strong></div>`,
+    )
+    .join("");
+  return `<div class="hero"><div class="heroText"><span class="eyebrow">${h(p.club)} · ${h(p.league)}</span><h2>${h(p.name)}</h2><div>${h(attributes(p))}</div></div>${photo(p, "portrait")}</div>
+ ${totals(p)}
+ <div class="reportBody"><div class="reportTitle"><h3>${h(state.role)} fit</h3><button class="info" onclick="method()" aria-label="Explain role score">${icon("info", 16)}</button>
+ <b>${p.fit ?? "—"}<span> / 100</span></b></div>
+ <p class="tiny">${p.fit == null ? "Under " + data.minimum + " minutes. Too early to rank." : "Longer bars mean a higher rank among " + peers + " players."}</p>
+ ${bars}<p class="tiny">Per 90 except percentages. Tap a stat for help. ${footnote()}</p>
+ <div class="ctas"><button class="primary" onclick="go('compare')">${icon("compare")}Compare</button><button class="secondary" onclick="toggleSave(${p.i},${roles.indexOf(state.role)})">${icon(own ? "check" : "list")}${own ? "Saved" : "Shortlist"}</button></div>
+ <button class="link" onclick="historyReport(${p.i})">Playing time & season history ${icon("right", 15)}</button></div>`;
+}
+function compare() {
+  const s = state;
+  if (!byId[s.left]) s.left = visible[0]?.i ?? pool[0]?.i;
+  if (!byId[s.right] || s.right === s.left) {
+    const home = pool
+      .filter((p) => p.club === s.club && p.i !== s.left)
+      .sort((a, b) => b.mins - a.mins);
+    s.right = home[0]?.i ?? pool.find((p) => p.i !== s.left)?.i;
+  }
+  const a = byId[s.left],
+    b = byId[s.right];
+  $("filters").innerHTML =
+    field("role", "Scouting role", "target") +
+    `<button class="textbtn" onclick="method()">How scoring works ${icon("info", 16)}</button>`;
+  if (!a || !b) {
+    $("view").innerHTML =
+      '<div class="card empty">Choose a role with two eligible players.</div>';
+    return;
+  }
+  const side = (
+    p,
+    key,
+  ) => `<div class="side ${key}">${photo(p, "compareFace")}<div class="person"><span>${h(p.club)} · ${h(p.league)}</span>
+ <button class="playerSwap" title="Change player" onclick="choose('${key}')">${h(p.name)} ${icon("chev")}</button>
+ <div>${h(attributes(p))}</div><button class="change" onclick="choose('${key}')">Change player</button></div></div>`;
+  const vals = (name, l, r, cls = "") =>
+    `<div class="versus ${cls}"><strong>${l}</strong><span>${name}</span><strong>${r}</strong></div>`;
+  const compareRow = (k) => {
+    const maxValue = isPct(k) ? 100 : Math.max(a[k] || 0, b[k] || 0) || 1;
+    const width = (p) => (100 * (p[k] || 0)) / maxValue;
+    return `<div class="versus bars" title="${h(data.metrics[k][2])}"><div><b>${fmt(a, k)}</b><div class="track"><b style="width:${width(a)}%"></b></div></div>
+   ${explainBtn(k)}<div><div class="track"><b style="width:${width(b)}%"></b></div><b>${fmt(b, k)}</b></div></div>`;
+  };
+  $("view").innerHTML = `<section class="card compareBox">
+ <div class="duo">${side(a, "left")}<span class="vs">VS</span>${side(b, "right")}</div>
+ <div class="matchup">
+ ${vals("Role score / 100", a.fit ?? "—", b.fit ?? "—", "scores")}
+ ${vals("Minutes played", comma(a.mins), comma(b.mins))}
+ ${vals("Starts", a.starts, b.starts)}
+ ${vals(isGK() ? "Saves" : "Goals", isGK() ? Math.round((a.stops * a.mins) / 90) : a.goals, isGK() ? Math.round((b.stops * b.mins) / 90) : b.goals)}
+ <div class="sectionTitle">${metrics().some(isPct) ? "Per 90 minutes or %" : "Per 90 minutes"}</div>
+ ${metrics().map(compareRow).join("")}
+ <div class="tiny">Compare bars within each row. Select a stat to see what it means. ${footnote()} ${a.fit == null || b.fit == null ? "No score below 270 minutes." : ""}</div>
+ <div class="bottomActions">${[a, b].map((p) => `<button class="secondary" onclick="toggleSave(${p.i},${roles.indexOf(s.role)})">${icon(getSaved(p) ? "check" : "list")}${getSaved(p) ? "Saved" : "Save"} ${h(p.name)}</button>`).join("")}</div>
+ </div></section><div class="center"><button class="textbtn" onclick="go('discover')">Back to candidates</button></div>`;
+}
+function choose(side) {
+  const other = side === "left" ? state.right : state.left;
+  openModal(
+    "Choose a player",
+    `<label class="search">${icon("discover")}<input type="search" placeholder="Search by player or club" aria-label="Player or club" id="matchSearch"></label><div id="choices"></div>`,
+  );
+  function results() {
+    const q = norm($("matchSearch").value);
+    const choices = pool.filter(
+      (p) => p.i !== other && norm(p.name + " " + p.club).includes(q),
+    );
+    const home = choices.filter((p) => p.club === state.club);
+    const away = choices.filter((p) => p.club !== state.club);
+    $("choices").innerHTML =
+      [
+        [state.club, home],
+        ["Other clubs", away],
+      ]
+        .map(([label, group]) =>
+          group.length
+            ? `<h4>${h(label)}</h4>` +
+              group
+                .slice(0, 35)
+                .map(
+                  (p) =>
+                    `<button class="choice" onclick="state['${side}']=${p.i};closeModal();compare()">${who(p)}${scoreBadge(p)}</button>`,
+                )
+                .join("")
+            : "",
+        )
+        .join("") || "<p>No players found for this role.</p>";
+    if (away.length > 35)
+      $("choices").innerHTML +=
+        '<p class="tiny">Showing the first 35 external players. Type a name to narrow the list.</p>';
+  }
+  $("matchSearch").oninput = results;
+  $("matchSearch").focus();
+  results();
+}
+function persist() {
+  try {
+    localStorage.setItem(storeKey, JSON.stringify(list));
+    persistent = true;
+  } catch {
+    persistent = false;
+  }
+}
+function notify(t) {
+  $("toast").textContent = t;
+  $("toast").className = "show";
+  clearTimeout(timer);
+  timer = setTimeout(() => ($("toast").className = ""), 3200);
+}
+function toggleSave(i, roleIndex) {
+  const p = players[i],
+    r = roles[roleIndex],
+    hit = getSaved(p, r);
+  list[plan()] = hit
+    ? saved().filter((v) => v !== hit)
+    : [...saved(), { id: p.player_id, role: r, note: "" }];
+  persist();
+  nav();
+  if (state.view === "discover") rows();
+  else if (state.view === "compare") compare();
+  else shortlist();
+  notify(
+    (hit ? "Removed from " : "Saved to ") +
+      state.window +
+      " " +
+      (state.year + 1) +
+      (persistent ? "" : " · Session only"),
+  );
+}
+function savedRows() {
+  return saved().flatMap((item, index) => {
+    const row = roleRows(state.year, item.role).find(
+      (r) => players[r[0]].player_id === item.id,
+    );
+    return row ? [{ ...entry(row), ...item, index }] : [];
+  });
+}
+function shortlist() {
+  const items = savedRows();
+  $("view").innerHTML =
+    `<section class="card savedPanel"><div class="resultsHead"><h2>Saved reports <small>${items.length}</small></h2><button class="secondary" onclick="exportRows(true)" ${items.length ? "" : "disabled"}>${icon("download")} Export CSV</button></div>
+ ${
+   items.length
+     ? items
+         .map(
+           (
+             p,
+           ) => `<article class="savedRow"><div>${who(p)}<p>${h(p.role)} · ${comma(p.mins)} minutes · Score ${p.fit ?? "—"}</p></div>
+ <textarea rows="2" maxlength="600" aria-label="Scouting notes for ${h(p.name)}" placeholder="What would you check on film?" oninput="saved()[${p.index}].note=this.value;persist()">${h(p.note)}</textarea>
+ <div class="tools"><button class="secondary" onclick="state.role=roles[${roles.indexOf(p.role)}];state.left=${p.i};state.right=null;go('compare')">Compare</button>${saveIcon(p, p.role)}</div></article>`,
+         )
+         .join("")
+     : `<div class="empty">${icon("list", 32)}<h3>Start your ${state.window} list</h3><p>Bookmark candidates, add notes and compare them here.</p><button class="primary" onclick="go('discover')">Find players</button></div>`
+ }
+ <div class="help">${persistent ? "Saved in this browser for this file." : "Storage disabled. This list lasts only until you refresh."} Export before switching files or devices. Switch windows to plan a different list using the same match data.</div></section>`;
+}
+function exportRows(savedOnly) {
+  const rows = savedOnly ? savedRows() : visible;
+  if (!rows.length) return notify("No players to export");
+  const keys = savedOnly ? Object.keys(data.metrics) : metrics();
+  const values = [
+    [
+      "Recruiting club",
+      "Window",
+      "Season",
+      "Player",
+      "Club",
+      "League",
+      "Role",
+      "Age",
+      "Minutes",
+      "Starts",
+      "Goals",
+      "Assists",
+      "Score",
+      ...keys.map((k) => data.metrics[k][0] + (isPct(k) ? " (%)" : " per 90")),
+      "Notes",
+    ],
+    ...rows.map((p) => [
+      state.club,
+      state.window + " " + (state.year + 1),
+      season(p.season),
+      p.name,
+      p.club,
+      p.league,
+      p.role || state.role,
+      p.age,
+      p.mins,
+      p.starts,
+      p.goals,
+      p.assists,
+      p.fit,
+      ...keys.map((k) => p[k]),
+      p.note ?? "",
+    ]),
+  ];
+  function csv(v) {
+    const s = String(v ?? "");
+    return (
+      '"' + (/^[\s]*[=+@-]/.test(s) ? "'" : "") + s.replaceAll('"', '""') + '"'
+    );
+  }
+  const url = URL.createObjectURL(
+    new Blob(
+      ["\uFEFF" + values.map((row) => row.map(csv).join(",")).join("\r\n")],
+      { type: "text/csv;charset=utf-8" },
+    ),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download =
+    "BlueScout_" +
+    state.window +
+    "_" +
+    (state.year + 1) +
+    (savedOnly ? "_saved" : "_results") +
+    ".csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function openModal(title, body) {
+  $("modal").innerHTML =
+    `<div class="modalHead"><h2>${h(title)}</h2><button aria-label="Close" class="square" onclick="closeModal()">${icon("close")}</button></div><div class="inside">${body}</div>`;
+  if (!$("modal").open) $("modal").showModal();
+  $("modal").scrollTop = 0;
+}
+function closeModal() {
+  $("modal").close();
+}
+$("modal").addEventListener("click", (e) => {
+  if (e.target === $("modal")) {
+    const rect = $("modal").getBoundingClientRect();
+    if (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    )
+      closeModal();
+  }
+});
+function historyReport(i) {
+  const p = byId[i];
+  const hist = years
+    .filter((y) => y <= state.year)
+    .map((y) =>
+      players.find((q) => q.season === y && q.player_id === p.player_id),
+    )
+    .filter(Boolean);
+  const first = metrics()[0];
+  openModal(
+    p.name,
+    `${who(p)}<h4>Minutes in recent appearances</h4>
+ <div class="recent">${p.last.map((m) => `<div><b>${m}</b><span style="height:${Math.max(1, m)}px"></span></div>`).join("")}</div>
+ <div class="tiny">Oldest to newest · Only games played, up to five.</div>
+ <h4>By season</h4><table><thead><tr><th>Season</th><th>Minutes</th><th>${metric(first)} ${isPct(first) ? "" : "/90"}</th><th>Score</th></tr></thead><tbody>
+ ${hist.map((q) => `<tr><td>${season(q.season)}</td><td>${comma(q.mins)}</td><td>${fmt(q, first)}</td><td>${roleRows(q.season).find((r) => r[0] === q.i)?.[1] ?? "—"}</td></tr>`).join("")}</tbody></table>
+ <p class="tiny">${footnote()} 2026/27 is in progress. Scores use each season’s own peers. A dash means too few minutes or no matching position.</p>
+ <h4>${p.starts ? "Starting positions" : "Listed position"}</h4>${p.slot
+   .split(" ")
+   .map((v) => positions[v])
+   .join(" · ")}
+ <h4>Watch on film</h4><p>${h(data.profiles[state.role].review)}</p><button class="textbtn" onclick="method()">See scoring details ${icon("right")}</button>`,
+  );
+}
+function method() {
+  const profile = data.profiles[state.role];
+  openModal(
+    state.role + " scoring",
+    `<p>We compare players who can fill this role. A score of 80 is a weighted average of rankings, not an 80% chance of success.</p>
+ <h4>Who qualifies?</h4><p>${profile.slots.map((k) => positions[k]).join(" · ")}. ${state.role === "Inverted Winger" ? "Only left-footed players on the right or right-footed players on the left." : ""}</p>
+ <p>We use the starting lineup and formation to estimate positions with at least 20% of a player’s starts. For players without starts we use a listed position when available. All league minutes count, including other positions and clubs.</p>
+ <h4>How we rank ${peers} players</h4><p>Per 90 means the average over a full game. We divide totals by minutes and multiply by 90, except for percentages. Each stat is ranked from 0 to 100 against players in this role with at least ${data.minimum} minutes across the five leagues. Filters keep that scale fixed.</p>
+ ${metrics()
+   .map(
+     (k) =>
+       `<div class="weight"><b>${data.metrics[k][0]}</b><strong>${profile.weights[k]}%</strong><span>${data.metrics[k][2]}.</span></div>`,
+   )
+   .join("")}
+ <p>Multiply each rank by its weight and add the results. Ties share their average rank. A missing rate gets a neutral 50. No score below ${data.minimum} minutes.</p>
+ <h4>What to check on film</h4><p>${profile.review}</p>
+ <button class="textbtn" onclick="sources()">Data sources & limits ${icon("right")}</button>`,
+  );
+}
+function sources() {
+  const links = [
+    [
+      "https://github.com/peteowen1/pannadata",
+      "Pannadata",
+      "Opta match logs, starting positions and minutes. Non-penalty expected goals and expected assists come from the Panna models.",
+    ],
+    [
+      "https://github.com/peteowen1/pannadata/releases/tag/opta-latest",
+      "Source files",
+      "opta_player_stats.parquet and opta_xmetrics.parquet. Snapshot downloaded 17 December 2026.",
+    ],
+    [
+      "https://reep.football/downloads",
+      "Reep",
+      "Player ID matching across providers.",
+    ],
+    [
+      "https://github.com/withqwerty/reep",
+      "Reep v0",
+      "Backup birth dates, player positions and photo IDs.",
+    ],
+    [
+      "https://github.com/dcaribou/transfermarkt-datasets",
+      "Transfermarkt archive via dcaribou",
+      "Preferred foot, birth dates and listed positions when available. Profiles can be older or newer than the match.",
+    ],
+  ];
+  openModal(
+    "Sources & coverage",
+    `<h4>${season(state.year)} league matches</h4><table><tr><th>League</th><th>Games</th><th>Last game</th></tr>${data.coverage
+      .filter((c) => c.season === state.year)
+      .map(
+        (c) =>
+          `<tr><td>${h(c.competition)}</td><td>${c.matches}</td><td>${when(c.date)}</td></tr>`,
+      )
+      .join("")}</table>
+ <p>2026/27 is a partial season. Some past seasons are missing one match in France or Germany. All figures are snapshots. No live updates or future results.</p>
+ ${links.map(([url, t, desc]) => `<h4><a href="${url}" target="_blank" rel="noopener noreferrer">${t} ↗</a></h4><p>${desc}</p>`).join("")}
+ <h4>Player photos</h4><p>Linked from <a target="_blank" rel="noopener noreferrer" href="https://www.fotmob.com/">FotMob</a>, the <a target="_blank" rel="noopener noreferrer" href="https://www.premierleague.com/">Premier League</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.sofascore.com/">Sofascore</a>. Photos belong to their owners and need internet. Initials appear when unavailable. ID matches can be incomplete.</p>
+ <h4>What the score can tell you</h4>
+ <p>BlueScout’s role weights are scouting hypotheses. We do not adjust for team tactics or league difficulty. Review video, availability and fees separately. Small samples can be misleading.</p>
+ <p>Club and league follow the latest appearance in the selected season. Age is measured at the last match date in the snapshot. Unknown ages are excluded by age limits. A role is a profile to scout for. It does not guarantee that a player has performed those tactical duties. Rising players gained at least 10 points in the same role versus the previous season with enough minutes in both.</p>
+ <p>January and summer are separate planning lists. Historical results may include matches after a January window. This is not a backtest.</p>
+ <button class="textbtn" onclick="method()">See ${h(state.role)} weights ${icon("right")}</button>`,
+  );
+}
+render();

@@ -1,30 +1,37 @@
--- Summarize matches first. Joining every valuation to every match would
--- multiply each player's goals by the number of valuation updates.
-WITH performance AS (
-    SELECT player_id, COUNT(*) AS games, SUM(minutes_played) AS minutes,
-           SUM(goals) AS goals, SUM(assists) AS assists
-    FROM appearances
-    GROUP BY player_id
-),
-club_history AS (
-    SELECT DISTINCT a.player_id, c.name
-    FROM appearances a JOIN clubs c ON a.player_club_id = c.club_id
-),
-teams AS (
-    SELECT player_id, GROUP_CONCAT(name, ' / ') AS club
-    FROM club_history GROUP BY player_id
-),
-prices AS (
-    SELECT *, ROW_NUMBER() OVER (PARTITION BY player_id ORDER BY date DESC) AS recency
-    FROM valuations
-    WHERE date <= '2025-06-30'
+-- The two sources have different grains. Aggregate each BEFORE joining them.
+WITH year_totals AS (
+  SELECT season, player_id,
+    COUNT(*) AS apps, COUNT(slot) AS starts,
+    SUM(minsPlayed) AS mins, SUM(goals) AS goals, SUM(goalAssist) AS assists,
+    SUM(goals - attPenGoal) AS np, SUM(ontargetScoringAtt) AS sot,
+    SUM(totalScoringAtt) AS shots, SUM(touchesInOppBox) AS box,
+    SUM(attHdTotal) AS headers, SUM(accurateLayoffs) AS layoffs,
+    SUM(wonContest) AS drib, SUM(totalAttAssist) AS key,
+    SUM(bigChanceCreated) AS big, SUM(accurateCrossNocorner) AS cross,
+    SUM(accuratePass) AS passes, SUM(accurateLongBalls) AS long,
+    SUM(finalThirdEntries) AS entry, SUM(ballRecovery) AS rec,
+    SUM(interception) AS int, SUM(wonTackle) AS tack,
+    SUM(totalClearance) AS clr, SUM(outfielderBlock) AS blocks,
+    SUM(aerialWon) AS air, SUM(saves) AS stops,
+    SUM(goalsConceded) AS conceded, SUM(goodHighClaim) AS claims,
+    SUM(accurateKeeperSweeper) AS sweep,
+    100.0 * SUM(accuratePass) / NULLIF(SUM(totalPass),0) AS accuracy,
+    100.0 * SUM(duelWon) / NULLIF(SUM(duelWon + duelLost),0) AS duel,
+    100.0 * SUM(saves) / NULLIF(SUM(saves + goalsConceded),0) AS save
+  FROM games GROUP BY season,player_id
+), estimates AS (
+  SELECT season,player_id,SUM(npxg) AS xg,SUM(xa) AS xa
+  FROM expected GROUP BY season,player_id
+), recent AS (
+  SELECT season,player_id,team_name AS club,competition AS league,
+    ROW_NUMBER() OVER (PARTITION BY season,player_id ORDER BY match_date DESC,match_id DESC) AS rn
+  FROM games
 )
-SELECT p.player_id, p.name, p.sub_position AS position, p.age, t.club,
-       s.games, s.minutes, s.goals, s.assists,
-       90.0 * (s.goals + s.assists) / NULLIF(s.minutes, 0) AS ga90,
-       v.market_value_in_eur / 1000000.0 AS value_m, v.date AS valued_on
-FROM performance s
-JOIN players p ON p.player_id = s.player_id
-JOIN teams t ON t.player_id = s.player_id
-LEFT JOIN prices v ON v.player_id = s.player_id AND v.recency = 1
-ORDER BY ga90 DESC, minutes DESC, p.name;
+SELECT y.*, e.xg, e.xa, r.club, r.league, p.name, p.dob, p.foot,
+       p.listed, p.fotmob, p.numeric, p.sofascore
+FROM year_totals y
+JOIN estimates e USING(season,player_id)
+JOIN recent r USING(season,player_id)
+JOIN players p USING(player_id)
+WHERE r.rn=1
+ORDER BY y.season DESC, y.player_id;

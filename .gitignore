@@ -1,6 +1,13 @@
-raw/
 .venv/
 __pycache__/
 *.pyc
+raw/
+new_data/
+BlueScout.html
+*.csv.tmp
+
+# Local settings and secrets
 .env
+.env.*
 .streamlit/secrets.toml
+.vscode/
