@@ -12,6 +12,7 @@ from prepare import HERE, LEAGUES, SEASONS, URLS, fetch
 
 EXTRA_SOURCES = {
     "stats": URLS["stats"],
+    "play.gz": URLS["play.gz"],
     "people.csv": URLS["people.csv"],
     "player_valuations.csv.gz": URLS["play.gz"].replace(
         "players.", "player_valuations."
@@ -80,6 +81,32 @@ def rates(path, cutoffs):
     return result
 
 
+def nationalities(cache, player, people):
+    """Recorded citizenship first. Use the original Opta ID for missing profiles."""
+    tm = (
+        pd.read_csv(
+            cache / "play.gz",
+            compression="gzip",
+            dtype=str,
+            usecols=["player_id", "country_of_citizenship"],
+        )
+        .drop_duplicates("player_id", keep=False)
+        .set_index("player_id")
+    )
+    ref = (
+        people.dropna(subset=["key_opta"])
+        .drop_duplicates("key_opta", keep=False)
+        .set_index("key_opta")
+    )
+    country = player.tm.map(tm.country_of_citizenship)
+    born = player.player_id.map(ref.date_of_birth).str[:10]
+    consistent = player.dob.isna() | born.isna() | player.dob.eq(born)
+    other = player.player_id.map(ref.nationality).where(consistent)
+    return pd.DataFrame(
+        {"player_id": player.player_id, "country": country.fillna(other)}
+    ).dropna()
+
+
 def enrich(cache, folder):
     games = pd.read_csv(
         folder / "appearances.csv.gz",
@@ -98,6 +125,7 @@ def enrich(cache, folder):
         cache / "people.csv",
         dtype=str,
         usecols=[
+            "nationality",
             "date_of_birth",
             "key_transfermarkt",
             "key_opta",
@@ -107,6 +135,7 @@ def enrich(cache, folder):
         ],
     )
     player["tm"] = transfer_ids(player, people)
+    nation = nationalities(cache, player, people)
     raw = pq.read_table(
         cache / "stats",
         columns=["match_id", "player_id", "minsPlayed", "errorLeadToGoal"],
@@ -138,6 +167,7 @@ def enrich(cache, folder):
         "longShot": 100_000_000,
     }
     out = prices.drop(columns="cutoff").sort_values(["season", "player_id"])
+    nation.to_csv(folder / "countries.csv", index=False)
     out.to_csv(
         folder / "recruitment.csv.gz",
         index=False,

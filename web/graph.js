@@ -72,16 +72,16 @@ function graph() {
       : [270, Math.round((xmax + 270) / 2), xmax];
     svg.setAttribute("viewBox", `0 0 ${w} ${H}`);
     svg.setAttribute("height", H);
-    svg.innerHTML = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#f8fafd"/>
-  <rect x="${L}" y="${T}" width="${cx - L}" height="${cy - T}" fill="#eaf3ff"/>
-  <rect x="${cx}" y="${T}" width="${R - cx}" height="${cy - T}" fill="#e2f8f2"/>
+    svg.innerHTML = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="var(--plot)"/>
+  <rect x="${L}" y="${T}" width="${cx - L}" height="${cy - T}" fill="var(--plotBlue)"/>
+  <rect x="${cx}" y="${T}" width="${R - cx}" height="${cy - T}" fill="var(--plotGreen)"/>
   ${[0, 25, 50, 75, 100].map((v) => line(L, y(v), R, y(v)) + label(L - 6, y(v) + 4, v, "end")).join("")}
   ${ticks.map((v, i) => label(x(v), B + 17, comma(v), !i ? "start" : i === ticks.length - 1 ? "end" : "middle")).join("")}
   ${line(cx, T, cx, B, "median") + line(L, cy, R, cy, "median")}
   ${zone(L, cx, T + 17, true, true) + zone(cx, R, T + 17, true, false) + zone(L, cx, B - 10, false, true) + zone(cx, R, B - 10, false, false)}
   <text transform="translate(11 ${(B + T) / 2}) rotate(-90)" text-anchor="middle">Role fit / 100</text>
   ${label((L + R) / 2, H - 5, "Minutes played")}
-  ${values.map((v) => `<circle cx="${v.x}" cy="${v.y}" r="${small ? 3 : 4.6}" fill="#2d68ce" opacity=".64"/>`).join("")}
+  ${values.map((v) => `<circle cx="${v.x}" cy="${v.y}" r="${small ? 3 : 4.6}" fill="var(--blue)" opacity=".64"/>`).join("")}
   <path transform="translate(${point.x} ${point.y})" d="M0 -8 8 0 0 8 -8 0Z" fill="#081f40" stroke="white" stroke-width="1.4"/>
   <circle id="cursorDot" r="6" fill="#074ed5" visibility="hidden"/>`;
     function nearest(e) {

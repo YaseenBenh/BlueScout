@@ -1,10 +1,13 @@
 """Build a portable scouting website. Analytics stay in SQL and pandas."""
 
 import argparse
+import base64
 import json
 import sqlite3
 import webbrowser
 from pathlib import Path
+
+import numpy as np
 import pandas as pd
 from profiles import METRICS, PROFILES, PERCENT
 
@@ -93,6 +96,27 @@ def totals(folder):
     return frame, coverage
 
 
+def fingerprints(pct, weights):
+    """Normalize the five weighted features once for in-browser cosine similarity."""
+    values = pct[weights.index].to_numpy(dtype=float)
+    valid = np.isfinite(values).sum(axis=1) >= 4
+    weighted = np.nan_to_num(values, nan=50.0) * np.sqrt(weights.to_numpy())
+    norms = np.linalg.norm(weighted, axis=1)
+    valid &= norms > 0
+    try:
+        from sklearn.preprocessing import normalize
+    except ImportError:
+        # Existing installations may have only pandas and its NumPy dependency.
+        unit = weighted / np.where(norms > 0, norms, 1)[:, None]
+    else:
+        unit = normalize(weighted, norm="l2")
+    return {
+        str(idx): row
+        for idx, row, ok in zip(pct.index, unit.round(6).tolist(), valid)
+        if ok
+    }
+
+
 def score(frame):
     # Same reference population regardless of age, team and league filters.
     output = {}
@@ -129,6 +153,7 @@ def score(frame):
             result = result.reindex(group.index)
             output.setdefault(str(year), {})[name] = {
                 "peers": len(sample),
+                "vectors": fingerprints(pct, weights),
                 "rows": json.loads(result.reset_index().to_json(orient="values")),
             }
     return output
@@ -137,7 +162,13 @@ def score(frame):
 def build(folder=ROOT / "data"):
     frame, coverage = totals(folder)
     roles = score(frame)
+    countries = (
+        pd.read_csv(folder / "countries.csv", dtype=str).set_index("player_id").country
+    )
+    frame["country"] = frame.player_id.map(countries)
+    assets = ROOT / "web" / "assets"
     data = {
+        "flags": json.loads((assets / "flags.json").read_text(encoding="utf-8")),
         "market": json.loads((folder / "market.json").read_text(encoding="utf-8")),
         "crests": json.loads(
             (ROOT / "web" / "crests.json").read_text(encoding="utf-8")
@@ -164,11 +195,34 @@ def render(data, dest):
     def bundle(names):
         return "\n".join((web / name).read_text(encoding="utf-8") for name in names)
 
+    assets = web / "assets"
+    font = base64.b64encode((assets / "inter.woff2").read_bytes()).decode("ascii")
+    credits = "\n".join(
+        (assets / f).read_text(encoding="utf-8")
+        for f in ("inter-LICENSE.txt", "flags-LICENSE.txt")
+    )
+    page = page.replace("/*CREDITS*/", credits)
     dest.write_text(
-        page.replace("/*STYLE*/", bundle(["style.css", "recruitment.css"]))
+        page.replace(
+            "/*STYLE*/",
+            bundle(["style.css", "recruitment.css", "studio.css"]).replace(
+                "INTER_WOFF", font
+            ),
+        )
         .replace(
             "/*SCRIPT*/",
-            bundle(["ui.js", "graph.js", "brief.js", "planner.js", "squad.js"])
+            bundle(
+                [
+                    "ui.js",
+                    "graph.js",
+                    "brief.js",
+                    "planner.js",
+                    "squad.js",
+                    "tactics.js",
+                    "insights.js",
+                    "report.js",
+                ]
+            )
             + "\nrender();",
         )
         .replace("/*DATA*/", content),

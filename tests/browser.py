@@ -140,6 +140,158 @@ def check_shortlist(page):
     assert page.evaluate("remaining()===ledger().euros && saved().length===1")
 
 
+def check_lineups(page):
+    # A sequential greedy pick loses the second slot in this example.
+    counts = page.evaluate("""() => {
+        if(assignment([[-90,-80],[-89,-1]]).join()!=="1,0")
+            throw Error("Wrong assignment on conflicting roles");
+        let total=0,clubs=0;
+        for(const year of years) {
+            for(const club of clubsFor(year)){
+                clubs++;
+                const squad=roster(club, year);
+                for(const shape of Object.keys(formations)){
+                    const xi=regularXI(club,year,shape);
+                    const slots=xi.lineup;
+                    const picked=slots.map(s=>s.p).concat(xi.bench);
+                    const unique=new Set(picked.map(p=>p?.player_id));
+                    if(unique.size!==picked.length||slots.length!==11||picked.some(p=>!squad.includes(p)))
+                        throw Error([year,club,shape,"duplicate or missing player"].join());
+                    if(xi.bench.length!==Math.min(9,squad.length-11))
+                        throw Error("Wrong bench size");
+                    if(!slots.every(s=>s.score>=0&&s.score<=100&&s.kind!=="gap"))
+                        throw Error("Slot score invalid");
+                    if(xi.score!==+(slots.reduce((v,s)=>v+s.score,0)/11).toFixed(1))
+                        throw Error("Incorrect XI fit");
+                    total++;
+                }
+            }
+        }
+        return [total,clubs]
+    }""")
+    assert counts == [1728, 288], counts
+    print("Checked 1,728 lineups in 288 club-seasons.")
+
+
+def check_squad(page):
+    page.evaluate("go('squad')")
+    assert page.locator(".pitchPlayer").count() == 11
+    assert page.locator(".benchGrid button").count() == 9
+    assert page.locator("#shape option").count() == 6
+    assert page.locator("#club option").count() == 96
+    for club in [
+        "Arsenal",
+        "Barcelona",
+        "Roma",
+        "Bayern München",
+        "Paris Saint-Germain",
+        "Chelsea",
+    ]:
+        page.select_option("#club", club)
+        assert page.locator("#title").inner_text() == club + " squad"
+        assert page.locator(".pitchPlayer").count() == 11
+    page.select_option("#shape", "3-5-2")
+    assert page.locator(".pitchRow").count() == 5
+    page.select_option("#shape", "4-3-3")
+    assert page.evaluate("pitch.shape") == "4-3-3"
+    assert "2025/26 XI" in page.locator(".needsPane").inner_text()
+    initial = page.locator("#xiFit").inner_text()
+    balance = page.evaluate("remaining()")
+    page.locator(".suggested button").first.click()
+    assert page.locator(".pitchPlayer.arrival").count() == 1
+    trial = page.evaluate("players[pitch.trial].eur")
+    improved = page.locator("#xiFit").inner_text()
+    assert float(improved) > float(initial)
+    assert page.evaluate("remaining()") == balance
+    page.locator(".previewTools .primary").click()
+    assert page.evaluate("remaining()") == balance - trial
+    assert page.locator("#xiFit").inner_text() == improved
+    assert page.locator(".arrivalRow").count() == 1
+    page.locator(".suggested button").first.click()
+    assert page.locator(".arrivalRow").count() == 2
+    assert "Replaces" not in page.locator(".changes").inner_text()
+    dropped = page.locator(".departures").inner_text()
+    assert (
+        dropped.count("Joshua Acheampong") == 1 and dropped.count("Levi Colwill") == 1
+    )
+    assert page.evaluate("remaining()") == balance - trial
+    page.get_by_text("End preview", exact=True).click()
+    page.locator(".inc input").uncheck()
+    assert page.locator("#xiFit").inner_text() == initial
+    assert page.evaluate("remaining()") == balance - trial
+    page.locator(".inc input").check()
+    assert float(page.locator("#xiFit").inner_text()) >= float(improved)
+    page.select_option("#window", "Summer")
+    assert page.evaluate("pitch.trial==null && !purchases().length")
+    assert page.locator("#xiFit").inner_text() == initial
+    page.locator(".pitchPlayer").last.click()
+    page.locator("#outside").click()
+    assert page.locator(".swapPick").count() > 0
+    page.locator(".swapPick").last.click()
+    assert float(page.locator("#xiFit").inner_text()) < float(initial)
+    assert page.locator(".impactLine .loss").count() == 1
+    page.get_by_text("End preview", exact=True).click()
+    assert page.locator("#xiFit").inner_text() == initial
+    page.locator(".benchGrid button").first.click()
+    page.locator(".swapPick").first.click()
+    assert page.locator(".pitchPlayer.pinned").count() == 1
+    page.select_option("#shape", "4-4-2")
+    assert page.locator(".pitchPlayer.pinned").count() == 0
+    page.select_option("#year", "2024")
+    assert "No prior rating" in page.locator(".needsPane").inner_text()
+    page.select_option("#year", "2026")
+    page.select_option("#window", "January")
+    assert page.locator(".arrivalRow").count() == 1
+    page.evaluate("go('budget')")
+    page.locator(".allocated button").click()
+    assert page.evaluate("remaining()") == balance
+    for band in ["low", "mid", "high"]:
+        page.select_option("#band", band)
+        assert page.locator(".optionRow .band." + band).count() > 0
+        assert page.evaluate(
+            "id=>shortlistPool().matches.every(p=>spendBand(p,remaining())===id)", band
+        )
+    page.locator(".optionRow").first.get_by_text("Try in XI").click()
+    assert page.evaluate(
+        "state.view==='squad' && pitch.trial!=null && remaining()===ledger().euros"
+    )
+    page.get_by_text("End preview", exact=True).click()
+    page.evaluate("go('budget')")
+    page.select_option("#band", "")
+
+
+def check_reports(page):
+    page.evaluate("go('discover')")
+    page.locator("#theme").click()
+    page.reload()
+    assert page.evaluate("document.documentElement.dataset.theme==='dark'")
+    assert page.locator(".flag").count() and page.locator(".leagueLogo").count()
+    with page.expect_download() as doc:
+        page.get_by_text("PDF", exact=True).first.click()
+    assert doc.value.suggested_filename.endswith(".pdf")
+    binary = doc.value.path().read_bytes()
+    assert binary.startswith(b"%PDF-1.4") and binary.endswith(b"%%EOF\n")
+    assert binary[int(binary.split(b"startxref\n")[-1].splitlines()[0]) :].startswith(
+        b"xref"
+    )
+    assert page.evaluate("""() => {
+        const p=byId[state.pick];
+        const alternatives=similarPlayers(p);
+        return alternatives.length>0 && alternatives.every(({q,similarity},j)=>
+         q.i!==p.i && canPlan(q) && similarity<=100 && similarity>=0 &&
+         (!j||alternatives[j-1].similarity>=similarity))
+    }""")
+    page.get_by_text("Find similar", exact=True).click()
+    page.locator(".similarRow").first.click()
+    assert page.evaluate("state.left!==state.right && state.view==='compare'")
+    page.get_by_text("Radar", exact=True).click()
+    assert page.locator(".radar svg circle").count() == 10
+    page.get_by_text("Stats", exact=True).click()
+    assert page.locator(".bars").count() == 5
+    page.locator("#theme").click()
+    page.reload()
+
+
 def check_views(page):
     page.evaluate("go('discover')")
     results = expect_csv(page, False)
@@ -156,6 +308,7 @@ def check_views(page):
     page.select_option(".plotPick select", index=3)
     assert page.evaluate("state.pick===visible[3].i")
     page.evaluate("go('squad')")
+    page.get_by_text("Role review", exact=True).click()
     page.get_by_text("All 23 roles", exact=True).click()
     assert page.locator("button.srow").count() == 23
     page.locator("button.srow").first.click()
@@ -163,7 +316,8 @@ def check_views(page):
     page.locator(".aboutBtn").click()
     assert "About BlueScout" in page.locator("dialog").inner_text()
     page.keyboard.press("Escape")
-    for width in [320, 390, 768, 1024, 1440]:
+    page.evaluate("pitch.tab='pitch'")
+    for width in [320, 390, 670, 768, 901, 1024, 1440]:
         page.set_viewport_size({"width": width, "height": 900})
         for view in ["discover", "budget", "squad", "compare", "list"]:
             page.evaluate("view=>go(view)", view)
@@ -181,6 +335,11 @@ if __name__ == "__main__":
         page.set_default_timeout(5000)
         page.on("pageerror", lambda err: errors.append(str(err)))
         page.goto(PAGE.as_uri())
+        print("Checking formations", flush=True)
+        check_lineups(page)
+        check_squad(page)
+        print("Checking charts, similar players and PDF", flush=True)
+        check_reports(page)
         page.get_by_text("Budget", exact=True).first.click()
         print("Checking role filters", flush=True)
         check_roles(page)

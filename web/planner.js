@@ -33,12 +33,14 @@ const defaultRequest = () => ({
   min: 450,
   league: "",
   rules: {},
+  band: "",
   text: "",
   feedback: "",
 });
 let request = defaultRequest();
 function clearRules() {
   request.rules = {};
+  request.band = "";
   request.feedback = "";
   request.text = "";
   budgetTab = "matches";
@@ -72,6 +74,25 @@ const validPrice = (p) =>
   p.price_age != null &&
   p.price_age >= 0 &&
   p.price_age <= data.market.maxDays;
+const bandLabels = {
+  "": "Any budget share",
+  low: "Comfortable · up to 35%",
+  mid: "Moderate · 35–70%",
+  high: "Stretch · over 70%",
+};
+function spendBand(p, cash) {
+  return p.eur <= cash * 0.35 ? "low" : p.eur <= cash * 0.7 ? "mid" : "high";
+}
+function canPlan(p, cash = remaining()) {
+  return (
+    p.season === state.year &&
+    p.club !== state.club &&
+    validPrice(p) &&
+    !longShot(p) &&
+    p.eur <= cash + 1e-6 &&
+    !ledger().ids.includes(p.player_id)
+  );
+}
 const longShot = (p) => validPrice(p) && p.eur >= data.market.longShot;
 function valueDetails(p) {
   if (!p.eur) return '<span class="quiet">No matching market estimate</span>';
@@ -92,7 +113,7 @@ function archiveCutoff() {
 }
 function marketNote() {
   const rate = fx();
-  return `Transfermarkt market estimates through ${archiveCutoff()} are a guide. Actual fees, wages, contracts and willingness to move are unknown. We use the latest published value by each season’s cutoff. Prices over 365 days old and missing prices are excluded. Players valued at €100m or more appear separately as long shots. Currency rates on ${when(rate.date)} were £${rate.GBP} and $${rate.USD} per euro.`;
+  return `Transfermarkt market estimates through ${archiveCutoff()} are a guide. Actual fees, wages, contracts and willingness to move are unknown. We use the latest published value by each season’s cutoff. Prices over 365 days old and missing prices are excluded. A comfortable estimate uses up to 35% of your remaining budget. Moderate uses over 35% through 70%, and stretch uses over 70%. These bands describe cost pressure alone. Values of €100m or more go to Long shots. Currency rates on ${when(rate.date)} were £${rate.GBP} and $${rate.USD} per euro.`;
 }
 function keeperExtra(p) {
   const idx = data.profiles[state.role].screen.indexOf("errors");
@@ -113,7 +134,7 @@ function summary(a, b) {
     Math.min(a.mins, b.mins) < 900
       ? " At least one player has fewer than ten full matches of playing time."
       : "";
-  return `<b>${h(high.name)}</b> leads on ${h(data.metrics[k][0].toLowerCase())} by ${gap.toFixed(2)}${scale} (${fmt(high, k)} vs ${fmt(low, k)}).${caution}`;
+  return `<b>${h(high.name)}</b> leads on ${h(k === "xg" ? "non-penalty expected goals" : data.metrics[k][0].toLowerCase())} by ${gap.toFixed(2)}${scale} (${fmt(high, k)} vs ${fmt(low, k)}).${caution}`;
 }
 function purchases() {
   const planned = new Set(ledger().ids);
@@ -133,19 +154,26 @@ function allocate(i) {
   if (account.ids.includes(p.player_id))
     account.ids = account.ids.filter((id) => id !== p.player_id);
   else {
-    if (
-      p.season !== state.year ||
-      p.club === state.club ||
-      !validPrice(p) ||
-      longShot(p) ||
-      p.eur > remaining() + 1e-6
-    )
-      return notify("This player is outside the current plan.");
+    if (!canPlan(p)) return notify("This player is outside the current plan.");
     account.ids.push(p.player_id);
   }
   keepBudget();
   limit = 6;
+  if (state.view === "squad") {
+    // The match plan now includes this player. Keep the tested XI intact.
+    pitch.ids = account.ids.join("|");
+    pitch.planned = true;
+    pitch.trial = null;
+    squad();
+    notify("Signing added to your plan");
+    return;
+  }
   updateMatches();
+  notify(
+    account.ids.includes(p.player_id)
+      ? "Signing added · Open Squad for the impact"
+      : "Removed from your plan",
+  );
 }
 function classify(p) {
   if (!validPrice(p)) return "unknown";
@@ -175,6 +203,7 @@ function shortlistPool() {
       result.over.push(p);
       continue;
     }
+    if (request.band && spendBand(p, balance) !== request.band) continue;
     const checks = checkRules(p, state.role, request.rules);
     const misses = checks.filter((c) => c.gap > 0);
     if (misses.length)
@@ -233,6 +262,7 @@ function applyBrief(text) {
     state.left = state.right = null;
     request = {
       age: parsed.age,
+      band: "",
       league: parsed.league,
       min: parsed.min,
       rules: parsed.rules,
@@ -282,6 +312,11 @@ function renderPlanner() {
  <div class="miniFields">${field("role", "Scouting role", "target")}
  <label class="label">League<select id="planLeague">${["", ...leagues].map((l) => opt(l, l || "All five leagues", request.league)).join("")}</select></label>
  <div class="half"><label class="label">Minimum minutes<input id="planMin" type="number" inputmode="numeric" min="270" max="5000" required value="${request.min}"></label><label class="label">Maximum age<input id="planAge" type="number" inputmode="numeric" min="15" max="50" placeholder="All ages" value="${request.age || ""}"></label></div></div>
+ <label class="label bandSelect">Budget share<select id="band" onchange="request.band=this.value;editRequest()">${Object.entries(
+   bandLabels,
+ )
+   .map(([k, v]) => opt(k, v, request.band || ""))
+   .join("")}</select></label>
  <div class="sectionhead"><h3>Stat percentiles</h3><button class="info" aria-label="Explain percentiles" onclick="method()">${icon("info", 17)}</button></div>
  <p class="tiny">90 targets roughly the top 10% of ${peers} players in this role. ${profile.screen.includes("errors") ? "For errors, use a low maximum. " : ""}Leave fields blank to skip them.</p>
  ${profile.screen.slice(0, 5).map(ruleInput).join("")}
@@ -349,7 +384,7 @@ function updateMatches() {
     `<div class="balance"><div><span>${left < 0 ? "Over budget" : "Remaining budget"}</span><strong>${money(Math.abs(left))}</strong></div>
  <div><span>${items.length} planned · ${money(spent)} of ${money(account.euros)}</span><div class="track"><b style="width:${Math.min((spent / account.euros) * 100, 100)}%"></b></div></div></div>
  ${items.map((p) => `<div class="allocated">${crest(p.club)}${h(p.name)} <b>${money(p.eur)}</b><button aria-label="Remove ${h(p.name)} from budget" onclick="allocate(${p.i})">${icon("close", 17)}</button></div>`).join("")}
- <div class="assumptions">Transfermarkt estimates through ${archiveCutoff()} · Actual fees may differ.${budgetPersistent ? "" : " Budget available for this session only."} <button class="textbtn" onclick="handbook()">Details</button></div>`;
+ <div class="assumptions">${items.length ? `<button class="textbtn" onclick="go('squad')">View in Squad →</button> · ` : ""}Transfermarkt estimates through ${archiveCutoff()} · Actual fees may differ.${budgetPersistent ? "" : " Budget available for this session only."} <button class="textbtn" onclick="handbook()">Details</button></div>`;
   const groups = shortlistPool(),
     group = groups[budgetTab];
   const active = Object.entries(request.rules);
@@ -388,12 +423,14 @@ function updateMatches() {
     )
     .join("")}</div>
  <div class="explanation" aria-live="polite">${recommendation}${h(explanations[budgetTab])}
- ${budgetTab !== "matches" ? " These lists ignore stat targets." : active.length && groups.near.length ? ` · ${groups.near.length} other affordable ${groups.near.length === 1 ? "player misses" : "players miss"} at least one target.` : ""}</div>
+ ${budgetTab !== "matches" ? " These lists ignore percentile and budget share filters." : active.length && groups.near.length ? ` · ${groups.near.length} other affordable ${groups.near.length === 1 ? "player misses" : "players miss"} at least one target.` : ""}</div>
  ${fallback ? '<div class="near">No exact matches. These alternatives stay in budget but miss the marked targets.</div>' : ""}
  ${shown.map((p) => planRow(p, budgetTab === "matches")).join("") || '<div class="empty"><h3>No players here</h3>Change the role, budget or filters.</div>'}
  ${!fallback && group.length > limit ? '<button class="link more" onclick="limit+=8;updateMatches()">Show more players</button>' : ""}`;
 }
 function planRow(p, canBuy) {
+  const cash = remaining(),
+    band = canBuy ? spendBand(p, cash) : null;
   const checks = checkRules(p, state.role, canBuy ? request.rules : {});
   const highlight = checks.length
     ? checks
@@ -401,10 +438,10 @@ function planRow(p, canBuy) {
         .slice(0, 2)
         .map((key, j) => ({ key, value: p.pct[j] }));
   return `<article class="optionRow"><div class="playerHeading">${who(p)}<span class="fitLabel">Role fit</span>${scoreBadge(p)}${saveIcon(p)}</div>
- <p>${p.age ? p.age + " yrs · " : ""}${comma(p.mins)} minutes · ${valueDetails(p)}</p>
+ <p>${p.age ? p.age + " yrs · " : ""}${comma(p.mins)} minutes · ${valueDetails(p)} ${canBuy ? `<span class="band ${band}" title="Share of remaining budget">${bandLabels[band].split(" · ")[0]} · ${Math.ceil((p.eur / cash) * 100 - 1e-8)}%</span>` : ""}</p>
  <div class="evidence">${highlight.map((c) => `<span class="${c.gap ? "fail" : ""}">${h(data.metrics[c.key][0])} <b>${checkLabel(c)}</b>${c.key === "errors" && p.error_count === 0 ? " · 0 errors" : ""}${c.gap ? " · Miss" : checks.length ? " ✓" : ""}</span>`).join("")}</div>
  <div class="rowActions"><button class="textbtn" onclick="compareFrom(${p.i})">${icon("compare", 16)} Compare</button>
- <button class="textbtn" onclick="historyReport(${p.i})">History</button>
+ ${canBuy ? `<button class="textbtn" onclick="tryPlayer(${p.i})">Try in XI</button>` : `<button class="textbtn" onclick="similar(${p.i})">Find similar</button>`}
  ${canBuy ? `<button class="secondary" onclick="allocate(${p.i})">${icon("plus", 16)} Plan signing</button>` : ""}</div>
  </article>`;
 }

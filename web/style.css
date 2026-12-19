@@ -57,7 +57,7 @@ select {
 option,
 optgroup {
   color: var(--ink);
-  background: white;
+  background: var(--panel);
 }
 button:disabled {
   opacity: 0.4;
@@ -247,7 +247,7 @@ small {
   flex: 1;
 }
 .field > svg:first-child {
-  color: #557399;
+  color: var(--muted);
 }
 .field > span {
   display: flex;
@@ -272,7 +272,7 @@ small {
   position: absolute;
   right: 18px;
   pointer-events: none;
-  color: #637991;
+  color: var(--muted);
   bottom: 3px;
 }
 .field:hover select {
@@ -282,7 +282,7 @@ small {
 #filters.compare .field {
   border: 1px solid var(--edge);
   border-radius: 10px;
-  background: white;
+  background: var(--panel);
   padding: 8px 12px;
   gap: 10px;
   box-shadow: var(--card);
@@ -301,7 +301,7 @@ small {
 }
 #filters.discover,
 .card {
-  background: white;
+  background: var(--panel);
   border: 1px solid var(--edge);
   border-radius: 16px;
   box-shadow: var(--card);
@@ -350,7 +350,7 @@ small {
   margin-right: auto;
 }
 .resultsHead small {
-  background: #e8f0ff;
+  background: var(--light);
   color: var(--blue);
   padding: 4px 9px;
 }
@@ -376,7 +376,7 @@ small {
   color: var(--ink);
 }
 .search input::placeholder {
-  color: #75859a;
+  color: var(--muted);
 }
 .resultsHead .search {
   width: 39%;
@@ -411,24 +411,24 @@ small {
   padding-right: 14px;
 }
 .trend {
-  border: 1px solid #dce5f0;
+  border: 1px solid var(--edge);
   border-radius: 20px;
   padding: 5px 11px;
-  color: #475e79;
+  color: var(--muted);
 }
 .trend svg {
   color: var(--teal);
 }
 .trend.on {
-  background: #ddf9ee;
-  color: #056453;
+  background: var(--goodBg);
+  color: var(--good);
   border-color: #7ed7ba;
 }
 .line {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 11% 15% 14% 32px;
   align-items: center;
-  border-top: 1px solid #e9eef5;
+  border-top: 1px solid var(--edge);
   padding: 0 19px 0 22px;
   min-height: 68px;
   position: relative;
@@ -439,9 +439,9 @@ small {
   font-size: 14px;
 }
 .line.headings {
-  background: #f8fafd;
+  background: var(--plot);
   min-height: 35px;
-  color: #667a93;
+  color: var(--muted);
 }
 .line.headings span {
   font-size: 11px;
@@ -460,7 +460,7 @@ small {
   outline-offset: -3px;
 }
 .line:has(.rowpick:hover) {
-  background: #f6f9fe;
+  background: var(--plot);
 }
 .line.selected {
   box-shadow: inset 3px 0 var(--blue);
@@ -527,8 +527,8 @@ small {
   justify-content: center;
   align-items: center;
   min-width: 52px;
-  background: #daf6ed;
-  color: #006651;
+  background: var(--goodBg);
+  color: var(--good);
   border-radius: 7px;
   font-size: 14px;
   font-weight: 700;
@@ -536,11 +536,11 @@ small {
 }
 .score.mid,
 .score.na {
-  background: #e9eff9;
+  background: var(--track);
   color: #415b80;
 }
 .save {
-  color: #7589a5;
+  color: var(--muted);
   position: relative;
   z-index: 2;
   width: 32px;
@@ -715,7 +715,7 @@ small {
 }
 .track {
   border-radius: 10px;
-  background: #e9eff7;
+  background: var(--track);
   height: 7px;
   overflow: hidden;
 }
@@ -750,7 +750,7 @@ small {
 }
 .secondary {
   color: var(--ink);
-  border: 1px solid #ced9e8;
+  border: 1px solid var(--stroke);
 }
 .link {
   color: var(--blue);
@@ -768,7 +768,7 @@ footer {
   gap: 12px;
 }
 footer button {
-  color: #456486;
+  color: var(--muted);
 }
 #filters.compare {
   margin-bottom: 14px;
@@ -979,7 +979,7 @@ dialog::backdrop {
 .modalHead {
   position: sticky;
   top: 0;
-  background: white;
+  background: var(--panel);
   border-bottom: 1px solid var(--edge);
   padding: 16px 24px;
   z-index: 3;
@@ -990,7 +990,7 @@ dialog::backdrop {
 }
 .inside p,
 .weight span {
-  color: #516681;
+  color: var(--muted);
   font-size: 14px;
 }
 .inside h4 {

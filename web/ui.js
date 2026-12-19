@@ -143,7 +143,7 @@ const photo = (p, cls = "") => {
     .slice(0, 2)
     .map((t) => t[0])
     .join("");
-  return `<span class="face ${cls}"><span>${h(initials)}</span>${urls.length ? `<img alt="${h(p.name)}" src="${h(urls.shift())}" data-next="${h(urls.join(" "))}" decoding="async" referrerpolicy="no-referrer" onload="this.previousElementSibling.hidden=true" onerror="retry(this)">` : ""}</span>`;
+  return `<span class="face ${cls}"><span>${h(initials)}</span>${urls.length ? `<img alt="${h(p.name)}" src="${h(urls.shift())}" data-next="${h(urls.join(" "))}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.previousElementSibling.hidden=true" onerror="retry(this)">` : ""}</span>`;
 };
 function retry(img) {
   const u = img.dataset.next.split(" ").filter(Boolean);
@@ -207,7 +207,7 @@ function options(k) {
   }
 }
 const field = (k, label, pic) =>
-  `<label class="field ${k}">${icon(pic, 19)}<span>${label}<select title="${label}" id="${k}" onchange="setFilter('${k}',this.value)">${options(k)}</select></span>${icon("chev", 15)}</label>`;
+  `<label class="field ${k}">${k === "league" && state.league ? leagueMark(state.league) : icon(pic, 19)}<span>${label}<select title="${label}" id="${k}" onchange="setFilter('${k}',this.value)">${options(k)}</select></span>${icon("chev", 15)}</label>`;
 const defaults = {
   league: "",
   min: 450,
@@ -302,6 +302,7 @@ function setFilter(k, v) {
   state[k] = v;
   if (k === "role") clearRules();
   if (["club", "year", "window"].includes(k)) {
+    request.band = "";
     // Each plan has a separate wallet. A previous text brief can have a different cap.
     request.text = request.feedback = "";
     budgetTab = "matches";
@@ -354,19 +355,22 @@ function render() {
   filter();
   const s = state,
     cov = data.coverage.filter((c) => c.season === s.year);
-  const clubs = [
-    ...new Set(
-      players
-        .filter((p) => p.season === s.year && p.league === leagues[0])
-        .map((p) => p.club),
-    ),
-  ].sort();
+  const clubs = clubsFor(s.year);
   if (!clubs.includes(s.club)) {
-    s.club = "Chelsea";
+    s.club = clubs.includes("Chelsea") ? "Chelsea" : clubs[0];
     filter();
+    notify("Club missing in this season. Showing " + s.club + ".");
   }
+  document.documentElement.style.setProperty("--team", clubTone(s.club));
   $("homeBadge").innerHTML = crest(s.club, 21);
-  $("club").innerHTML = clubs.map((t) => opt(t, t, s.club)).join("");
+  $("club").innerHTML = leagues
+    .map(
+      (l) =>
+        `<optgroup label="${h(l)}">${clubsFor(s.year, l)
+          .map((t) => opt(t, t, s.club))
+          .join("")}</optgroup>`,
+    )
+    .join("");
   $("club").onchange = (e) => setFilter("club", e.target.value);
   $("club").style.width = Math.max(7, Math.min(19, s.club.length + 2)) + "ch";
   nav();
@@ -394,7 +398,12 @@ function render() {
       s.club + " · Find players who meet your priorities and budget.";
   if (s.view === "squad")
     $("sub").textContent =
-      season(s.year) + " · League appearances and coverage by position";
+      season(s.year) +
+      " · " +
+      roster()[0].league +
+      " · " +
+      roster().length +
+      " players with minutes";
   $("planning").innerHTML =
     field("year", "Season", "calendar") +
     field("window", "Transfer window", "brief");
@@ -552,7 +561,7 @@ function report(p) {
  ${explainBtn(k)}<div class="track"><b style="width:${p.pct[j] ?? 0}%"></b></div><span class="pct">${ordinal(p.pct[j])}</span><strong>${fmt(p, k)}</strong></div>`,
     )
     .join("");
-  return `<div class="hero"><div class="heroText"><span class="eyebrow">${crest(p.club)}${h(p.club)} · ${h(p.league)}</span><h2>${h(p.name)}</h2><div>${h(attributes(p))}</div></div>${photo(p, "portrait")}</div>
+  return `<div class="hero"><div class="heroText"><span class="eyebrow">${leagueMark(p.league)}${h(p.club)} · ${h(p.league)}</span><h2>${h(p.name)}</h2><div>${nationality(p)}${h(attributes(p))}</div></div>${photo(p, "portrait")}</div>
  ${totals(p)}
  <div class="valuation">${valueDetails(p)}<button class="textbtn" onclick="go('budget')">${icon("budget", 15)} Budget</button></div>
  <div class="reportBody"><div class="reportTitle"><h3>${h(state.role)} fit</h3><button class="info" onclick="method()" aria-label="Explain role score">${icon("info", 16)}</button>
@@ -561,7 +570,9 @@ function report(p) {
  <div class="stat statHead"><span>Stat</span><span></span><span>Rank</span><strong>Per 90 / %</strong></div>
  ${bars}${isGK() ? keeperExtra(p) : ""}<p class="tiny">Tap a stat for its definition. ${footnote()}</p>
  <div class="ctas"><button class="primary" onclick="go('compare')">${icon("compare")}Compare</button><button class="secondary" onclick="toggleSave(${p.i},${roles.indexOf(state.role)})">${icon(own ? "check" : "list")}${own ? "Saved" : "Shortlist"}</button></div>
- <button class="link" onclick="historyReport(${p.i})">Playing time & season history ${icon("right", 15)}</button></div>`;
+ <div class="reportLinks"><button class="textbtn" onclick="similar(${p.i})">Find similar</button>
+ <button class="textbtn" onclick="historyReport(${p.i})">History</button>
+ <button class="textbtn" onclick="downloadReport(${p.i})">${icon("download", 15)} PDF</button></div></div>`;
 }
 function compare() {
   const s = state;
@@ -587,7 +598,7 @@ function compare() {
     key,
   ) => `<div class="side ${key}">${photo(p, "compareFace")}<div class="person"><span>${crest(p.club)}${h(p.club)} · ${h(p.league)}</span>
  <button class="playerSwap" title="Change player" onclick="choose('${key}')">${h(p.name)} ${icon("chev")}</button>
- <div>${h(attributes(p))}</div><button class="change" onclick="choose('${key}')">Change player</button></div></div>`;
+ <div>${nationality(p)}${h(attributes(p))}</div><button class="change" onclick="similar(${p.i})">Find similar</button></div></div>`;
   const price = (p) =>
     p.eur
       ? `${money(p.eur)}<small class="dateLine">${when(p.priced)}${validPrice(p) ? (longShot(p) ? " · Long shot" : "") : " · Older estimate"}</small>`
@@ -610,10 +621,16 @@ function compare() {
  ${vals("Minutes played", comma(a.mins), comma(b.mins))}
  ${vals("Starts", a.starts, b.starts)}
  ${vals(isGK() ? "Saves" : "Goals", isGK() ? Math.round((a.stops * a.mins) / 90) : a.goals, isGK() ? Math.round((b.stops * b.mins) / 90) : b.goals)}
- <div class="sectionTitle">${metrics().some(isPct) ? "Per 90 minutes or %" : "Per 90 minutes"}</div>
+ <div class="vizSwitch switcher"><button aria-pressed="${!radarMode}" onclick="radarMode=false;compare()">Stats</button><button aria-pressed="${radarMode}" onclick="radarMode=true;compare()">Radar</button></div>
+ ${
+   radarMode
+     ? radar(a, b)
+     : ` <div class="sectionTitle">${metrics().some(isPct) ? "Per 90 minutes or %" : "Per 90 minutes"}</div>
  ${metrics().map(compareRow).join("")}
  ${isGK() ? vals(explainBtn("errors"), errorCell(a), errorCell(b)) : ""}
  <div class="tiny">Bars show percentile rank among ${peers} eligible players. Longer bars mean higher ranks.${isGK() ? " For errors, a lower rank is better." : ""} Select a stat for details. ${footnote()} ${a.fit == null || b.fit == null ? "No score below 270 minutes." : ""}</div>
+`
+ }
  <div class="bottomActions">${[a, b].map((p) => `<button class="secondary" onclick="toggleSave(${p.i},${roles.indexOf(s.role)})">${icon(getSaved(p) ? "check" : "list")}${getSaved(p) ? "Saved" : "Save"} ${h(p.name)}</button>`).join("")}</div>
  </div></section><div class="center"><button class="textbtn" onclick="go(state.returnTo)">Back to ${{ discover: "candidates", budget: "budget", list: "shortlist", squad: "squad" }[s.returnTo]}</button></div>`;
 }
@@ -724,7 +741,7 @@ function shortlist() {
            ) => `<article class="savedRow"><div>${who(p)}<p>${h(p.role)} · ${comma(p.mins)} min · Fit ${p.fit ?? "—"}</p><p>${valueDetails(p)}</p></div>
  <label class="statusField">Status<select aria-label="Status for ${h(p.name)}" class="status${statuses.indexOf(p.status || "Monitor")}" onchange="setStatus(${p.index},this.value)">${statuses.map((t) => opt(t, t, p.status || "Monitor")).join("")}</select></label>
  <textarea rows="2" maxlength="600" aria-label="Scouting notes for ${h(p.name)}" placeholder="What would you check on film?" oninput="saved()[${p.index}].note=this.value;persist()">${h(p.note)}</textarea>
- <div class="tools"><button class="secondary" onclick="clearRules();state.role=roles[${roles.indexOf(p.role)}];compareFrom(${p.i})">Compare</button>${saveIcon(p, p.role)}</div></article>`,
+ <div class="tools"><button aria-label="Download report for ${h(p.name)}" class="textbtn" onclick="downloadReport(${p.i},${roles.indexOf(p.role)})">${icon("download", 16)} PDF</button><button class="secondary" onclick="clearRules();state.role=roles[${roles.indexOf(p.role)}];compareFrom(${p.i})">Compare</button>${saveIcon(p, p.role)}</div></article>`,
          )
          .join("")
      : `<div class="empty shortEmpty">${icon("list", 34)}<h3>Who should ${h(state.club)} watch?</h3><p>Bookmark a player, choose a priority and keep a note for video review.</p>
@@ -919,6 +936,8 @@ function sources() {
  <p>2026/27 is a partial season. Some past seasons are missing one match in France or Germany. All figures are snapshots. No live updates or future results.</p>
  ${links.map(([url, t, desc]) => `<h4><a href="${url}" target="_blank" rel="noopener noreferrer">${t} ↗</a></h4><p>${desc}</p>`).join("")}
  <h4>Budget & currency</h4><p>${marketNote()} <a href="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml" target="_blank" rel="noopener noreferrer">ECB currency data ↗</a></p>
+ <h4>Countries and graphics</h4><p>Flags use the listed citizenship from the Transfermarkt archive or nationality from Reep where available. This may differ from the team a player represents. Missing values stay blank. League marks are original designs. <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener noreferrer">flag-icons</a> under MIT and Inter under OFL are bundled with their licenses.</p>
+ <h4>Comparing players</h4><p>Similarity blends the angle between five weighted stat profiles (60%) with closeness in percentile levels (40%). The radar plots the same five percentiles. Statistics describe production in a role and do not establish how a player will perform at another club.</p>
  <h4>Player photos & club crests</h4><p>Linked from <a target="_blank" rel="noopener noreferrer" href="https://www.fotmob.com/">FotMob</a>, the <a target="_blank" rel="noopener noreferrer" href="https://www.premierleague.com/">Premier League</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.sofascore.com/">Sofascore</a>. Photos belong to their owners and need internet. Initials appear when unavailable. Team badges use FotMob club IDs from the corresponding league tables. ID matches can be incomplete.</p>
  <h4>What the score can tell you</h4>
  <p>BlueScout’s role weights are scouting hypotheses. We do not adjust for team tactics or league difficulty. Review video, availability and fees separately. Small samples can be misleading.</p>

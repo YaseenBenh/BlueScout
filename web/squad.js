@@ -1,5 +1,5 @@
 let detailedSquad = false;
-function squad() {
+function roleReview() {
   const available = remaining(),
     planned = new Set(ledger().ids);
   const clubPlayers = players.filter(
@@ -86,9 +86,10 @@ function about() {
   openModal(
     "About BlueScout",
     `<p>BlueScout is an independent football recruitment project by Yaseen Benharrats, a data science student at the University of Pittsburgh and a Chelsea supporter.</p>
- <h4>Who should your club watch next?</h4><p>Choose a Premier League club and one of 23 roles. Discover compares players across five European leagues. Your own squad stays available in Compare. Use Budget to test a recruitment brief and Shortlist to keep notes for your next video review.</p>
+ <h4>Who should your club watch next?</h4><p>Choose a club in any of the five leagues and one of 23 roles. Discover compares players across five European leagues. Your own squad stays available in Compare. Use Budget to test a recruitment brief and Shortlist to keep notes for your next video review.</p>
  <h4>Read a report</h4><p><b>Per 90</b> puts different minutes on the same scale. Two goals in 180 minutes means one goal per 90. <b>Percentile</b> describes one stat relative to players in that role. The 90th percentile is around the top tenth. For errors, lower is better.</p>
  <p><b>Role fit</b> combines five ranks using different weights for each role. Scores use the same group of players even when you filter. Film review helps check the movements the numbers miss.</p>
+ <h4>Try a signing</h4><p>Squad builds an XI for each formation. A star marks the best automatic fit. Choose a starter to swap players or select Try in XI to preview a move. Planning the signing deducts the estimated value from your budget.</p>
  <h4>Under the hood</h4><p>Python and pandas check records, match player IDs, calculate rates and rank statistics. SQLite sums appearances and selects each player’s latest club. JavaScript runs searches on this device. Briefs stay on your device and saved lists use this browser.</p>
  <p>BlueScout has no affiliation with clubs or leagues. It cannot verify sales, contracts or asking prices.</p>
  <button class="textbtn" onclick="method()">Explore scoring</button> · <button class="textbtn" onclick="sources()">Data sources & coverage</button>`,

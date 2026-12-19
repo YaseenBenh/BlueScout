@@ -1,8 +1,10 @@
 """Run with python -m unittest -v from this directory."""
 
+import json
 import unittest
+import numpy as np
 import pandas as pd
-from app import ROOT, MIN_PEER, PROFILES, totals, score
+from app import ROOT, MIN_PEER, PROFILES, totals, score, fingerprints
 from prepare import lineup
 from market import transfer_ids, valuations
 
@@ -22,6 +24,36 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(current.matches.sum(), 705)
         self.assertEqual(current.clubs.sum(), 96)
         self.assertEqual(len(self.frame.query("season==2026")), 2343)
+
+    def test_similarity_inputs(self):
+        pct = pd.DataFrame(
+            [[100, 50, 30, 20, None], [None, 100, None, 20, 60], [0, 0, 0, 0, 0]],
+            index=[5, 7, 9],
+        )
+        weights = pd.Series([0.4, 0.3, 0.1, 0.1, 0.1])
+        found = fingerprints(pct, weights)
+        self.assertEqual(list(found), ["5"])
+        expected = np.sqrt(weights.to_numpy()) * [100, 50, 30, 20, 50]
+        np.testing.assert_allclose(
+            found["5"], expected / np.linalg.norm(expected), atol=1e-6
+        )
+        for profiles in self.ranks.values():
+            for name, role in profiles.items():
+                self.assertEqual(
+                    list(PROFILES[name]["weights"]), PROFILES[name]["screen"][:5]
+                )
+                self.assertTrue(role["vectors"])
+                mat = np.array(list(role["vectors"].values()))
+                np.testing.assert_allclose(np.linalg.norm(mat, axis=1), 1, atol=2e-6)
+
+    def test_flag_coverage(self):
+        records = pd.read_csv(ROOT / "data" / "countries.csv", dtype=str)
+        self.assertTrue(records.player_id.is_unique)
+        self.assertTrue(set(records.player_id) <= set(self.frame.player_id))
+        icons = json.loads(
+            (ROOT / "web" / "assets" / "flags.json").read_text(encoding="utf-8")
+        )
+        self.assertFalse(set(records.country) - icons.keys())
 
     def test_transfer_totals(self):
         raw = pd.read_csv(ROOT / "data/appearances.csv.gz")

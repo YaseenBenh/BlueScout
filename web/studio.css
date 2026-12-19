@@ -1,0 +1,1189 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url(data:font/woff2;base64,INTER_WOFF) format("woff2");
+}
+:root {
+  --panel: #fff;
+  --ink: #102440;
+  --pale: #f3f6fa;
+  --muted: #586e87;
+  --light: #eef5ff;
+  --edge: #dde6ef;
+  --stroke: #cbd8e6;
+  --track: #e6eef6;
+  --plot: #f6f9fc;
+  --plotBlue: #eaf3ff;
+  --plotGreen: #e1f8f2;
+  --tone: #2157ca;
+  --good: #007357;
+  --goodBg: #def6ec;
+  --warm: #8e520a;
+  --warmBg: #fff2d8;
+  --bad: #a83736;
+  --badBg: #ffebeb;
+  --card: 0 3px 11px #09224004;
+  --team: #2052be;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --panel: #112339;
+  --ink: #f0f6ff;
+  --pale: #081626;
+  --muted: #acbfd4;
+  --light: #19365a;
+  --edge: #273d55;
+  --nav: #0d1d32;
+  --stroke: #35516f;
+  --track: #263e57;
+  --plot: #122740;
+  --plotBlue: #163658;
+  --plotGreen: #123f48;
+  --blue: #85baff;
+  --tone: #275fde;
+  --teal: #45d6c1;
+  --mint: #62efca;
+  --good: #69e0be;
+  --goodBg: #113f3c;
+  --warm: #ffcf8c;
+  --warmBg: #443222;
+  --bad: #ffa8a2;
+  --badBg: #482a34;
+  --card: none;
+}
+body,
+main {
+  background: var(--pale);
+}
+header {
+  box-shadow: inset 0 -1px #9dbadb25;
+}
+#theme,
+.aboutBtn {
+  padding: 5px;
+  color: #c9daed;
+}
+.club {
+  box-shadow: inset 3px 0 var(--team);
+}
+select optgroup,
+select option {
+  background: var(--panel);
+  color: var(--ink);
+}
+.toptools {
+  gap: 10px;
+}
+h1 {
+  font-size: clamp(26px, 2.25vw, 35px);
+  letter-spacing: -0.045em;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+.headline {
+  padding-top: 25px;
+  padding-bottom: 21px;
+}
+body .primary,
+body .primary:not(:disabled):hover {
+  background: var(--tone);
+  color: white;
+}
+body .primary:not(:disabled):hover {
+  filter: brightness(1.1);
+}
+#filters.discover,
+.card,
+.field.year,
+.field.window,
+dialog,
+dialog .modalHead,
+.switcher button[aria-pressed="true"],
+.amount,
+.miniFields input,
+.miniFields select,
+.cut,
+.bandSelect select,
+#swapSearch,
+.boardTop select,
+.secondary {
+  background: var(--panel);
+  border-color: var(--edge);
+  color: var(--ink);
+}
+#filters.discover,
+.card,
+.field.year,
+.field.window {
+  box-shadow: var(--card);
+}
+#filters.discover,
+.card {
+  border-radius: 15px;
+}
+.search,
+input,
+textarea {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--stroke);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.95;
+}
+button,
+.secondary,
+.ctas button,
+#briefForm .primary {
+  border-radius: 8px;
+}
+.vizSwitch,
+.switcher {
+  background: var(--track);
+  width: fit-content;
+}
+.switcher button {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.switcher button[aria-pressed="true"] {
+  color: var(--blue);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.leagueLogo {
+  box-shadow: 0 0 0 1px #f9fbff55;
+  border-radius: 5px;
+}
+.flag {
+  margin-right: 6px;
+  vertical-align: -2px;
+  box-shadow: 0 0 0 1px #a0b5ce50;
+  border-radius: 2px;
+  object-fit: cover;
+}
+.face {
+  display: inline-flex;
+}
+.hero {
+  background:
+    radial-gradient(
+      ellipse at 89% 85%,
+      color-mix(in srgb, var(--team) 80%, #448cfd) 0,
+      transparent 68%
+    ),
+    linear-gradient(110deg, #071831, #123262);
+}
+.face.portrait {
+  height: 96%;
+}
+@media (min-width: 671px) {
+  .face.compareFace {
+    height: 96%;
+  }
+}
+.reportLinks {
+  margin-top: 15px;
+  padding: 10px 0 1px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  font-size: 12px;
+  gap: 9px;
+  border-top: 1px solid var(--edge);
+}
+.reportLinks button {
+  padding: 6px 0;
+}
+.reportLinks .textbtn {
+  white-space: nowrap;
+}
+.stat strong,
+.stat .pct {
+  font-variant-numeric: tabular-nums;
+}
+.stats strong {
+  font-size: 23px;
+}
+.bio b {
+  font-weight: 650;
+}
+.stat .track,
+.bars .track,
+.switcher {
+  background-color: var(--track);
+}
+.track b {
+  background: var(--tone);
+}
+.bandSelect {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+.bandSelect select,
+#swapSearch,
+.boardTop select {
+  border: 1px solid var(--stroke);
+  padding: 9px 10px;
+  appearance: auto;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.band,
+.delta {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1.4;
+  font-weight: 650;
+  border-radius: 5px;
+  font-size: 12px;
+  padding: 3px 7px;
+}
+.band {
+  margin-left: 6px;
+  font-size: 11px;
+}
+.low,
+.gain,
+.status0,
+.score:not(.na):not(.mid) {
+  background: var(--goodBg);
+  color: var(--good);
+}
+.mid.band,
+.score.mid,
+.status2 {
+  background: var(--light);
+  color: var(--blue);
+}
+.high,
+.risk,
+.status1,
+.evidence .fail,
+.near {
+  background: var(--warmBg);
+  color: var(--warm);
+}
+.loss,
+.status3 {
+  background: var(--badBg);
+  color: var(--bad);
+}
+button.save,
+button.info,
+button.square,
+.fields,
+.field > svg:first-child {
+  color: var(--muted);
+}
+button.save.on {
+  color: var(--blue);
+}
+.savedRow .tools {
+  flex-wrap: wrap;
+}
+.savedRow .tools button {
+  white-space: nowrap;
+}
+.vizSwitch {
+  margin: 17px auto 8px;
+}
+.radar {
+  text-align: center;
+}
+.radar > div {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 13px;
+  margin: 14px auto 3px;
+}
+.radar b:first-child {
+  color: var(--blue);
+}
+.radar b:last-child {
+  color: var(--teal);
+}
+.radar svg {
+  overflow: visible;
+  width: min(100%, 510px);
+  max-height: 345px;
+}
+.radar text {
+  font:
+    600 13px Inter,
+    sans-serif;
+  fill: var(--ink);
+}
+.radar .radarNumber {
+  font-size: 12px;
+}
+.radar .tiny,
+.noRadar {
+  text-align: center;
+  color: var(--muted);
+  margin: 9px 0 20px;
+}
+.similarRow small,
+.benchGrid small,
+.teamSide small,
+.swapPick small {
+  display: block;
+  padding: 0;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: 0;
+  line-height: 1.45;
+  color: var(--muted);
+  background: none;
+  border-radius: 0;
+}
+.similarRow {
+  width: 100%;
+  max-width: 100%;
+  gap: 10px;
+  justify-content: space-between;
+}
+.similarRow .id,
+.similarRow .bio {
+  min-width: 0;
+  max-width: 100%;
+}
+.simScore {
+  min-width: max-content;
+  text-align: right;
+  color: var(--teal);
+  font-size: 13px;
+}
+.similarHead,
+.boardNav,
+.boardTop,
+.benchTitle,
+.shapeHint,
+.arrivalRow,
+.suggested,
+.needTop,
+.swapPick,
+.previewTools,
+.impactLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.similarHead {
+  margin-bottom: 14px;
+}
+.similarRows {
+  margin-top: 10px;
+}
+.inside details summary,
+.needsPane summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 13px 0;
+}
+#swapSearch {
+  width: 100%;
+  text-align: left;
+  margin: 6px 0 10px;
+}
+.swapPick {
+  border-top: 1px solid var(--edge);
+  width: 100%;
+  padding: 10px 0;
+  text-align: left;
+  font-size: 14px;
+  border-radius: 0;
+}
+.swapPick strong {
+  font-size: 13px;
+  text-align: right;
+  color: var(--teal);
+  margin-left: auto;
+}
+.swapPick > span:not(.face),
+.arrivalRow > span:not(.face, .delta),
+.suggested > span:not(.face) {
+  flex: 1;
+  min-width: 0;
+}
+.swapPick:hover,
+.needTop:hover,
+.similarRow:hover,
+.benchGrid button:hover,
+.arrivalRow:hover {
+  background: var(--light);
+}
+#swapList .face,
+.suggested .face,
+.benchGrid .face,
+.arrivalRow .face {
+  width: 37px;
+  height: 37px;
+  font-size: 12px;
+}
+.boardNav {
+  margin: 0 0 14px;
+}
+.boardNav > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.boardNav button {
+  padding: 6px 13px;
+  height: 32px;
+  font-size: 13px;
+}
+.boardNav .switcher {
+  background: var(--track);
+  padding: 3px;
+}
+.lineupGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(355px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.lineupPanel {
+  padding: 0 18px 16px;
+}
+.boardTop {
+  padding: 16px 3px;
+}
+.boardTop > label,
+.xiMark {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.boardTop > label > span,
+.xiMark > span,
+.xiMark > div {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+.boardTop select {
+  padding: 9px 13px;
+  min-width: 158px;
+}
+.xiMark b {
+  font-size: 25px;
+  font-weight: 740;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  vertical-align: middle;
+}
+.delta {
+  margin-left: 4px;
+  background-color: var(--track);
+  color: var(--muted);
+}
+.delta.gain {
+  background: var(--goodBg);
+  color: var(--good);
+}
+.delta.loss {
+  background: var(--badBg);
+  color: var(--bad);
+}
+/* Team sheet */
+.pitch {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+  gap: 5px;
+  background:
+    linear-gradient(130deg, #04443f45, transparent 55%, #00172040),
+    repeating-linear-gradient(0deg, #0d6253 0% 10%, #105d50 10% 20%);
+  border-radius: 12px;
+  padding: 15px 8px 13px;
+  color: white;
+  box-shadow: inset 0 2px 32px #001f2d35;
+}
+.pitch:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 58%, #3ddca314, transparent 70%);
+}
+.pitchMarks {
+  --line: #d2fdef55;
+  position: absolute;
+  inset: 11px;
+  border: 1.4px solid var(--line);
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.pitchMarks:after,
+.pitchMarks:before,
+.pitchMarks i,
+.pitchMarks span,
+.pitchMarks span:before,
+.pitchMarks span:after {
+  content: "";
+  position: absolute;
+}
+.pitchMarks:before {
+  width: 100%;
+  height: 1.4px;
+  background: var(--line);
+}
+.pitchMarks:after {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.pitchMarks i {
+  border-radius: 50%;
+  width: 20%;
+  aspect-ratio: 1;
+  border: 1.4px solid var(--line);
+}
+.pitchMarks span {
+  width: 46%;
+  height: 14%;
+  border: 1.4px solid var(--line);
+  top: -1.4px;
+  display: flex;
+  justify-content: center;
+}
+.pitchMarks span:nth-child(2) {
+  bottom: -1.4px;
+  top: auto;
+  transform: rotate(180deg);
+}
+.pitchMarks span:before {
+  width: 48%;
+  height: 37%;
+  border: 1.4px solid var(--line);
+  top: -1.4px;
+}
+.pitchMarks span:after {
+  top: 100%;
+  width: 32%;
+  height: 34%;
+  border: 1.4px solid var(--line);
+  border-top: none;
+  border-radius: 0 0 50% 50%/0 0 100% 100%;
+}
+.pitchRow {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  justify-content: space-around;
+  align-items: center;
+  min-height: 125px;
+}
+.lines5 .pitchRow,
+.lines6 .pitchRow {
+  min-height: 109px;
+}
+.pitchRow[style^="--columns:2"] {
+  padding: 0 15%;
+}
+.pitchRow[style^="--columns:3"] {
+  padding: 0 3%;
+}
+.pitchPlayer {
+  min-width: 0;
+  width: 100%;
+  color: #fff;
+  flex-direction: column;
+  gap: 0;
+  display: flex;
+  padding: 2px 0;
+  position: relative;
+}
+.pitchPlayer .face {
+  width: 55px;
+  height: 55px;
+  margin-bottom: -5px;
+  border: 2px solid #f9fffea6;
+  outline: 2px solid #05223933;
+  background: linear-gradient(150deg, #ffffff, #b9cee1);
+  box-shadow: 0 4px 12px #04243330;
+}
+.lines5 .pitchPlayer .face,
+.lines6 .pitchPlayer .face {
+  width: 47px;
+  height: 47px;
+}
+.pitchPlayer strong {
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 635;
+  max-width: 97%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  position: relative;
+  border-radius: 5px;
+  background: #081f32ee;
+  color: #fff;
+  padding: 5px 9px 3px;
+  box-shadow: 0 4px 10px #08213624;
+}
+.pitchInfo {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: #ecfffa;
+  text-shadow: 0 1px 2px #002516d1;
+  font-weight: 620;
+}
+.pitchPlayer.pinned .pitchInfo::before {
+  content: "● ";
+  color: #71efcd;
+}
+.pitchPlayer.arrival strong {
+  background: #65f3c4;
+  color: #0a342c;
+}
+.pitchPlayer.arrival .face {
+  outline: 3px solid #5bf1c2;
+}
+.pitchPlayer:hover .face {
+  transform: translateY(-2px);
+  outline: 3px solid #fff;
+}
+.pitchPlayer:hover strong {
+  background: white;
+  color: #081f32;
+}
+.pitchHelp {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 13px 2px 16px;
+}
+.pitchHelp button {
+  flex-shrink: 0;
+}
+.gapNote {
+  font-size: 12px;
+  color: var(--warm);
+}
+.bench {
+  border-top: 1px solid var(--edge);
+}
+.benchTitle {
+  padding: 18px 2px 11px;
+}
+.benchTitle span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.benchGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.benchGrid button {
+  justify-content: flex-start;
+  min-width: 0;
+  text-align: left;
+  font-size: 13px;
+  padding: 6px 3px;
+}
+.benchGrid button > span:not(.face) {
+  min-width: 0;
+}
+.benchGrid b,
+.benchGrid small {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 100%;
+}
+.benchGrid b {
+  font-weight: 650;
+}
+.benchGrid small {
+  margin-top: 2px;
+  font-size: 11px;
+}
+.teamSide {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.teamSide .card {
+  padding: 20px 22px;
+}
+.teamSide h2 {
+  font-size: 18px;
+}
+.teamSide .textbtn {
+  font-size: 13px;
+}
+.hint {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+.shapeHint {
+  border-top: 1px solid var(--edge);
+  padding-top: 13px;
+  margin-top: 15px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.shapeHint strong {
+  color: var(--ink);
+}
+.need {
+  padding: 14px 0 15px;
+  border-bottom: 1px solid var(--edge);
+}
+.needTop {
+  width: 100%;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+}
+.needTop span {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  gap: 4px;
+  font-weight: 580;
+}
+.needTop span.weak {
+  color: var(--warm);
+}
+.need > small {
+  margin-top: 4px;
+}
+.suggested {
+  background: var(--plot);
+  border-radius: 9px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  font-size: 13px;
+}
+.suggested small {
+  margin-top: 1px;
+}
+.suggested button {
+  font-size: 12px;
+  min-height: 0;
+  padding: 8px 11px;
+  flex-shrink: 0;
+  color: var(--blue);
+}
+.teamSide .needsPane {
+  padding-bottom: 5px;
+}
+.inc {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-top: 13px;
+  font-size: 13px;
+  accent-color: var(--tone);
+  cursor: pointer;
+}
+.inc input {
+  width: 16px;
+  height: 16px;
+}
+.impactLine {
+  margin: 15px 0 4px;
+  justify-content: flex-start;
+  background: var(--plot);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.impactLine b {
+  color: var(--ink);
+}
+.arrivalRow {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.previewTools {
+  margin-top: 15px;
+}
+.previewTools button {
+  padding: 8px 12px;
+  font-size: 13px;
+  min-height: 0;
+}
+.previewTools > span {
+  color: var(--warm);
+  font-size: 13px;
+}
+/* A fixed slot grid keeps names from resizing the pitch. */
+.lineupPanel,
+.teamSide .card,
+.lineupGrid > *,
+.boardTop label,
+.boardTop div,
+.boardNav,
+.pitchRow,
+.needTop strong {
+  min-width: 0;
+}
+.teamSide {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.boardTop .xiMark > div {
+  white-space: nowrap;
+}
+.pitchPlayer .face {
+  color: #1f528a;
+}
+.needTop {
+  text-align: left;
+}
+.needTop span,
+.shapeHint strong {
+  flex-shrink: 0;
+}
+.radar text {
+  font-size: 12.5px;
+}
+.radar .radarNumber {
+  font-weight: 660;
+}
+:root[data-theme="dark"] .stat .track b {
+  background: #71a5ff;
+}
+:root[data-theme="dark"] #plot text {
+  fill: var(--muted);
+}
+@media (max-width: 1040px) {
+  .lineupGrid {
+    gap: 13px;
+    grid-template-columns: minmax(0, 1.43fr) minmax(326px, 1fr);
+  }
+  .lineupPanel {
+    padding: 0 12px 12px;
+  }
+  .boardTop label > span {
+    display: none;
+  }
+  .teamSide .card {
+    padding: 16px;
+  }
+  .teamSide .needsPane {
+    padding-bottom: 5px;
+  }
+  .benchGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pitchPlayer strong {
+    font-size: 12px;
+  }
+  .suggested {
+    padding: 9px 7px;
+  }
+  .suggested button {
+    padding: 7px 8px;
+  }
+}
+@media (max-width: 870px) {
+  .lineupGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .teamSide {
+    grid-row: 2;
+  }
+  .benchGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .toptools {
+    gap: 6px;
+  }
+  .boardTop label > span {
+    display: inline;
+  }
+  .pitchRow,
+  .lines5 .pitchRow,
+  .lines6 .pitchRow {
+    min-height: 108px;
+  }
+  .teamSide .hint {
+    margin-top: 5px;
+  }
+  .boardTop {
+    padding: 12px 1px;
+  }
+
+  .headline {
+    padding: 19px 0;
+  }
+}
+@media (max-width: 600px) {
+  .boardNav > span,
+  .boardTop label > span,
+  .xiMark > span {
+    display: none;
+  }
+  .xiMark b {
+    font-size: 21px;
+  }
+  .xiMark > div {
+    font-size: 11px;
+  }
+  .boardTop select {
+    font-size: 13px;
+    padding: 8px 6px;
+    min-width: 0;
+    max-width: 48vw;
+  }
+  .boardNav {
+    margin: 0 0 10px;
+  }
+  .lineupPanel {
+    padding: 0 9px 10px;
+  }
+  .pitch {
+    padding: 12px 3px 10px;
+    gap: 1px;
+  }
+  .pitchMarks {
+    inset: 7px;
+  }
+  .pitchMarks i {
+    width: 32%;
+  }
+  .pitchRow,
+  .lines5 .pitchRow,
+  .lines6 .pitchRow {
+    min-height: 95px;
+  }
+  .pitchPlayer .face,
+  .lines5 .pitchPlayer .face,
+  .lines6 .pitchPlayer .face {
+    width: 42px;
+    height: 42px;
+  }
+  .pitchPlayer strong {
+    font-size: 11px;
+    padding: 4px 5px 3px;
+  }
+  .pitchInfo {
+    font-size: 10px;
+  }
+  .pitchHelp,
+  .benchTitle span {
+    font-size: 11px;
+  }
+  .pitchHelp {
+    padding: 10px 1px 12px;
+  }
+  .benchGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .benchTitle {
+    padding: 13px 2px 7px;
+  }
+  .teamSide .card {
+    padding: 15px;
+  }
+  .benchGrid button {
+    font-size: 12px;
+  }
+  .teamSide h2 {
+    font-size: 16px;
+  }
+  .suggested,
+  .arrivalRow,
+  .needTop,
+  .hint,
+  .swapPick,
+  .shapeHint,
+  .impactLine {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .teamSide small,
+  .swapPick small,
+  .similarRow small,
+  .simScore,
+  .needTop span {
+    font-size: 11px;
+  }
+  .teamSide .needsPane {
+    padding-bottom: 4px;
+  }
+  .radar svg {
+    width: 100%;
+  }
+  .radar text,
+  .radar .radarNumber {
+    font-size: 14px;
+  }
+  .radar > div {
+    gap: 10px;
+  }
+  .similarRow .id {
+    gap: 5px;
+  }
+  .similarRow .bio b {
+    white-space: normal;
+  }
+  .similarRow .bio > span,
+  .similarRow .bio b {
+    overflow-wrap: anywhere;
+  }
+  .similarRow {
+    padding: 8px 1px;
+    gap: 6px;
+  }
+  .simScore {
+    min-width: 0;
+    flex: 0 0 34%;
+  }
+  .similarRow .face {
+    height: 30px;
+    width: 30px;
+  }
+  .similarRow .bio em {
+    display: none;
+  }
+  #theme {
+    padding: 3px;
+  }
+  .person .playerSwap {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .person .change {
+    margin-top: 4px;
+  }
+  .reportLinks .textbtn {
+    font-size: 12px;
+  }
+  .swapPick strong {
+    max-width: 38%;
+    font-size: 12px;
+  }
+}
+@media (max-width: 364px) {
+  .toptools {
+    gap: 2px;
+  }
+  .club {
+    gap: 3px;
+  }
+  .club #club {
+    max-width: 76px;
+  }
+  .lineupPanel {
+    padding: 0 6px 9px;
+  }
+  .boardTop {
+    gap: 4px;
+  }
+  .boardTop select {
+    font-size: 12px;
+    max-width: 43vw;
+  }
+  .pitchPlayer strong {
+    font-size: 10px;
+  }
+  .pitchHelp {
+    font-size: 10px;
+  }
+  .benchGrid .face,
+  .suggested .face {
+    width: 28px;
+    height: 28px;
+  }
+  .teamSide .card {
+    padding: 12px;
+  }
+  .shapeHint strong {
+    font-size: 11px;
+  }
+  .delta {
+    margin-left: 0;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 670px) {
+  .side .face.compareFace {
+    height: 104px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1110px) {
+  .mast {
+    gap: 15px;
+  }
+  nav {
+    gap: 13px;
+  }
+  .club {
+    max-width: 160px;
+  }
+  .toptools {
+    gap: 5px;
+  }
+}
+@media (max-width: 870px) {
+  .lineupPanel,
+  .teamSide {
+    display: contents;
+  }
+  .boardTop {
+    padding-inline: 4px;
+  }
+  .lineupGrid {
+    grid-template-areas: none;
+    gap: 0;
+  }
+  .lineupGrid .pitchHelp {
+    padding-inline: 3px;
+  }
+  .teamSide .card {
+    margin-bottom: 14px;
+  }
+  .bench {
+    order: 4;
+    padding: 0 5px 13px;
+  }
+  .boardTop,
+  .pitchHelp,
+  .pitch {
+    grid-column: 1;
+  }
+}

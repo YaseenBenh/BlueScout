@@ -48,7 +48,7 @@ nav button.active svg {
   vertical-align: -5px;
 }
 .field > svg:first-child {
-  color: #466895;
+  color: var(--muted);
 }
 .resulttools {
   gap: 10px;
@@ -57,18 +57,18 @@ nav button.active svg {
   display: flex;
   padding: 3px;
   gap: 3px;
-  background: #edf1f7;
+  background: var(--track);
   border-radius: 8px;
 }
 .switcher button {
   height: 27px;
   padding: 0 10px;
   border-radius: 5px;
-  color: #51637c;
+  color: var(--muted);
 }
 .switcher button[aria-pressed="true"] {
   color: var(--blue);
-  background: #fff;
+  background: var(--panel);
   box-shadow: 0 1px 4px #0a22451a;
 }
 .trend {
@@ -113,8 +113,8 @@ nav button.active svg {
   flex-shrink: 0;
 }
 .risk {
-  color: #8c4700;
-  background: #fff1d9;
+  color: var(--warm);
+  background: var(--warmBg);
   padding: 3px 6px;
   border-radius: 4px;
   font-size: 11px;
@@ -131,7 +131,7 @@ nav button.active svg {
 .bars em {
   font-size: 12px;
   font-weight: 600;
-  color: #41659a;
+  color: var(--blue);
   text-align: right;
 }
 .statHead,
@@ -158,7 +158,7 @@ nav button.active svg {
   margin: 0 auto 16px;
   padding: 12px 18px;
   background: var(--light);
-  color: #284773;
+  color: var(--ink);
   border-left: 3px solid var(--blue);
   line-height: 1.55;
 }
@@ -211,20 +211,20 @@ nav button.active svg {
   border-radius: 6px;
 }
 .status0 {
-  background: #dcf7ee;
-  color: #00664b;
+  background: var(--goodBg);
+  color: var(--good);
 }
 .status1 {
-  background: #fff3db;
-  color: #7d5301;
+  background: var(--warmBg);
+  color: var(--warm);
 }
 .status2 {
-  background: #e6f0ff;
-  color: #154b9f;
+  background: var(--light);
+  color: var(--blue);
 }
 .status3 {
-  background: #fce8e7;
-  color: #8e302c;
+  background: var(--badBg);
+  color: var(--bad);
 }
 
 /* Candidate map */
@@ -250,14 +250,14 @@ nav button.active svg {
   cursor: crosshair;
 }
 #plot text {
-  fill: #445b75;
+  fill: var(--muted);
   font:
     500 12px "Segoe UI",
     Arial,
     sans-serif;
 }
 #plot line {
-  stroke: #d2dee9;
+  stroke: var(--edge);
   stroke-width: 0.8;
 }
 #plot .median {
@@ -309,10 +309,10 @@ nav button.active svg {
   display: flex;
   align-items: center;
   gap: 12px;
-  border: 1px solid #bacbe1;
+  border: 1px solid var(--stroke);
   border-radius: 9px;
   padding: 5px 5px 5px 16px;
-  color: #537292;
+  color: var(--muted);
 }
 #briefForm:focus-within {
   outline: 2px solid #6497e8;
@@ -342,7 +342,7 @@ nav button.active svg {
   white-space: nowrap;
 }
 .warn {
-  color: #a63617;
+  color: var(--bad);
 }
 #examples {
   display: grid;
@@ -383,8 +383,8 @@ nav button.active svg {
 .miniFields input,
 .miniFields select,
 .cut {
-  border: 1px solid #d6e0eb;
-  background: white;
+  border: 1px solid var(--edge);
+  background: var(--panel);
   border-radius: 7px;
 }
 .amount {
@@ -554,12 +554,12 @@ nav button.active svg {
 .explanation,
 .near {
   padding: 12px 22px;
-  background: #f7fafe;
+  background: var(--plot);
   border-bottom: 1px solid var(--edge);
 }
 .near {
-  color: #7b4d04;
-  background: #fff6e5;
+  color: var(--warm);
+  background: var(--warmBg);
   font-size: 13px;
 }
 .optionRow {
@@ -586,13 +586,13 @@ nav button.active svg {
 .evidence span {
   font-size: 12px;
   padding: 4px 8px;
-  color: #25518c;
+  color: var(--blue);
   background: var(--light);
   border-radius: 5px;
 }
 .evidence .fail {
-  background: #fff1d9;
-  color: #904411;
+  background: var(--warmBg);
+  color: var(--warm);
 }
 .rowActions {
   font-size: 13px;
@@ -661,10 +661,10 @@ nav button.active svg {
 .squadLabels {
   font-size: 12px;
   color: var(--muted);
-  background: #f8faff;
+  background: var(--plot);
 }
 button.srow:hover {
-  background: #f0f6ff;
+  background: var(--light);
 }
 .regular {
   padding: 11px 18px;
@@ -1008,5 +1008,5 @@ button.srow:hover {
   margin-bottom: 5px;
 }
 .best b {
-  color: #164b9a;
+  color: var(--blue);
 }

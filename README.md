@@ -1,10 +1,23 @@
 # BlueScout
 
-Which striker should Chelsea watch with £50m to spend? BlueScout helps scouts build a shortlist from the Premier League, La Liga, Serie A, Bundesliga and Ligue 1. Choose any Premier League club and compare candidates against its own squad.
+**Where would a signing make the biggest difference to the starting XI?** BlueScout compares players across the Premier League, La Liga, Serie A, Bundesliga and Ligue 1. Pick a club, try a formation and preview a transfer before committing any of the budget.
 
-**23 scouting roles · 4,133 players · 130,641 appearances · 3 seasons**
+**96 clubs per season · 23 roles · 4,133 players · 130,641 appearances**
 
-**Run the dashboard**
+Python · pandas · SQLite · NumPy · scikit-learn · JavaScript
+
+## One decision in Chelsea’s 4-3-3
+
+In the partial 2026/27 snapshot, Chelsea’s left-back slot scores 38.4, or 13.6 points below the Premier League median for that shape. The model uses 70% of Joshua Acheampong’s right-back score to estimate his fit as cover on the left. Trying Maximilian Mittelstädt on the left lifts XI fit from **65.9 to 70.2** at an estimated **£15.04m**. A scout could check how he defends wide spaces on video and verify the fee before recommending a move.
+
+1. Choose **Chelsea → 2026/27 → January 2027** with an empty £50m plan.
+2. Open **Squad → Starting XI**. In **Position needs**, select **Try in XI** for the left back. The budget stays at £50m.
+3. Change formation, or select a player on the pitch to try someone else. The star marks the strongest automatic lineup.
+4. Select **Plan signing** to deduct the estimate. Toggle **Include planned signings** for a before-and-after comparison. Remove a signing in **Budget** to release the money.
+
+![Chelsea with a proposed left back highlighted on the pitch, the projected change in fit and three other positions to review](docs/squad.jpg)
+
+## Run locally
 
 With Python 3.12 installed, run these commands in the project folder.
 
@@ -13,7 +26,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-The build generates BlueScout.html and opens it in your browser. The stats and controls run locally. The browser requests player photos and club crests from external providers. Initials appear if a photo cannot load.
+The build generates `BlueScout.html` and opens it in your browser. The stats and controls run locally. The browser requests player photos and club crests from external providers. Initials appear if a photo cannot load. The moon icon switches themes. This build and its data are for private review.
 
 ## Try a Chelsea scouting brief
 
@@ -29,11 +42,25 @@ The local text parser recognizes one role, a budget, a league, age, minutes and 
 
 - **Discover** shows players outside your club. Switch to Graph to find high scores with fewer minutes. Hover over a dot or choose a name to open a report. Guide lines mark the median minutes and fit for eligible external players with at least 450 minutes, independent of search filters.
 - **Budget** ranks affordable matches by role fit, breaking ties by minutes then name. If nobody qualifies, up to three affordable alternatives show which targets they missed. These sort by the number of missed targets, total percentile shortfall and fit. The other tabs show long shots, over-budget options and players without a recent value. Those tabs ignore stat targets.
-- **Compare** defaults to your club’s most-used eligible player where possible. Both sets of bars use the same role percentiles. Tap an underlined stat to see its definition.
-- **Squad** shows the highest-rated player in each position at your club and the highest-rated affordable external option. Switch to all 23 roles for tactical profiles. Selecting a row opens its budget search.
-- **Shortlist** saves priorities and notes. Only **Plan signing** spends money. Shortlists and budgets are separate for each club, season and transfer window. Use the same browser and file path. Export notes as CSV before switching devices or clearing storage. Private browsing or local file restrictions can prevent saving.
+- **Compare** defaults to your club’s most-used eligible player where possible. Both sets of bars use the same role percentiles. Tap an underlined stat to see its definition. Switch to **Radar** to compare five role percentiles, or **Find similar** for alternatives within the remaining budget.
+- **Squad** optimizes a starting XI and shows a bench, positional gaps and alternatives. **Role review** checks all 23 roles. Select a row to open a focused search in Budget.
+- **Shortlist** saves priorities and notes. Download a one-page PDF from a saved report or Discover. Its chart, notes and video prompt are rendered locally as an image, so the PDF text is not searchable. Use CSV for analysis. Only **Plan signing** spends money. Shortlists and budgets are separate for each club, season and transfer window. Use the same browser and file path. Export notes as CSV before switching devices or clearing storage. Private browsing or local file restrictions can prevent saving.
+
+![Radar view of the same striker profile for Donyell Malen and João Pedro](docs/radar.jpg)
+
+## How the lineup works
+
+- **One player per position.** The browser solves a rectangular assignment problem using the Hungarian algorithm. A formation supplies 11 slots, one per row of the score matrix. Each player is a column in the score matrix. The solver maximizes total role fit across the whole team, so a versatile player can only occupy one slot. Pinning a starter forces that choice and recalculates the other positions.
+- **Six formations.** Try 4-3-3, 4-2-3-1, 4-4-2, 3-4-3, 3-5-2 and 4-1-2-1-2. Changing shape releases manual picks. The bench takes up to nine other players by minutes, with a place for a backup goalkeeper if available. These projected XIs can differ from official team sheets.
+- **XI fit.** Sum the 11 role scores and divide by 11. An asterisk marks a player covering a related role using 70% of their strongest nearby fit. This discount is a modeling assumption. Empty or unrated slots contribute zero. Low scores can reflect a shortage of evidence. Formation scores use automatic picks, while the pitch score includes pinned players.
+- **Position needs.** For each position, compare the lower rated starter in repeated slots with the league median of the equivalent starters in that formation. Also show the prior season’s figure where available. Recommendations use the highest eligible role fit with 450+ minutes, within budget, excluding current players and long shots. A preview replaces any earlier preview.
+- **Signing impact.** The main change measures the edited XI against the original roster in the same shape. A lower-rated signing can sit on the bench, or you can pin them and see a decrease. For multiple signings the individual figures remove one player at a time and recalculate the team. They need not add up to the total. Manual picks and previews last for the current view of the plan. Saved purchases persist locally.
+
+The model describes positional coverage. It does not predict wins, account for player chemistry or identify a coach’s preferred tactics.
 
 ## How the budget works
+
+Use **Budget share** to filter on an estimate as a fraction of the remaining funds. **Comfortable** means up to 35%, **Moderate** means over 35% through 70% and **Stretch** means above 70% up to the available balance. These labels update as you spend. Over-budget players, long shots and missing estimates have separate lists.
 
 A market estimate is a starting point for scouting. It cannot establish a fee, player availability, wages or a club’s willingness to sell. BlueScout applies three transparent rules.
 
@@ -47,7 +74,16 @@ A market estimate is a starting point for scouting. It cannot establish a fee, p
 | --- | --- |
 | Python and pandas | Validate player-match keys and minutes, resolve IDs, attach dated values with `merge_asof`, infer roles, normalize per 90, calculate within-role ranks and combine weights. |
 | SQLite | Aggregate 130,641 appearances across 4,206 matches into 7,742 player-seasons. Separate aggregations avoid duplicating expected goals. A `ROW_NUMBER()` window chooses the latest club when players transfer. |
-| HTML, CSS and JavaScript | Read the embedded results, interpret briefs, apply filters, draw the interactive SVG chart, track planned spend locally and export CSVs. Searching requires no server. |
+| NumPy and scikit-learn | Weight and normalize percentile vectors for cosine similarity. A NumPy fallback supports builds without scikit-learn. |
+| HTML, CSS and JavaScript | Search the embedded snapshot, assign players to positions, score similar profiles, draw SVG charts and export PDF and CSV reports locally. |
+
+### Finding similar players
+
+For a given role and season, multiply each percentile by the square root of its role weight. Divide the vector by its Euclidean length. The dot product of two resulting vectors measures how closely those players share a profile shape. A second term checks how close they are in level, so a player at the 20th percentile everywhere cannot be a perfect match for someone at the 90th everywhere.
+
+**Similarity** = 60 × cosine similarity + 0.40 × (100 − weighted mean absolute percentile gap).
+
+Players need 270+ minutes and at least four measured stats. A single missing value receives 50. Zero-length vectors are excluded. The paired radar requires all five values. Similarity is a screening score and has no probability interpretation.
 
 ## How the score works
 
@@ -73,7 +109,8 @@ Match snapshot collected December 17, 2026. Error events and valuations aligned 
 
 - [Pannadata](https://github.com/peteowen1/pannadata) and [its release files](https://github.com/peteowen1/pannadata/releases/tag/opta-latest) provide Opta player match statistics and Panna model estimates for non-penalty expected goals and expected assists.
 - [Reep](https://reep.football/downloads) connects provider IDs. [Reep v0](https://github.com/withqwerty/reep) connects Transfermarkt IDs and fills gaps for profiles and photo IDs. [Transfermarkt via dcaribou](https://github.com/dcaribou/transfermarkt-datasets) supplies preferred foot, birth dates and registered positions where available.
-- Club crests use FotMob team IDs. External photos link to [FotMob](https://www.fotmob.com/), [Premier League](https://www.premierleague.com/) and [Sofascore](https://www.sofascore.com/). No photos are bundled. Image rights and data rights remain with their owners. Review provider permissions before publishing or redistributing data and images.
+- Club crests use FotMob team IDs. External photos link to [FotMob](https://www.fotmob.com/), [Premier League](https://www.premierleague.com/) and [Sofascore](https://www.sofascore.com/). The generated app links to photos at runtime. The two private screenshots illustrate the interface. Image rights and data rights remain with their owners. Review provider permissions before publishing or redistributing data and images.
+- Listed countries come from Transfermarkt citizenship or Reep nationality, with 3,727 of 4,133 profiles matched. They can differ from the national side a player represents. Unknowns remain blank. League symbols are original designs. [Inter](https://github.com/rsms/inter) and [flag-icons](https://github.com/lipis/flag-icons) include licenses in `web/assets/`.
 
 Position eligibility comes from formation, side and starting slot. A slot qualifies at 20% of starts. Wide forwards in a 4-3-3 are wingers. Wide midfielders in a back three are treated as wing-backs. With no starts we use the listed position when available. Inverted Winger requires an opposite-foot flank. A tactical role is a hypothesis to check on film. All minutes count, including minutes in other roles. Team and league follow the latest appearance in scope. Age is as of the season's last recorded match. Profiles and headshots can differ from what was known at that time.
 
@@ -98,12 +135,16 @@ If an existing environment has pandas installed, use its Python executable to ru
 | data/expected.csv.gz | Expected totals per player, team, league and season |
 | data/players.csv | One record per provider player ID |
 | data/recruitment.csv.gz | Errors, matched minutes and dated estimates per player-season |
+| data/countries.csv | Matched player IDs and listed countries |
 | data/market.json | Exchange rates, valuation cutoff and price rules |
 | market.py | ID matching, date-aware valuation joins and error verification |
 | scouting.sql | Aggregations, latest team and player joins |
 | profiles.py | Metric definitions, weights and video prompts |
 | app.py | Validation, eligibility, percentiles and HTML generation |
-| web/ | Page structure, styles and interactions |
+| web/tactics.js | Unique-player assignment, formation comparisons and previews |
+| web/insights.js | Similarity, radar, themes and league symbols |
+| web/report.js | One-page PDF generation |
+| web/ | Page structure, discovery, financial planning and visual styles |
 | test_scout.py | Snapshot and calculation checks |
 | tests/browser.py | Optional integration checks for the built site |
 
@@ -111,7 +152,7 @@ Edit the source files, then run python app.py to regenerate BlueScout.html. Chan
 
 ### Optional browser checks
 
-After the build, run the following commands in the same environment. These checks use a temporary browser profile with networking disabled. They cover all 69 season and role combinations, typed briefs, CSVs, budget arithmetic, plan separation, chart selection and mobile widths.
+After the build, run the following commands in the same environment. These checks use a temporary browser profile with networking disabled. They check 1,728 lineups across 288 club-seasons, 69 role-season pairs, 344 stat labels, PDF and CSV downloads, budget arithmetic, previews, chart selection, theme persistence and phone layouts.
 
 ```sh
 python -m pip install playwright
