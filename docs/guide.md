@@ -165,7 +165,7 @@ Match snapshot collected December 17, 2026. Error events and valuations aligned 
 
 The listed country comes from Transfermarkt citizenship or Reep nationality. We matched 3,727 of 4,133 profiles. Unknowns stay blank. A flag may differ from the national side a player represents.
 
-The [screenshots](screenshots/) show the local dashboard with example scouting notes, initials in place of player photos and competition artwork omitted. Data and image rights remain with their respective owners. Keep the snapshot private and review each provider’s terms, including [FotMob’s terms](https://www.fotmob.com/tos.txt), before redistributing any data or artwork.
+The [screenshots](screenshots/) show BlueScout running locally with sample scouting notes. The player portraits and club crests in these captures loaded from [FotMob](https://www.fotmob.com/). The app shows initials if a portrait cannot load. Data and image rights remain with their respective owners. Keep the snapshot private and review each provider’s terms, including [FotMob’s terms](https://www.fotmob.com/tos.txt), before redistributing any data or artwork.
 
 Position eligibility comes from formation, side and starting slot. A slot qualifies at 20% of starts. Wide forwards in a 4-3-3 are wingers. Wide midfielders in a back three are treated as wing-backs. With no starts we use the listed position when available. Inverted Winger requires an opposite-foot flank. A tactical role is a hypothesis to check on film. All minutes count, including minutes in other roles. Team and league follow the latest appearance in scope. Age is as of the season's last recorded match. Profiles and headshots can differ from what was known at that time.
 

@@ -1,53 +1,60 @@
-# BlueScout
+<h1 align="center">⚽ BlueScout</h1>
 
-BlueScout is a football scouting app that helps you spot gaps in your lineup and find signings within budget.
+<p align="center">
+  <strong>Who would you sign with £50 million?</strong><br>
+  Scout players across Europe, spot gaps in your starting eleven and test signings before you spend.
+</p>
 
-I’m [Yaseen Benharrats](https://github.com/YaseenBenh), a University of Pittsburgh data science student and Chelsea fan. I’ve said *“We need to sign someone”* so often that I figured I owed the club a shortlist.
+💙 I’m [Yaseen Benharrats](https://github.com/YaseenBenh), a data science student at the University of Pittsburgh and a Chelsea fan. I’ve said *“We need to sign someone”* so often that I figured I owed the club a shortlist.
 
-I started with Chelsea’s **2026/27** squad. Now you can scout for **all 96 clubs** in the Premier League, La Liga, Serie A, Bundesliga and Ligue 1.
+I built BlueScout for Chelsea’s **2026/27** squad. Now you can scout for **all 96 clubs** in the Premier League, La Liga, Serie A, Bundesliga and Ligue 1.
 
-| Discover · Find players across 23 roles | Squad · Test signings in six formations |
+## 🌟 Scouting highlights
+
+| 🔎 Discover · Find players across 23 roles | 🏟️ Squad · Try signings in six formations |
 | --- | --- |
-| [![Borna Sosa’s left-back profile and a scatter plot of playing time against role fit](docs/screenshots/discover.jpg)](docs/screenshots/discover.jpg) | [![Chelsea’s 4-3-3 with Sosa and Aït Boudlal highlighted on the pitch](docs/screenshots/squad.jpg)](docs/screenshots/squad.jpg) |
+| [![Borna Sosa’s portrait, left-back stats and a chart comparing 137 players by minutes and role fit](docs/screenshots/discover.jpg)](docs/screenshots/discover.jpg) | [![Chelsea’s starting eleven and bench with Sosa and Aït Boudlal highlighted on the pitch](docs/screenshots/squad.jpg)](docs/screenshots/squad.jpg) |
 
 <details>
-<summary><strong>Budget</strong> · Filter players by price and performance.</summary>
+<summary>💰 <strong>Budget</strong> · Type <code>£50m left back</code> to see who fits your budget.</summary>
 
-![Chelsea searching for a left back with a £50m starting budget](docs/screenshots/budget.jpg)
+![Chelsea’s budget search with six left backs, their portraits and estimated values](docs/screenshots/budget.jpg)
 
 </details>
 
 <details>
-<summary><strong>Compare</strong> · See how two players stack up in the same role.</summary>
+<summary>📊 <strong>Compare</strong> · See two players side by side across five stats for their role.</summary>
 
-![Mittelstädt and Sosa compared on five left-back statistics](docs/screenshots/compare.jpg)
+![Maximilian Mittelstädt and Borna Sosa with a radar chart comparing their left-back percentiles](docs/screenshots/compare.jpg)
 
 </details>
 
 <details>
-<summary><strong>Shortlist</strong> · Save targets, add scouting notes and export reports.</summary>
+<summary>📋 <strong>Shortlist</strong> · Save targets, add notes and export a scouting report.</summary>
 
-![Three saved defenders with example scouting notes and priorities](docs/screenshots/shortlist.jpg)
+![Three defenders with portraits, scouting notes and review priorities](docs/screenshots/shortlist.jpg)
 
 </details>
 
-## Who made my Chelsea shortlist?
+## 🔵 One defender or two for Chelsea?
 
-I tested [10,288 defensive pairs](docs/guide.md#reproduce-the-transfer-study) for Chelsea’s 4-3-3. With **Borna Sosa and Abdelhamid Aït Boudlal**, the lineup scored **72.7/100** versus **70.2** with Maximilian Mittelstädt alone. The pair cost an estimated **£2.51m less**.
+I tested [10,288 defensive pairs](docs/guide.md#reproduce-the-transfer-study) in a 4-3-3. **Borna Sosa and Abdelhamid Aït Boudlal** gave Chelsea a lineup fit of **72.7/100**, up from **70.2** with Maximilian Mittelstädt alone. The pair cost an estimated **£2.51m less**.
 
-## Run locally · Python 3.12
+## 🚀 Run locally with Python 3.12
 
 ```sh
 python -m pip install -r requirements.txt
 python app.py
 ```
 
-[SQLite](bluescout/scouting.sql) aggregates 130,641 appearances. [Python and pandas](bluescout/analytics.py) rank players by role, [SciPy](analyze_transfers.py) optimizes lineups and [JavaScript](web/) runs the dashboard.
+The dashboard opens in your browser. Pick your club and set a budget to start.
 
-**Data** · [Pannadata](https://github.com/peteowen1/pannadata) match stats, [Reep](https://reep.football/downloads) player IDs, [Transfermarkt via dcaribou](https://github.com/dcaribou/transfermarkt-datasets) valuations and [ECB](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml) exchange rates.
+**🛠️ Tools** · [SQLite](bluescout/scouting.sql) aggregates 130,641 appearances. [Python and pandas](bluescout/analytics.py) rank players by role, [SciPy](analyze_transfers.py) optimizes lineups and [JavaScript](web/) powers the dashboard.
+
+**📚 Data** · [Pannadata](https://github.com/peteowen1/pannadata) match stats, [Reep](https://reep.football/downloads) player IDs, [Transfermarkt via dcaribou](https://github.com/dcaribou/transfermarkt-datasets) valuations and [ECB](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml) exchange rates.
 
 Private snapshot · Matches through Dec 14, 2026 · Valuations through Jun 12, 2026
 
-[User guide](docs/guide.md) · [Sources and image credits](docs/guide.md#scope-and-sources) · [Model validation](docs/research.md#do-the-rankings-carry-over)
+[User guide](docs/guide.md) · [Data and photo credits](docs/guide.md#scope-and-sources) · [Model validation](docs/research.md#do-the-rankings-carry-over)
 
-**Does your team need help too?** [Try a scouting brief](docs/guide.md#try-a-chelsea-scouting-brief) to build your shortlist.
+**Does your team need help too?** [Try a scouting brief](docs/guide.md#try-a-chelsea-scouting-brief) and see who makes your shortlist. ⚽
