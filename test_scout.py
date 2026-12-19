@@ -7,6 +7,8 @@ import pandas as pd
 from app import ROOT, MIN_PEER, PROFILES, totals, score, fingerprints
 from prepare import lineup
 from market import transfer_ids, valuations
+from lineups import position_fits, with_cover
+from analyze_transfers import best_by_spend, compare_plans, xi_fit
 
 
 class SnapshotTests(unittest.TestCase):
@@ -24,6 +26,46 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(current.matches.sum(), 705)
         self.assertEqual(current.clubs.sum(), 96)
         self.assertEqual(len(self.frame.query("season==2026")), 2343)
+
+    def test_position_cover(self):
+        # Direct evidence wins even if the opposite flank has a higher score.
+        self.assertEqual(with_cover({"LB": 40, "RB": 90})["LB"], (40, "LB"))
+        slots = with_cover({"RB": 90, "GK": None})
+        self.assertEqual(slots["LB"], (63, "RB"))
+        self.assertIsNone(slots["GK"])
+        self.assertNotIn("LW", slots)  # Cannot chain RB -> LB -> LW.
+
+    def test_unique_players_and_spend_limits(self):
+        # The versatile player must take the second spot, leaving the first to the specialist.
+        scores = np.zeros((2, 11))
+        scores[:, :2] = [[90, 80], [89, 1]]
+        self.assertEqual(xi_fit(scores), round((80 + 89) / 11, 1))
+        plans = pd.DataFrame({"cost_gbp": [4, 2, 2, 6], "xi_fit": [60, 59, 61, 62]})
+        self.assertEqual(best_by_spend(plans).to_dict(), {2: 61, 6: 62})
+
+    def test_chelsea_transfer_study(self):
+        fits = position_fits(self.frame, self.ranks)
+        market = json.loads((ROOT / "data/market.json").read_text())
+        args = (self.frame, fits, market, "Chelsea", 2026)
+        with self.assertRaisesRegex(ValueError, "No eligible"):
+            compare_plans(*args, 0, 450)
+        base, n, results = compare_plans(*args, 50, 450)
+        reference = results[results.benchmark].iloc[0]
+        pairs = results[results.center_back.notna()]
+        self.assertEqual((base, n, len(pairs)), (65.9, 112, 10288))
+        self.assertEqual(
+            (reference.left_back, reference.xi_fit), ("Maximilian Mittelstädt", 70.2)
+        )
+        self.assertTrue(results.cost_gbp.le(reference.cost_gbp).all())
+        self.assertEqual(pairs.xi_fit.gt(reference.xi_fit).sum(), 265)
+        best = pairs.iloc[0]
+        self.assertEqual(
+            (best.left_back, best.center_back), ("Borna Sosa", "Abdelhamid Aït Boudlal")
+        )
+        self.assertEqual((best.cost_gbp, best.xi_fit), (12530700, 72.7))
+        _, _, stricter = compare_plans(*args, 50, 900)
+        self.assertEqual(stricter.iloc[0].xi_fit, 71.8)
+        self.assertFalse(stricter.left_back.eq("Borna Sosa").any())
 
     def test_evidence_matches_event_totals(self):
         records = self.frame.explode("usage", ignore_index=True).dropna(subset=["usage"])

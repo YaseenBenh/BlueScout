@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from lineups import COVER_WEIGHT, FORMATIONS, PITCH_ROLES, position_fits
 from profiles import METRICS, PROFILES, PERCENT, SPECIALISTS
 from usage import starting_evidence
 from validate_roles import stability
@@ -192,6 +193,10 @@ def build(folder=ROOT / "data"):
         "headers": list(frame.columns),
         "players": json.loads(frame.to_json(orient="values", double_precision=3)),
         "roles": roles,
+        "formations": FORMATIONS,
+        "pitchRoles": PITCH_ROLES,
+        "coverWeight": COVER_WEIGHT,
+        "pitchFits": position_fits(frame, roles),
     }
     return data
 

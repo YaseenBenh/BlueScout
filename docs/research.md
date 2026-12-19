@@ -11,7 +11,7 @@ Reviewed December 19, 2026. The app works from a private snapshot and needs no a
 | [Transfermarkt valuation methodology](https://www.transfermarkt.com/navigation/mwdefinition) | Show the valuation date, the estimated price and the effect on the remaining budget separately. |
 | [DataMB scouting tools](https://datamb.football/guide/) and [Wyscout](https://www.hudl.com/products/wyscout) | Make it possible to move from a filtered list into an individual profile and identify a question for video review. |
 
-The shield uses a white B and a mint marker where its two loops meet. It doubles as the tab icon. Shared menus show a check for the chosen option. The budget categories use both words and color.
+The Scout Eye mark frames a football with two curved lines. The same mark appears in the browser tab. Shared menus show a check for the chosen option. The budget categories use both words and color.
 
 ## Where additional data could come from
 

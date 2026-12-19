@@ -1,198 +1,40 @@
 # BlueScout
 
-**Where would a signing make the biggest difference to the starting XI?** BlueScout compares players across the Premier League, La Liga, Serie A, Bundesliga and Ligue 1. Pick a club, try a formation and preview a transfer before committing any of the budget.
+Football recruitment analysis across five European leagues. Compare players in **23 roles**, test a signing in six formations and see how much of a transfer budget remains.
 
-**96 clubs per season · 23 roles · 4,133 players · 130,641 appearances**
+[Python analysis](analyze_transfers.py) · [SQL query](scouting.sql) · [Squad view](docs/squad.jpg) · [User guide](docs/guide.md) · [Validation](docs/research.md)
 
-Python · pandas · SQLite · NumPy · scikit-learn · JavaScript
+## Chelsea's choice under £15.04 million
 
-Open **Discover → Tactical profile** to review role fit, starting shapes and evidence across seasons. [Design, data access and validation](docs/research.md) explains what the data supports.
+In the partial 2026/27 season, left back was Chelsea's biggest gap in a 4-3-3. Could two defenders improve the starting lineup more than the highest-rated affordable left back?
 
-## One decision in Chelsea’s 4-3-3
+The [Python study](docs/guide.md#reproduce-the-transfer-study) compared **81 single signings and 10,288 pairs** under the same spending limit. Of those pairs, 265 beat the single-player benchmark.
 
-In the partial 2026/27 snapshot, Chelsea’s left-back slot scores 38.4, or 13.6 points below the Premier League median for that shape. The model uses 70% of Joshua Acheampong’s right-back score to estimate his fit as cover on the left. Trying Maximilian Mittelstädt on the left lifts XI fit from **65.9 to 70.2** at an estimated **£15.04m**. A scout could check how he defends wide spaces on video and verify the fee before recommending a move.
+| Transfer plan | Estimated cost | Starting XI fit / 100 |
+| --- | ---: | ---: |
+| Current squad | £0 | 65.9 |
+| Maximilian Mittelstädt | £15.04m | 70.2 |
+| Borna Sosa | £2.51m | 69.9 |
+| **Borna Sosa + Abdelhamid Aït Boudlal** | **£12.53m** | **72.7** |
 
-Every new club, season and transfer window starts with **£0 and no signings**. Budget and Squad share your decisions. **Reset plan** clears that window after confirmation and keeps your shortlist.
+![Best achievable lineup scores at each spending limit. The two-defender plan reaches 72.7 at £12.53m. The single signing reaches 70.2 at £15.04m.](docs/chelsea.png)
 
-1. Choose **Chelsea → 2026/27 → January 2027**. In **Budget**, enter £50m for this example.
-2. Open **Squad → Starting XI**. In **Position needs**, select **Try in XI** for the left back. The budget stays at £50m.
-3. Change formation, or select a player on the pitch to try someone else. The star marks the strongest automatic lineup.
-4. Select **Plan signing** to deduct the estimate. Toggle **Include planned signings** for a before-and-after comparison. Remove a signing in **Budget** to release the money.
+**Scouting decision.** Review Sosa and Aït Boudlal on video. Their combined estimate is £2.51m lower and their lineup scores 2.5 points higher than Mittelstädt's. Both played fewer than 900 minutes, so a stricter playing-time filter changes the recommendation. XI fit measures positional coverage. Actual fees, wages and match outcomes remain unknown.
 
-![Chelsea with a proposed left back highlighted on the pitch, the projected change in fit and three other positions to review](docs/squad.jpg)
-
-## Run locally
-
-With Python 3.12 installed, run these commands in the project folder.
+## Run it with Python 3.12
 
 ```sh
 python -m pip install -r requirements.txt
+python analyze_transfers.py
 python app.py
 ```
 
-The build generates `BlueScout.html` and opens it in your browser. The stats and controls run locally. The browser requests player photos and club crests from external providers. Initials appear if a photo cannot load. Use the sun and moon switch to change themes. It remembers the setting on this browser. This build and its data are for private review.
+The first script prints the study. The second builds and opens the dashboard. New plans start at £0.
 
-## Try a Chelsea scouting brief
+## How it works
 
-Select Chelsea, 2026/27 and January. With an empty plan, open **Budget** and try one of these searches.
+- [SQL](scouting.sql) aggregates 130,641 appearances from 4,133 players. [Python and pandas](app.py) check the joins and calculate per-90 statistics and role percentiles.
+- [Position scoring](lineups.py) supplies the dashboard and the SciPy lineup analysis. [Validation](validate_roles.py) checks how well player rankings carry over between seasons.
+- [JavaScript](web/tactics.js) recalculates the lineup as you change formation or try a signing in the browser.
 
-| Recruitment brief | What to expect in this snapshot |
-| --- | --- |
-| `£50m striker, 90th percentile in goals` | 13 exact matches. Donyell Malen ranks first on role fit at 94.4. His May 2026 estimate is £37.59m. |
-| `€40m goalkeeper, saves 90, errors 2` | Four matches. Planning to sign Maarten Vandevoordt at €15m leaves €25m. |
-| `$70m attacking midfielder, 80th percentile in chances created` | 29 matches. Use a maximum age or league filter to narrow the search. |
-
-The local text parser recognizes one role, a budget, a league, age, minutes, a player or selling club and role-specific stat targets. Try `£50 million`, `50m`, `50 million` or `50,000,000`. Amounts without a currency use the selected currency. Try `50m stiker` or `50m striker from Arsnal` and select the correction. An ambiguous request leaves the current search intact. Check the interpreted fields and change them directly. Each brief starts with all ages, all leagues and 450 minutes unless specified. It keeps the current role and budget if omitted. There is no language model, account or API key.
-
-- **Discover** shows players outside your club. Choose a league logo and a role. **Filters** holds age, minutes and breakout criteria. Select **Player stats** to see rates and percentiles. Switch to Graph to find high scores with fewer minutes. Hover over a dot or choose a name to open a report. Guide lines mark the median minutes and fit for eligible external players with at least 450 minutes, independent of search filters.
-- **Budget** ranks affordable matches by role fit, breaking ties by minutes then name. If nobody qualifies, up to three affordable alternatives show which targets they missed. These sort by the number of missed targets, total percentile shortfall and fit. The three tiers respect the same stat targets. Expand the unpriced list below the default results to review players without a recent estimate.
-- **Compare** defaults to your club’s most-used eligible player where possible. Both sets of bars use the same role percentiles. Tap an underlined stat to see its definition. Switch to **Radar** to compare five role percentiles, or **Find similar** for alternatives within the remaining budget.
-- **Squad** optimizes a starting XI and shows a bench, positional gaps and alternatives. **Role review** checks all 23 roles. Select a row to open a focused search in Budget.
-- **Shortlist** saves priorities and notes. Download a one-page PDF from a saved report or Discover. Its chart, notes and video prompt are rendered locally as an image, so the PDF text is not searchable. Use CSV for analysis. Only **Plan signing** spends money. Shortlists and budgets are separate for each club, season and transfer window. Use the same browser and file path. Export notes as CSV before switching devices or clearing storage. Private browsing or local file restrictions can prevent saving.
-
-![Radar view of the same striker profile for Donyell Malen and João Pedro](docs/radar.jpg)
-
-## What fits this player?
-
-On Discover, select **Tactical profile** under the player card. Change the highlighted role to see the stats behind the score. **Starts** shows a pitch and lets you switch positions to compare inferred shapes. **History** keeps the original season table and recent minutes. Search long menus by name or role code. Arrow keys move the highlight, Enter selects and Escape closes.
-
-- **Role fit** combines eligible seasons through the selected year. Five additional profiles cover Poacher, Advanced Playmaker, Inverted Fullback, Sweeper Keeper and Shot Stopper. Left and right versions of wide styles share a single entry in the report. Search keeps its 23 roles.
-- Each season needs 270 minutes and four measured metrics. Its weight equals minutes capped at 1,800 times 0.7 for each year back. The two highlighted metrics make the largest weighted contributions relative to the 50th percentile. Select **Evidence and consistency** to see the individual season scores, weighted standard deviation and rank stability among returning players.
-- Sample labels reflect minutes, eligible starts and seasons. A strong sample requires 2,700 minutes, 15 matching starts and two rated seasons. Moderate requires 900 minutes and five matching starts. Both require a score this season. Older evidence alone always receives a limited label. A gap below three points is flagged as a close call.
-- **Price context** compares the leading affordable recommendation with the median valuation of similarly scoring players. The [method and validation results](docs/research.md) cover sample selection and limitations.
-
-## How the lineup works
-
-- **One player per position.** The browser solves a rectangular assignment problem using the Hungarian algorithm. A formation supplies 11 slots, one per row of the score matrix. Each player is a column in the score matrix. The solver maximizes total role fit across the whole team, so a versatile player can only occupy one slot. Pinning a starter forces that choice and recalculates the other positions.
-- **Six formations.** Try 4-3-3, 4-2-3-1, 4-4-2, 3-4-3, 3-5-2 and 4-1-2-1-2. Changing shape releases manual picks. The bench takes up to nine other players by minutes, with a place for a backup goalkeeper if available. These projected XIs can differ from official team sheets.
-- **XI fit.** Sum the 11 role scores and divide by 11. An asterisk marks a player covering a related role using 70% of their strongest nearby fit. This discount is a modeling assumption. Empty or unrated slots contribute zero. Low scores can reflect a shortage of evidence. Formation scores use automatic picks, while the pitch score includes pinned players.
-- **Position needs.** For each position, compare the lower rated starter in repeated slots with the league median of the equivalent starters in that formation. Also show the prior season’s figure where available. Recommendations use the highest eligible role fit with 450+ minutes, within budget, excluding current players and long shots. A preview replaces any earlier preview.
-- **Signing impact.** The main change measures the edited XI against the original roster in the same shape. A lower-rated signing can sit on the bench, or you can pin them and see a decrease. For multiple signings the individual figures remove one player at a time and recalculate the team. They need not add up to the total. Manual picks and previews last for the current view of the plan. Saved purchases persist locally.
-
-The model describes positional coverage. It does not predict wins, account for player chemistry or identify a coach’s preferred tactics.
-
-## How the budget works
-
-Under **Signing Probability**, hover or focus a tier for its definition. Select **Attainable Target**, **Realistic Target** or **Long Shot** to filter by the share of your remaining budget a signing would take. Select the active tier again to show all affordable players. The tiers update as you spend.
-
-| Tier | Estimated cost | Can be planned |
-| --- | --- | --- |
-| Attainable Target | Up to 35% of the balance and under €100m | Yes |
-| Realistic Target | Over 35% through 100% of the balance and under €100m | Yes |
-| Long Shot | More than the balance or at least €100m | No |
-
-Missing and stale estimates receive no tier.
-
-A market estimate is a starting point for scouting. It cannot establish a fee, player availability, wages or a club’s willingness to sell. BlueScout applies three transparent rules.
-
-1. Match provider IDs using unambiguous Reep identifiers and check dates of birth when available. For each season, use the latest estimate at its cutoff if positive, excluding ambiguous dates. The [Transfermarkt archive](https://github.com/dcaribou/transfermarkt-datasets) [paused updates](https://github.com/dcaribou/transfermarkt-datasets/discussions/383). Its latest player valuation is June 12, 2026. Of 2,343 players with minutes in 2026/27, 1,842 have a value within 365 days of the cutoff. A missing or older value excludes a player from recommendations. It never becomes a zero price.
-2. Players valued at €100m or more appear in **Long Shot**, even with a bigger budget. This is an adjustable price threshold in `market.py`. Actual transfer feasibility is unknown.
-3. The plan stores euros. GBP and USD use the last [ECB reference rates](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml) on or before that season’s last recorded match. Changing currency preserves the total. Planning a player deducts the full estimate once across all roles. Lowering a budget below the planned spend flags the shortfall.
-
-## What powers the dashboard
-
-| Layer | What happens |
-| --- | --- |
-| Python and pandas | Validate player-match keys and minutes, resolve IDs, attach dated values with `merge_asof`, infer roles, normalize per 90, calculate within-role ranks and combine weights. |
-| SQLite | Aggregate 130,641 appearances across 4,206 matches into 7,742 player-seasons. Separate aggregations avoid duplicating expected goals. A `ROW_NUMBER()` window chooses the latest club when players transfer. |
-| NumPy and scikit-learn | Weight and normalize percentile vectors for cosine similarity. A NumPy fallback supports builds without scikit-learn. |
-| HTML, CSS and JavaScript | Search the embedded snapshot, assign players to positions, score similar profiles, draw SVG charts and export PDF and CSV reports locally. |
-
-### Finding similar players
-
-For a given role and season, multiply each percentile by the square root of its role weight. Divide the vector by its Euclidean length. The dot product of two resulting vectors measures how closely those players share a profile shape. A second term checks how close they are in level, so a player at the 20th percentile everywhere cannot be a perfect match for someone at the 90th everywhere.
-
-**Similarity** = 60 × cosine similarity + 0.40 × (100 − weighted mean absolute percentile gap).
-
-Players need 270+ minutes and at least four measured stats. A single missing value receives 50. Zero-length vectors are excluded. The paired radar requires all five values. Similarity is a screening score and has no probability interpretation.
-
-## How the score works
-
-SQL sums each player's league totals, then joins model estimates aggregated separately to avoid multiplying match data. For a count, the rate is the total times 90 divided by total minutes. Percentages use total successes divided by attempts. Keeper save rate uses saves divided by saves plus goals conceded as a proxy.
-
-A role’s peers are players in the eligible positions with at least 270 minutes across the five leagues that season. For each input, the percentile is 100 times (average rank minus one) divided by (non-missing count minus one). Missing rates receive 50 in the weighted average. The role score uses full precision. Search uses percentile ranks stored to two decimals. Labels show the completed whole percentile unless extra precision is needed to explain a threshold. Missing ranks cannot pass a requested stat filter. Filters never recompute the reference population. Players below 270 minutes can appear under Any minutes without a score.
-
-For example, Striker uses non-penalty expected goals (30%), non-penalty goals (25%), shots on target (20%), touches in the box (15%) and completed layoffs (10%). Extra filters can narrow a search without changing those weights. Role scores prioritize video review and have no calibrated probability interpretation.
-
-For **errors leading to goals**, lower is better. The percentile is the share of peers with strictly fewer errors per 90. All zero-error players share the lowest rank, even when many tie. A ceiling of 2 accepts ranks at or below the second percentile. Keeper saves measure volume per 90. Save rate is a separate statistic.
-
-**Breakout players** gained at least 10 role points over the preceding season and satisfy the selected minutes floor in both. These are relative changes, and the seasons cover different numbers of games.
-
-## Scope and sources
-
-Match snapshot collected December 17, 2026. Error events and valuations aligned December 18, 2026. The current season covers 705 matches, 96 clubs and 2,343 players with minutes. Data runs through December 14 for England, Spain and Italy and December 13 for France and Germany. 72 players in 2026/27 lack a usable starting or listed position and are absent from role searches. All players with 270+ minutes have a position. Missing ages are excluded when a maximum age is active.
-
-| Season | England | Spain | Italy | Germany | France |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2024/25 | 380 | 380 | 380 | 305 | 305 |
-| 2025/26 | 380 | 380 | 380 | 306 | 305 |
-| 2026/27 partial | 150 | 162 | 150 | 117 | 126 |
-
-- [Pannadata](https://github.com/peteowen1/pannadata) and [its release files](https://github.com/peteowen1/pannadata/releases/tag/opta-latest) provide Opta player match statistics and Panna model estimates for non-penalty expected goals and expected assists.
-- [Reep](https://reep.football/downloads) connects provider IDs. [Reep v0](https://github.com/withqwerty/reep) connects Transfermarkt IDs and fills gaps for profiles and photo IDs. [Transfermarkt via dcaribou](https://github.com/dcaribou/transfermarkt-datasets) supplies preferred foot, birth dates and registered positions where available.
-- Club crests use FotMob team IDs. External photos link to [FotMob](https://www.fotmob.com/), [Premier League](https://www.premierleague.com/) and [Sofascore](https://www.sofascore.com/). The generated app links to photos at runtime. The two private screenshots illustrate the interface. Image rights and data rights remain with their owners. Review provider permissions before publishing or redistributing data and images.
-- Listed countries come from Transfermarkt citizenship or Reep nationality, with 3,727 of 4,133 profiles matched. They can differ from the national side a player represents. Unknowns remain blank. Competition logos from [FotMob](https://www.fotmob.com/) are embedded in `web/assets/leagues.json` for private review. The respective leagues own their marks. [Inter](https://github.com/rsms/inter) and [flag-icons](https://github.com/lipis/flag-icons) include licenses in `web/assets/`.
-
-Position eligibility comes from formation, side and starting slot. A slot qualifies at 20% of starts. Wide forwards in a 4-3-3 are wingers. Wide midfielders in a back three are treated as wing-backs. With no starts we use the listed position when available. Inverted Winger requires an opposite-foot flank. A tactical role is a hypothesis to check on film. All minutes count, including minutes in other roles. Team and league follow the latest appearance in scope. Age is as of the season's last recorded match. Profiles and headshots can differ from what was known at that time.
-
-Partial seasons, team style, league quality, opponent strength, injuries and small samples affect comparisons. The data contains no transfer availability, wages or verified fees. January and summer label separate plans using the same match data. Past seasons can include games played after January. No live feed or transfer predictions.
-
-## Developer setup
-
-To use a virtual environment, follow the steps below. With Python 3.12 on Windows, run these in PowerShell inside this folder.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe app.py
-.\.venv\Scripts\python.exe -m unittest -v
-```
-
-If an existing environment has pandas installed, use its Python executable to run app.py. PyArrow is used in the optional import and the formation tests. On macOS or Linux use python3 and .venv/bin/python.
-
-| File | Purpose |
-| --- | --- |
-| data/appearances.csv.gz | One row per player-match with positive minutes |
-| data/expected.csv.gz | Expected totals per player, team, league and season |
-| data/players.csv | One record per provider player ID |
-| data/recruitment.csv.gz | Errors, matched minutes and dated estimates per player-season |
-| data/countries.csv | Matched player IDs and listed countries |
-| data/market.json | Exchange rates, valuation cutoff and price rules |
-| market.py | ID matching, date-aware valuation joins and error verification |
-| scouting.sql | Aggregations, latest team and player joins |
-| profiles.py | Metric definitions, weights and video prompts |
-| usage.py | Starting positions, formation templates and counts by player and season |
-| validate_roles.py | Year-to-year ranking stability for returning players |
-| web/profile.js | Tactical fit, starting-position evidence and consistency |
-| web/menus.js | Searchable filters, keyboard controls and tier definitions |
-| app.py | Validation, eligibility, percentiles and HTML generation |
-| web/tactics.js | Unique-player assignment, formation comparisons and previews |
-| web/insights.js | Similarity, radar, themes and league logos |
-| web/report.js | One-page PDF generation |
-| web/ | Page structure, discovery, financial planning and visual styles |
-| test_scout.py | Snapshot and calculation checks |
-| tests/browser.py | Optional integration checks for the built site |
-
-Edit the source files, then run python app.py to regenerate BlueScout.html. Changes made directly to the generated file are overwritten. Git ignores the generated file by default.
-
-### Optional browser checks
-
-After the build, run the following commands in the same environment. These checks use a temporary browser profile with networking disabled. They check 1,728 lineups across 288 club-seasons, 69 role-season pairs, 344 stat labels, PDF and CSV downloads, budget arithmetic, previews, chart selection, theme persistence, offline league logos, tier cutoffs and phone layouts.
-
-```sh
-python -m pip install playwright
-python -m playwright install chromium
-python tests/browser.py
-```
-
-### Optional data refresh
-
-The bundled snapshot is sufficient to run the dashboard. For a new snapshot, run all three commands together.
-
-```sh
-python prepare.py
-python market.py
-python app.py --data new_data --no-open
-```
-
-The import downloads several hundred MB into `raw/` and builds `new_data/` separately. Use the same new `--cache` folder for both import commands to refresh upstream files. If Reep bridges are unavailable, the importer falls back to Reep v0 with reduced ID coverage. Upstream releases change and may be out of sync. The importer checks minutes and player identities before combining the data. Check source credits, coverage, dates and tests before adopting new data. Run `python app.py` again to return to the bundled data.
+[Data sources and limits](docs/guide.md#scope-and-sources) · Private snapshot through December 14, 2026. Market estimates through June 12, 2026.

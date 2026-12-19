@@ -1,41 +1,7 @@
 /* The pitch uses the same season and role percentiles as the scouting report.
    Rows go from attack to goal. A slot is independent of a player's identity. */
-const formations = {
-  "4-3-3": ["LW ST RW", "CM DM CM", "LB CB CB RB", "GK"],
-  "4-2-3-1": ["ST", "LW AM RW", "DM DM", "LB CB CB RB", "GK"],
-  "4-4-2": ["ST ST", "LW CM CM RW", "LB CB CB RB", "GK"],
-  "3-4-3": ["LW ST RW", "LWB CM CM RWB", "CB CB CB", "GK"],
-  "3-5-2": ["ST ST", "AM", "LWB CM CM RWB", "CB CB CB", "GK"],
-  "4-1-2-1-2": ["ST ST", "AM", "CM CM", "DM", "LB CB CB RB", "GK"],
-};
-const pitchRoles = {
-  GK: "Goalkeeper",
-  LB: "Left Back",
-  RB: "Right Back",
-  CB: "Center Back",
-  LWB: "Wing-Back",
-  RWB: "Wing-Back",
-  CM: "Central Midfielder",
-  DM: "Defensive Midfielder",
-  AM: "Attacking Midfielder",
-  LW: "Left Winger",
-  RW: "Right Winger",
-  ST: "Striker",
-};
-const adjacent = {
-  GK: [],
-  LB: ["RB", "CB", "LW"],
-  RB: ["LB", "CB", "RW"],
-  CB: ["LB", "RB", "DM"],
-  LWB: ["LW", "LB"],
-  RWB: ["RW", "RB"],
-  DM: ["CM", "CB"],
-  CM: ["AM", "DM"],
-  AM: ["CM", "LW", "RW", "ST"],
-  LW: ["RW", "AM", "ST", "LWB"],
-  RW: ["LW", "AM", "ST", "RWB"],
-  ST: ["AM", "RW", "LW"],
-};
+const { formations, pitchRoles, pitchFits } = data;
+const coverPercent = Math.round(100 * data.coverWeight);
 const pitchLabel = (k) =>
   k === "LWB"
     ? "Left wing-back"
@@ -44,7 +10,6 @@ const pitchLabel = (k) =>
       : pitchRoles[k];
 const slotsFor = (shape) => formations[shape].join(" ").split(" ");
 const teamIndex = new Map(),
-  ratingIndex = new Map(),
   lineupCache = new Map(),
   benchmarkCache = new Map();
 for (const p of players) {
@@ -63,42 +28,18 @@ function clubsFor(year, league) {
     ),
   ].sort((a, b) => a.localeCompare(b));
 }
-function ratingMap(year, role) {
-  const key = year + "|" + role;
-  if (!ratingIndex.has(key))
-    ratingIndex.set(
-      key,
-      new Map(roleRows(year, role).map((row) => [row[0], row[1]])),
-    );
-  return ratingIndex.get(key);
-}
+// Python supplies [score, source] for every usable position. A null entry
+// marks a small sample. An absent entry means the slot cannot be filled.
 function nativeFit(p, k) {
-  if (
-    (k === "LWB" || k === "RWB") &&
-    !p.slot.split(" ").some((x) => x === k || x === k[0] + "B")
-  )
-    return undefined;
-  return ratingMap(p.season, pitchRoles[k]).get(p.i);
+  const fit = pitchFits[p.i][k];
+  return fit?.[1] === k ? fit[0] : undefined;
 }
-const fieldFit = new Map();
 function fitAt(p, k) {
-  if (!fieldFit.has(p.i)) fieldFit.set(p.i, {});
-  const known = fieldFit.get(p.i);
-  if (known[k]) return known[k];
-  const own = nativeFit(p, k);
-  if (own != null) return (known[k] = { score: own, kind: "rated", from: k });
-  const alts = adjacent[k]
-    .map((a) => ({ from: a, fit: nativeFit(p, a) }))
-    .filter((a) => a.fit != null)
-    .sort((a, b) => b.fit - a.fit);
-  if (alts.length)
-    return (known[k] = {
-      score: +(alts[0].fit * 0.7).toFixed(1),
-      kind: "cover",
-      from: alts[0].from,
-    });
-  if (own === null) return (known[k] = { score: 0, kind: "sample", from: k });
-  return (known[k] = { score: 0, kind: "gap", from: "" });
+  const fit = pitchFits[p.i][k];
+  if (fit === null) return { score: 0, kind: "sample", from: k };
+  if (!fit) return { score: 0, kind: "gap", from: "" };
+  const [score, from] = fit;
+  return { score, from, kind: from === k ? "rated" : "cover" };
 }
 // Rectangular Hungarian assignment. The negative score is a cost. Finding the
 // cheapest complete assignment avoids using a versatile player in two slots.
@@ -330,7 +271,7 @@ function boardHelp() {
   openModal(
     "How the XI is picked",
     `<p>Formation scores show the best automatic XI before pinned picks. The large score on the pitch includes any edits. The assignment algorithm gives each player one place at most. Tap a starter to change that pick or test a new signing.</p>
- <h4>XI fit out of 100</h4><p>Add the 11 role scores and divide by 11. A player covering a related slot uses 70% of their best related role score. A gap or a player below 270 minutes adds zero. These are coverage penalties. A low score can mean limited data. Up to nine substitutes are chosen by minutes with one reserve goalkeeper when available.</p>
+ <h4>XI fit out of 100</h4><p>Add the 11 role scores and divide by 11. A player covering a related slot uses ${coverPercent}% of their best related role score. A gap or a player below 270 minutes adds zero. These are coverage penalties. A low score can mean limited data. Up to nine substitutes are chosen by minutes with one reserve goalkeeper when available.</p>
  <h4>Recruitment needs</h4><p>We compare the weaker starter in each repeated position with the median for the same spot in the same formation across this league. The previous season uses the same position, formation and that season’s roster. Candidates come from all five leagues, need 450 minutes and must fit the remaining budget. The first choice is the highest-rated player in the position, even if the team is already above the median. The comparison is unavailable for the first season or a team absent in the prior snapshot.</p>
  <h4>Testing a signing</h4><p>Compare every change against the unedited club XI in this shape. A new signing can stay on the bench. Pinning a specific starter lets you see a negative change too. Choosing a new formation releases your pins. A preview never spends your budget. Trying another player replaces the preview. The numbers beside individual signings compare the XI with and without that player, so you should not add them together.</p>
  <p>These are season-based suggestions. Actual match selections, injuries, chemistry, league strength and coaching effects are outside the model. Minutes at earlier clubs count toward the season totals.</p>`,
@@ -373,7 +314,7 @@ function squad() {
     .join("");
   const pinNote = modified ? " · Picks pinned" : "";
   const coverNote = xi.lineup.some((s) => s.kind === "cover")
-    ? " · * Cover at 70%"
+    ? ` · * Cover at ${coverPercent}%`
     : "";
   $("view").innerHTML =
     boardNav(b) +
