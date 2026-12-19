@@ -395,7 +395,9 @@ function squad() {
      ? `<div class="impactLine"><span>Club XI <b>${baseline.score.toFixed(1)}</b></span>${icon("right", 16)}<span>New XI <b>${xi.score.toFixed(1)}</b></span>${deltaTag(diff)}</div>
  ${arrivals.map((p) => arrivalRow(p, xi, rosterNow)).join("")}
  ${arrivals.length > 1 && dropped.length ? `<small class="departures">Out of the original XI · ${h(dropped.join(", "))}</small>` : ""}`
-     : `<p class="hint">Preview a target below to see who starts and how the XI changes. You spend only when you plan a signing.</p>`
+     : !ledger().euros && !planned.length
+       ? `<p class="hint">No signings planned. <button class="textbtn" onclick="go('budget')">Set your budget</button> to explore additions to this squad.</p>`
+       : `<p class="hint">Preview a target below to see who starts and how the XI changes. You spend only when you plan a signing.</p>`
  }
  ${
    trial
@@ -462,7 +464,7 @@ function needRow(n) {
   const alternative = target && nativeFit(target, k) > (score ?? 0);
   return `<div class="need"><button class="needTop" onclick="pickSlot(${slot.j})"><strong>${pitchLabel(k)}</strong><span class="${gap < 0 ? "weak" : ""}">${heading} ${icon("right", 14)}</span></button>
  <small>${h(slot.p?.name || "Open spot")} · ${score?.toFixed(1) ?? "—"} &nbsp; / &nbsp; ${lastText}</small>
- ${alternative ? `<div class="suggested">${photo(target)}<span><b>${h(target.name)}</b><small>${nativeFit(target, k).toFixed(1)} fit · ${money(target.eur)}</small></span><button class="secondary" onclick="tryPlayer(${target.i},${slot.j})">Try in XI</button></div>` : '<small class="noBetter">No higher-rated option within budget.</small>'}</div>`;
+ ${alternative ? `<div class="suggested">${photo(target)}<span><b>${h(target.name)}</b><small>${nativeFit(target, k).toFixed(1)} fit · ${money(target.eur)}</small></span><button class="secondary" onclick="tryPlayer(${target.i},${slot.j})">Try in XI</button></div>` : ledger().euros ? '<small class="noBetter">No higher-rated option within budget.</small>' : ""}</div>`;
 }
 function pinStarter(j, i) {
   const b = boardState();
@@ -509,6 +511,12 @@ function pickSlot(j) {
     <div id="swapList"></div>`,
     );
     function results() {
+      if (external && !ledger().euros) {
+        $("swapSearch").hidden = true;
+        $("swapList").innerHTML =
+          `<button class="textbtn" onclick="closeModal();go('budget')">Set a transfer budget to see targets</button>`;
+        return;
+      }
       const query = norm($("swapSearch").value);
       $("swapList").innerHTML =
         options

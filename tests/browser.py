@@ -177,6 +177,15 @@ def check_squad(page):
     page.evaluate("go('squad')")
     assert page.locator(".pitchPlayer").count() == 11
     assert page.locator(".benchGrid button").count() == 9
+    assert page.evaluate("remaining()===0 && purchases().length===0 && pitch.trial==null")
+    assert not page.locator(".suggested, .arrivalRow").count()
+    page.get_by_text("Set your budget", exact=True).click()
+    assert page.input_value("#cap") == "0"
+    assert page.locator("#wallet .track b").get_attribute("style") == "width:0%"
+    assert not page.locator(".optionRow").count()
+    page.fill("#cap", "50")
+    assert page.evaluate("money(remaining())==='£50m' && !purchases().length")
+    page.evaluate("go('squad')")
     assert page.locator("#shape option").count() == 6
     assert page.locator("#club option").count() == 96
     for club in [
@@ -188,6 +197,8 @@ def check_squad(page):
         "Chelsea",
     ]:
         page.select_option("#club", club)
+        if club!="Chelsea":
+            assert page.evaluate("remaining()===0 && !purchases().length")
         assert page.locator("#title").inner_text() == club + " squad"
         assert page.locator(".pitchPlayer").count() == 11
     page.select_option("#shape", "3-5-2")
@@ -222,7 +233,10 @@ def check_squad(page):
     page.locator(".inc input").check()
     assert float(page.locator("#xiFit").inner_text()) >= float(improved)
     page.select_option("#window", "Summer")
-    assert page.evaluate("pitch.trial==null && !purchases().length")
+    assert page.evaluate("pitch.trial==null && !purchases().length && remaining()===0")
+    page.evaluate("go('budget')")
+    page.fill("#cap", "50")
+    page.evaluate("go('squad')")
     assert page.locator("#xiFit").inner_text() == initial
     page.locator(".pitchPlayer").last.click()
     page.locator("#outside").click()
@@ -439,6 +453,11 @@ def check_update(page):
     submit(page,"50m striker from Arsnal")
     page.locator(".hintPill").first.click()
     assert page.evaluate("request.entity.club") == "Arsenal"
+    submit(page, "50m striker")
+    page.get_by_text("Plan signing", exact=True).first.click()
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.get_by_text("Reset plan", exact=True).click()
+    assert page.evaluate("remaining()===0 && !purchases().length")
     assert page.evaluate("state.club") == "Chelsea"
     page.evaluate("localStorage.clear()")
     page.reload()

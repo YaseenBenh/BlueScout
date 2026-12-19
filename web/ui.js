@@ -645,7 +645,7 @@ function compare() {
  <div>${nationality(p)}${h(attributes(p))}</div><div class="sideTools"><button class="change" onclick="similar(${p.i})">Find similar</button><button class="change" onclick="historyReport(${p.i})">Tactical profile</button></div></div></div>`;
   const price = (p) =>
     p.eur
-      ? `${money(p.eur)}<small class="dateLine" ${p.club !== state.club && validPrice(p) ? `tabindex="0" data-tip="${tierLabel(p) === "Planned" ? "Included in your plan" : bandInfo[spendBand(p)]}"` : ""}>${when(p.priced)}${validPrice(p) ? (p.club === state.club ? "" : " · " + tierLabel(p)) : " · Older estimate"}</small>`
+      ? `${money(p.eur)}<small class="dateLine" ${p.club !== state.club && validPrice(p) && tierLabel(p) ? `tabindex="0" data-tip="${tierLabel(p) === "Planned" ? "Included in your plan" : bandInfo[spendBand(p)]}"` : ""}>${when(p.priced)}${validPrice(p) ? (p.club === state.club || !tierLabel(p) ? "" : " · " + tierLabel(p)) : " · Older estimate"}</small>`
       : "Unpriced";
   const errorCell = (p) =>
     `${fmt(p, "errors")}<small class="dateLine">${ordinal(p.pct[data.profiles[s.role].screen.indexOf("errors")])} ↓</small>`;

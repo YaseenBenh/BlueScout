@@ -1,6 +1,44 @@
 /* The shortlist records observations. A separate plan records intended purchases.
    A player's ID can occupy only one slot in a club/season/window budget. */
-const ledgerKey = "bluescout.budgets.v1";
+// Start clean even on a browser that persisted the old demonstration budget.
+const ledgerKey = "bluescout.budgets.v2";
+function previousPlan() {
+  try {
+    const old = JSON.parse(
+      localStorage.getItem("bluescout.budgets.v1") || "{}",
+    )[plan()];
+    if (
+      old &&
+      Array.isArray(old.ids) &&
+      old.euros > 0 &&
+      (old.ids.length || Math.abs(old.euros * fx().GBP - 50e6) > 0.01)
+    )
+      return old;
+  } catch {}
+  return null;
+}
+function restoreBudget() {
+  const previous = previousPlan();
+  if (!previous || ledger().euros || ledger().ids.length) return;
+  ledgers[plan()] = previous;
+  keepBudget();
+  render();
+}
+function startOver() {
+  if (
+    !confirm(
+      "Reset this transfer window to zero and remove its planned signings? Your shortlist will stay saved.",
+    )
+  )
+    return;
+  ledgers[plan()] = { currency: ledger().currency, euros: 0, ids: [] };
+  if (pitch.key === plan()) pitch.key = "";
+  keepBudget();
+  request = defaultRequest();
+  budgetTab = "matches";
+  limit = 6;
+  render();
+}
 const units = { GBP: "£", EUR: "€", USD: "$" };
 let ledgers = {},
   budgetPersistent = true,
@@ -15,7 +53,7 @@ const fx = () => data.market.rates[state.year];
 function ledger() {
   return (ledgers[plan()] ??= {
     currency: "GBP",
-    euros: 50e6 / fx().GBP,
+    euros: 0,
     ids: [],
   });
 }
@@ -93,7 +131,7 @@ function spendBand(p, cash = remaining()) {
 }
 function tierLabel(p, tier = spendBand(p)) {
   if (ledger().ids.includes(p.player_id)) return "Planned";
-  return bandLabels[tier] || "";
+  return ledger().euros ? bandLabels[tier] || "" : "";
 }
 function canPlan(p, cash = remaining()) {
   return (
@@ -110,7 +148,7 @@ function valueDetails(p, cash = remaining()) {
   const planned = ledger().ids.includes(p.player_id);
   const badge = !tier
     ? '<em class="risk">Older estimate</em>'
-    : p.club === state.club
+    : p.club === state.club || (!ledger().euros && !planned)
       ? ""
       : `<span class="band ${planned ? "planned" : tier}" tabindex="0" data-tip="${planned ? "Included in your plan" : bandInfo[tier]}">${tierLabel(p, tier)}</span>`;
   return `<span><b title="Estimate from ${when(p.priced)}">${money(p.eur)}</b> est. · ${when(p.priced)} ${badge}</span>`;
@@ -349,7 +387,7 @@ function renderPlanner() {
     profile = data.profiles[state.role],
     more = profile.screen.slice(5);
   $("view").innerHTML = `<section class="briefBox card">
- <form id="briefForm">${icon("discover", 21)}<input maxlength="250" id="ask" aria-label="Describe your transfer brief" value="${h(request.text)}" placeholder="Try £50m striker, 90th percentile in goals"><button class="primary" type="submit">${icon("send", 16)} Find players</button></form>
+ <form id="briefForm">${icon("discover", 21)}<input maxlength="250" id="ask" aria-label="Describe your transfer brief" value="${h(request.text)}" placeholder="Enter your budget, position and stats"><button class="primary" type="submit">${icon("send", 16)} Find players</button></form>
  <div class="hints"><span id="briefHint" role="status">${h(request.feedback) || "Type a brief or set the filters below."}</span><button class="textbtn" onclick="handbook()">Examples &amp; limits ${icon("info", 15)}</button><button class="textbtn jumpResults" onclick="$('wallet').scrollIntoView()">View results ${icon("right", 14)}</button></div></section>
  <div class="builder">
  <aside class="card specifications"><div class="sectionhead"><h2>Transfer brief</h2><button class="textbtn" onclick="request=defaultRequest();budgetTab='matches';renderPlanner()">Reset filters</button></div>
@@ -389,6 +427,7 @@ function renderPlanner() {
     request.league = e.target.value;
     editRequest();
   };
+  $("cap").onfocus = (e) => e.target.select();
   $("cap").onblur = () => {
     if ($("cap").checkValidity())
       $("cap").value = +(
@@ -402,6 +441,7 @@ function renderPlanner() {
 }
 function capValue(raw) {
   const clean = normalizeAmount(raw.trim());
+  if (/^0+(?:\.0+)?$/.test(clean)) return { amount: 0 };
   if (
     !/^(?:(?:[£€$]|gbp|usd|eur)\s*)?(?:\d+(?:\.\d*)?|\.\d+)\s*(?:m|mn|mil|million|k)?(?:\s*(?:gbp|eur|usd|pounds?|euros?|dollars?))?$/i.test(
       clean,
@@ -470,9 +510,18 @@ function updateMatches() {
     spent = account.euros - left;
   $("wallet").innerHTML =
     `<div class="balance"><div><span>${left < 0 ? "Over budget" : "Remaining budget"}</span><strong>${money(Math.abs(left))}</strong></div>
- <div><span>${items.length} planned · ${money(spent)} of ${money(account.euros)}</span><div class="track"><b style="width:${Math.min((spent / account.euros) * 100, 100)}%"></b></div></div></div>
+ <div><span>${items.length} planned · ${money(spent)} of ${money(account.euros)}</span><div class="track"><b style="width:${account.euros ? Math.min((spent / account.euros) * 100, 100) : spent > 0 ? 100 : 0}%"></b></div></div></div>
  ${items.map((p) => `<div class="allocated">${crest(p.club)}${h(p.name)} <b>${money(p.eur)}</b><button aria-label="Remove ${h(p.name)} from budget" onclick="allocate(${p.i})">${icon("close", 17)}</button></div>`).join("")}
- <div class="assumptions">${items.length ? `<button class="textbtn" onclick="go('squad')">View in Squad →</button> · ` : ""}Transfermarkt estimates through ${archiveCutoff()} · Actual fees may differ.${budgetPersistent ? "" : " Budget available for this session only."} <button class="textbtn" onclick="handbook()">Details</button></div>`;
+ <div class="assumptions">${account.euros || items.length ? '<button class="textbtn" onclick="startOver()">Reset plan</button> · ' : ""}${items.length ? `<button class="textbtn" onclick="go('squad')">View in Squad →</button> · ` : ""}Transfermarkt estimates through ${archiveCutoff()} · Actual fees may differ.${budgetPersistent ? "" : " Budget available for this session only."} <button class="textbtn" onclick="handbook()">Details</button></div>`;
+  if (account.euros === 0) {
+    const old = items.length ? null : previousPlan();
+    $("targets").innerHTML =
+      `<div class="empty"><h3>Set your transfer budget</h3>
+      <p>Enter an amount to see who fits your budget. Only players you choose will join your plan.</p>
+      <button class="primary" onclick="$('cap').focus()">Set budget</button>
+      ${old ? `<p><button class="textbtn" onclick="restoreBudget()">Restore previous plan · ${money(old.euros, old.currency)} · ${old.ids.length} planned</button></p>` : ""}</div>`;
+    return;
+  }
   const groups = shortlistPool();
   const meetsTargets = (p) =>
     checkRules(p, state.role, request.rules).every((c) => !c.gap);

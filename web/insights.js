@@ -83,7 +83,7 @@ function similarPlayers(p, affordable = true) {
     (a, b) => b.similarity - a.similarity || b.q.mins - a.q.mins,
   );
 }
-function similar(i, within = true) {
+function similar(i, within = ledger().euros > 0) {
   const p = byId[i];
   if (!p) return;
   if (!data.roles[state.year][state.role].vectors[i]) {

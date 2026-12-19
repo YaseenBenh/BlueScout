@@ -12,7 +12,9 @@ Open **Discover → Tactical profile** to review role fit, starting shapes and e
 
 In the partial 2026/27 snapshot, Chelsea’s left-back slot scores 38.4, or 13.6 points below the Premier League median for that shape. The model uses 70% of Joshua Acheampong’s right-back score to estimate his fit as cover on the left. Trying Maximilian Mittelstädt on the left lifts XI fit from **65.9 to 70.2** at an estimated **£15.04m**. A scout could check how he defends wide spaces on video and verify the fee before recommending a move.
 
-1. Choose **Chelsea → 2026/27 → January 2027** with an empty £50m plan.
+Every new club, season and transfer window starts with **£0 and no signings**. Budget and Squad share your decisions. **Reset plan** clears that window after confirmation and keeps your shortlist.
+
+1. Choose **Chelsea → 2026/27 → January 2027**. In **Budget**, enter £50m for this example.
 2. Open **Squad → Starting XI**. In **Position needs**, select **Try in XI** for the left back. The budget stays at £50m.
 3. Change formation, or select a player on the pitch to try someone else. The star marks the strongest automatic lineup.
 4. Select **Plan signing** to deduct the estimate. Toggle **Include planned signings** for a before-and-after comparison. Remove a signing in **Budget** to release the money.
