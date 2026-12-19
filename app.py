@@ -168,6 +168,7 @@ def build(folder=ROOT / "data"):
     frame["country"] = frame.player_id.map(countries)
     assets = ROOT / "web" / "assets"
     data = {
+        "leagueMarks": json.loads((assets / "leagues.json").read_text(encoding="utf-8")),
         "flags": json.loads((assets / "flags.json").read_text(encoding="utf-8")),
         "market": json.loads((folder / "market.json").read_text(encoding="utf-8")),
         "crests": json.loads(

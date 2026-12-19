@@ -88,6 +88,8 @@ const paths = {
   brief:
     '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V3h8v4M2 13h20m-10-1v3"/>',
   check: '<path d="m4 13 5 5L20 6"/>',
+  filters:
+    '<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
   plus: '<path d="M4 12h16M12 4v16"/>',
 };
 const icon = (key, size = 18) =>
@@ -182,11 +184,6 @@ function options(k) {
       return ["January", "Summer"]
         .map((w) => opt(w, w + " " + (state.year + 1), state.window))
         .join("");
-    case "league":
-      return [
-        opt("", "All five leagues", state.league),
-        ...leagues.map((t) => opt(t, t, state.league)),
-      ].join("");
     case "min":
       return [
         [0, "Any minutes"],
@@ -207,7 +204,7 @@ function options(k) {
   }
 }
 const field = (k, label, pic) =>
-  `<label class="field ${k}">${k === "league" && state.league ? leagueMark(state.league) : icon(pic, 19)}<span>${label}<select title="${label}" id="${k}" onchange="setFilter('${k}',this.value)">${options(k)}</select></span>${icon("chev", 15)}</label>`;
+  `<label class="field ${k}">${icon(pic, 19)}<span>${label}<select title="${label}" id="${k}" onchange="setFilter('${k}',this.value)">${options(k)}</select></span>${icon("chev", 15)}</label>`;
 const defaults = {
   league: "",
   min: 450,
@@ -302,7 +299,6 @@ function setFilter(k, v) {
   state[k] = v;
   if (k === "role") clearRules();
   if (["club", "year", "window"].includes(k)) {
-    request.band = "";
     // Each plan has a separate wallet. A previous text brief can have a different cap.
     request.text = request.feedback = "";
     budgetTab = "matches";
@@ -321,6 +317,7 @@ function setFilter(k, v) {
   render();
 }
 function reset() {
+  filtersOpen = false;
   Object.assign(state, defaults, { pick: null });
   render();
 }
@@ -410,11 +407,7 @@ function render() {
   $("filters").className = s.view;
   $("filters").innerHTML =
     s.view === "discover"
-      ? field("role", "Scouting role", "target") +
-        field("league", "League", "globe") +
-        field("min", "Playing time", "clock") +
-        field("age", "Age", "user") +
-        `<button class="reset" onclick="reset()" title="Reset filters">${icon("reset")}<span>Reset</span></button>`
+      ? `<div class="leagueRail" role="group" aria-label="League">${["", ...leagues].map((name, i) => `<button type="button" data-league="${h(name)}" aria-pressed="${s.league === name}" title="${h(name || "All leagues")}" aria-label="${h(name || "All leagues")}" onclick="setFilter('league',this.dataset.league);focusLeagueButton(${i})">${name ? leagueMark(name) : icon("globe", 18)}<span>${h(name || "All leagues")}</span></button>`).join("")}</div>`
       : "";
   if (s.view === "discover") discover();
   else if (s.view === "compare") compare();
@@ -422,15 +415,39 @@ function render() {
   else if (state.view === "squad") squad();
   else shortlist();
 }
+let filtersOpen = false;
+function focusLeagueButton(index) {
+  document
+    .querySelectorAll(".leagueRail button")
+    [index]?.focus({ preventScroll: true });
+}
+function toggleFilters() {
+  filtersOpen = !filtersOpen;
+  $("refine").hidden = !filtersOpen;
+  $("filterBtn").setAttribute("aria-expanded", String(filtersOpen));
+}
 function discover() {
+  const extra =
+    Number(state.age > 0) +
+    Number(state.rising) +
+    Number(state.min !== defaults.min);
   $("view").innerHTML = `<div class="grid"><section class="card results">
- <div class="resultsHead"><h2>Candidates <small id="count"></small></h2>
- <label class="search">${icon("discover", 17)}<input type="search" id="query" autocomplete="off" aria-label="Search the current results" placeholder="Player or club" value="${h(state.query)}"></label>
- <button class="square" aria-label="Export results" title="Export results as CSV" onclick="exportRows(false)">${icon("download")}</button></div>
+ <div class="resultsHead">
+ <label class="search">${icon("discover", 18)}<input type="search" id="query" autocomplete="off" aria-label="Search the current results" placeholder="Search player or club" value="${h(state.query)}"></label>
+ <label class="rolePick">${icon("target", 17)}<select id="role" aria-label="Scouting role" onchange="setFilter('role',this.value)">${options("role")}</select>${icon("chev", 14)}</label>
+ <button id="filterBtn" aria-expanded="${filtersOpen}" aria-controls="refine" onclick="toggleFilters()">${icon("filters", 16)}Filters${extra ? ` <small>${extra}</small>` : ""}</button>
+ </div>
+ <div id="refine" ${filtersOpen ? "" : "hidden"}>
+ ${field("min", "Playing time", "clock")}${field("age", "Age", "user")}
+ ${state.year !== years.at(-1) ? `<button class="trend ${state.rising ? "on" : ""}" aria-pressed="${state.rising}" onclick="setFilter('rising',!state.rising)" title="Up at least 10 role points since last season with the selected minimum minutes in both seasons">${icon("trend", 16)} Breakout players</button>` : ""}
+ <button class="reset" onclick="reset()" title="Reset filters">${icon("reset", 15)}Reset</button>
+ </div>
  <div class="resulttools"><div class="switcher" aria-label="Candidate view">
  <button aria-pressed="${!state.chart}" onclick="setChart(false)">${icon("table", 15)}List</button>
- <button aria-pressed="${state.chart}" onclick="setChart(true)">${icon("graph", 15)}Graph</button></div>${state.year !== years.at(-1) ? `<button class="trend ${state.rising ? "on" : ""}" aria-pressed="${state.rising}" onclick="setFilter('rising',!state.rising)" title="Up at least 10 role points since last season with the selected minimum minutes in both seasons">${icon("trend", 16)} Breakout players</button>` : ""}
- <label class="sorting" ${state.chart ? "hidden" : ""}>Sort by <select aria-label="Sort results" onchange="setFilter('sort',this.value)">${[["fit", "Role fit"], ["mins", "Minutes"], ["age", "Youngest"], ...(state.year !== years.at(-1) ? [["growth", "Improvement"]] : [])].map(([v, t]) => opt(v, t, state.sort)).join("")}</select>${icon("chev", 13)}</label></div>
+ <button aria-pressed="${state.chart}" onclick="setChart(true)">${icon("graph", 15)}Graph</button></div>
+ <span class="resultCount"><b id="count"></b>${state.min ? `<span> · ${comma(state.min)}+ min</span>` : ""}</span>
+ <label class="sorting" ${state.chart ? "hidden" : ""}>Sort by <select aria-label="Sort results" onchange="setFilter('sort',this.value)">${[["fit", "Role fit"], ["mins", "Minutes"], ["age", "Youngest"], ...(state.year !== years.at(-1) ? [["growth", "Improvement"]] : [])].map(([v, t]) => opt(v, t, state.sort)).join("")}</select>${icon("chev", 13)}</label>
+ <button class="exportList" aria-label="Export results" title="Export results as CSV" onclick="exportRows(false)">${icon("download", 16)}</button></div>
  <div id="rows"></div></section><aside id="detail" class="card"></aside></div>`;
   $("query").oninput = (e) => {
     state.query = e.target.value;
@@ -456,7 +473,8 @@ function crest(club, size = 16) {
 const who = (p) =>
   `<span class="id">${photo(p)}<span class="bio"><b>${h(p.name)}</b><span>${crest(p.club, 14)}${h(p.club)} <em>· ${h(p.league)}</em></span></span></span>`;
 function rows() {
-  $("count").textContent = visible.length;
+  $("count").textContent =
+    visible.length + (visible.length === 1 ? " player" : " players");
   if (chartObserver) chartObserver.disconnect();
   if (state.chart) {
     graph();
@@ -470,7 +488,7 @@ function rows() {
   $("rows").innerHTML =
     (!slice.length
       ? `<div class="empty"><h3>No matches for these filters</h3><p>Try more leagues, fewer minutes or another role.</p><button class="primary" onclick="reset()">Clear filters</button></div>`
-      : `<div class="line headings"><span>Player</span><span>${growth ? "Change" : "Age"}</span><span>Minutes</span><span>Role fit</span><span></span></div>` +
+      : `<div class="line headings"><span>Player</span><span>${growth ? "Change" : "Age"}</span><span><span class="longLabel">Minutes</span><span class="shortLabel">Min</span></span><span><span class="longLabel">Role fit</span><span class="shortLabel">Fit</span></span><span></span></div>` +
         slice
           .map(
             (
@@ -553,6 +571,22 @@ function totals(p) {
   ];
   return `<div class="stats">${stats.map(([k, n]) => `<div><strong>${n}</strong>${k}</div>`).join("")}</div>`;
 }
+function strength(p) {
+  if (p.fit == null) return `Under ${data.minimum} minutes. Too early to rank.`;
+  const top = metrics()
+    .map((k, i) => ({ key: k, rank: p.pct[i] }))
+    .filter((x) => x.rank != null && x.key !== "errors")
+    .sort((a, b) => b.rank - a.rank)[0];
+  if (!top || top.rank < 50)
+    return `Based on five stats across ${peers} players in this role.`;
+  const measure =
+    {
+      xg: "expected goals excluding penalties",
+      np: "goals excluding penalties",
+      xa: "expected assists",
+    }[top.key] || data.metrics[top.key][0].toLowerCase();
+  return `Top ${Math.max(1, Math.ceil(100 - top.rank))}% for ${h(measure)}${isPct(top.key) ? "" : " per 90 minutes"}.`;
+}
 function report(p) {
   const own = !!getSaved(p);
   const bars = metrics()
@@ -566,9 +600,12 @@ function report(p) {
  <div class="valuation">${valueDetails(p)}<button class="textbtn" onclick="go('budget')">${icon("budget", 15)} Budget</button></div>
  <div class="reportBody"><div class="reportTitle"><h3>${h(state.role)} fit</h3><button class="info" onclick="method()" aria-label="Explain role score">${icon("info", 16)}</button>
  <b>${p.fit ?? "—"}<span> / 100</span></b></div>
- <p class="tiny">${p.fit == null ? "Under " + data.minimum + " minutes. Too early to rank." : "Bars rank each stat among " + peers + " eligible players with 270+ minutes."}</p>
+ <div class="fitLine"><span style="width:${p.fit ?? 0}%"></span></div>
+ <p class="takeaway">${strength(p)}</p>
+ <details class="statDetails"><summary>Player stats ${icon("chev", 16)}</summary>
+ <p class="tiny">Ranks compare ${peers} players with ${data.minimum}+ minutes. Tap a stat for its definition.</p>
  <div class="stat statHead"><span>Stat</span><span></span><span>Rank</span><strong>Per 90 / %</strong></div>
- ${bars}${isGK() ? keeperExtra(p) : ""}<p class="tiny">Tap a stat for its definition. ${footnote()}</p>
+ ${bars}${isGK() ? keeperExtra(p) : ""}<p class="tiny">${footnote()}</p></details>
  <div class="ctas"><button class="primary" onclick="go('compare')">${icon("compare")}Compare</button><button class="secondary" onclick="toggleSave(${p.i},${roles.indexOf(state.role)})">${icon(own ? "check" : "list")}${own ? "Saved" : "Shortlist"}</button></div>
  <div class="reportLinks"><button class="textbtn" onclick="similar(${p.i})">Find similar</button>
  <button class="textbtn" onclick="historyReport(${p.i})">History</button>
@@ -601,7 +638,7 @@ function compare() {
  <div>${nationality(p)}${h(attributes(p))}</div><button class="change" onclick="similar(${p.i})">Find similar</button></div></div>`;
   const price = (p) =>
     p.eur
-      ? `${money(p.eur)}<small class="dateLine">${when(p.priced)}${validPrice(p) ? (longShot(p) ? " · Long shot" : "") : " · Older estimate"}</small>`
+      ? `${money(p.eur)}<small class="dateLine">${when(p.priced)}${validPrice(p) ? (p.club === state.club ? "" : " · " + tierLabel(p)) : " · Older estimate"}</small>`
       : "Unpriced";
   const errorCell = (p) =>
     `${fmt(p, "errors")}<small class="dateLine">${ordinal(p.pct[data.profiles[s.role].screen.indexOf("errors")])} ↓</small>`;
@@ -936,7 +973,7 @@ function sources() {
  <p>2026/27 is a partial season. Some past seasons are missing one match in France or Germany. All figures are snapshots. No live updates or future results.</p>
  ${links.map(([url, t, desc]) => `<h4><a href="${url}" target="_blank" rel="noopener noreferrer">${t} ↗</a></h4><p>${desc}</p>`).join("")}
  <h4>Budget & currency</h4><p>${marketNote()} <a href="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml" target="_blank" rel="noopener noreferrer">ECB currency data ↗</a></p>
- <h4>Countries and graphics</h4><p>Flags use the listed citizenship from the Transfermarkt archive or nationality from Reep where available. This may differ from the team a player represents. Missing values stay blank. League marks are original designs. <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener noreferrer">flag-icons</a> under MIT and Inter under OFL are bundled with their licenses.</p>
+ <h4>Countries and graphics</h4><p>Flags use the listed citizenship from the Transfermarkt archive or nationality from Reep where available. This may differ from the team a player represents. Missing values stay blank. League logos are embedded for private review from <a href="https://www.fotmob.com/" target="_blank" rel="noopener noreferrer">FotMob</a> and belong to the respective leagues. <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener noreferrer">flag-icons</a> under MIT and Inter under OFL are bundled with their licenses.</p>
  <h4>Comparing players</h4><p>Similarity blends the angle between five weighted stat profiles (60%) with closeness in percentile levels (40%). The radar plots the same five percentiles. Statistics describe production in a role and do not establish how a player will perform at another club.</p>
  <h4>Player photos & club crests</h4><p>Linked from <a target="_blank" rel="noopener noreferrer" href="https://www.fotmob.com/">FotMob</a>, the <a target="_blank" rel="noopener noreferrer" href="https://www.premierleague.com/">Premier League</a> and <a target="_blank" rel="noopener noreferrer" href="https://www.sofascore.com/">Sofascore</a>. Photos belong to their owners and need internet. Initials appear when unavailable. Team badges use FotMob club IDs from the corresponding league tables. ID matches can be incomplete.</p>
  <h4>What the score can tell you</h4>

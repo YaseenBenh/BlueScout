@@ -26,7 +26,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-The build generates `BlueScout.html` and opens it in your browser. The stats and controls run locally. The browser requests player photos and club crests from external providers. Initials appear if a photo cannot load. The moon icon switches themes. This build and its data are for private review.
+The build generates `BlueScout.html` and opens it in your browser. The stats and controls run locally. The browser requests player photos and club crests from external providers. Initials appear if a photo cannot load. Use the sun and moon switch to change themes. It remembers the setting on this browser. This build and its data are for private review.
 
 ## Try a Chelsea scouting brief
 
@@ -40,8 +40,8 @@ Select Chelsea, 2026/27 and January. With an empty plan, open **Budget** and try
 
 The local text parser recognizes one role, a budget, a league, age, minutes and role-specific stat targets. Check the interpreted fields and change them directly. Each brief starts with all ages, all leagues and 450 minutes unless specified. It keeps the current role and budget if omitted. There is no language model, account or API key.
 
-- **Discover** shows players outside your club. Switch to Graph to find high scores with fewer minutes. Hover over a dot or choose a name to open a report. Guide lines mark the median minutes and fit for eligible external players with at least 450 minutes, independent of search filters.
-- **Budget** ranks affordable matches by role fit, breaking ties by minutes then name. If nobody qualifies, up to three affordable alternatives show which targets they missed. These sort by the number of missed targets, total percentile shortfall and fit. The other tabs show long shots, over-budget options and players without a recent value. Those tabs ignore stat targets.
+- **Discover** shows players outside your club. Choose a league logo and a role. **Filters** holds age, minutes and breakout criteria. Select **Player stats** to see rates and percentiles. Switch to Graph to find high scores with fewer minutes. Hover over a dot or choose a name to open a report. Guide lines mark the median minutes and fit for eligible external players with at least 450 minutes, independent of search filters.
+- **Budget** ranks affordable matches by role fit, breaking ties by minutes then name. If nobody qualifies, up to three affordable alternatives show which targets they missed. These sort by the number of missed targets, total percentile shortfall and fit. The three tiers respect the same stat targets. Expand the unpriced list below the default results to review players without a recent estimate.
 - **Compare** defaults to your club’s most-used eligible player where possible. Both sets of bars use the same role percentiles. Tap an underlined stat to see its definition. Switch to **Radar** to compare five role percentiles, or **Find similar** for alternatives within the remaining budget.
 - **Squad** optimizes a starting XI and shows a bench, positional gaps and alternatives. **Role review** checks all 23 roles. Select a row to open a focused search in Budget.
 - **Shortlist** saves priorities and notes. Download a one-page PDF from a saved report or Discover. Its chart, notes and video prompt are rendered locally as an image, so the PDF text is not searchable. Use CSV for analysis. Only **Plan signing** spends money. Shortlists and budgets are separate for each club, season and transfer window. Use the same browser and file path. Export notes as CSV before switching devices or clearing storage. Private browsing or local file restrictions can prevent saving.
@@ -60,12 +60,20 @@ The model describes positional coverage. It does not predict wins, account for p
 
 ## How the budget works
 
-Use **Budget share** to filter on an estimate as a fraction of the remaining funds. **Comfortable** means up to 35%, **Moderate** means over 35% through 70% and **Stretch** means above 70% up to the available balance. These labels update as you spend. Over-budget players, long shots and missing estimates have separate lists.
+Select **Easy**, **Medium** or **Long shot** to filter by the share of your remaining budget a signing would take. Select the active tier again to show all affordable players. The tiers update as you spend.
+
+| Tier | Estimated cost | Can be planned |
+| --- | --- | --- |
+| Easy | Up to 35% of the balance and under €100m | Yes |
+| Medium | Over 35% through 100% of the balance and under €100m | Yes |
+| Long shot | More than the balance or at least €100m | No |
+
+Missing and stale estimates receive no tier.
 
 A market estimate is a starting point for scouting. It cannot establish a fee, player availability, wages or a club’s willingness to sell. BlueScout applies three transparent rules.
 
 1. Match provider IDs using unambiguous Reep identifiers and check dates of birth when available. For each season, use the latest estimate at its cutoff if positive, excluding ambiguous dates. The [Transfermarkt archive](https://github.com/dcaribou/transfermarkt-datasets) [paused updates](https://github.com/dcaribou/transfermarkt-datasets/discussions/383). Its latest player valuation is June 12, 2026. Of 2,343 players with minutes in 2026/27, 1,842 have a value within 365 days of the cutoff. A missing or older value excludes a player from recommendations. It never becomes a zero price.
-2. Players valued at €100m or more appear in **Long shots**, even with a bigger budget. This is an adjustable price threshold in `market.py`. Actual transfer feasibility is unknown.
+2. Players valued at €100m or more appear in **Long shot**, even with a bigger budget. This is an adjustable price threshold in `market.py`. Actual transfer feasibility is unknown.
 3. The plan stores euros. GBP and USD use the last [ECB reference rates](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml) on or before that season’s last recorded match. Changing currency preserves the total. Planning a player deducts the full estimate once across all roles. Lowering a budget below the planned spend flags the shortfall.
 
 ## What powers the dashboard
@@ -110,7 +118,7 @@ Match snapshot collected December 17, 2026. Error events and valuations aligned 
 - [Pannadata](https://github.com/peteowen1/pannadata) and [its release files](https://github.com/peteowen1/pannadata/releases/tag/opta-latest) provide Opta player match statistics and Panna model estimates for non-penalty expected goals and expected assists.
 - [Reep](https://reep.football/downloads) connects provider IDs. [Reep v0](https://github.com/withqwerty/reep) connects Transfermarkt IDs and fills gaps for profiles and photo IDs. [Transfermarkt via dcaribou](https://github.com/dcaribou/transfermarkt-datasets) supplies preferred foot, birth dates and registered positions where available.
 - Club crests use FotMob team IDs. External photos link to [FotMob](https://www.fotmob.com/), [Premier League](https://www.premierleague.com/) and [Sofascore](https://www.sofascore.com/). The generated app links to photos at runtime. The two private screenshots illustrate the interface. Image rights and data rights remain with their owners. Review provider permissions before publishing or redistributing data and images.
-- Listed countries come from Transfermarkt citizenship or Reep nationality, with 3,727 of 4,133 profiles matched. They can differ from the national side a player represents. Unknowns remain blank. League symbols are original designs. [Inter](https://github.com/rsms/inter) and [flag-icons](https://github.com/lipis/flag-icons) include licenses in `web/assets/`.
+- Listed countries come from Transfermarkt citizenship or Reep nationality, with 3,727 of 4,133 profiles matched. They can differ from the national side a player represents. Unknowns remain blank. Competition logos from [FotMob](https://www.fotmob.com/) are embedded in `web/assets/leagues.json` for private review. The respective leagues own their marks. [Inter](https://github.com/rsms/inter) and [flag-icons](https://github.com/lipis/flag-icons) include licenses in `web/assets/`.
 
 Position eligibility comes from formation, side and starting slot. A slot qualifies at 20% of starts. Wide forwards in a 4-3-3 are wingers. Wide midfielders in a back three are treated as wing-backs. With no starts we use the listed position when available. Inverted Winger requires an opposite-foot flank. A tactical role is a hypothesis to check on film. All minutes count, including minutes in other roles. Team and league follow the latest appearance in scope. Age is as of the season's last recorded match. Profiles and headshots can differ from what was known at that time.
 
@@ -142,7 +150,7 @@ If an existing environment has pandas installed, use its Python executable to ru
 | profiles.py | Metric definitions, weights and video prompts |
 | app.py | Validation, eligibility, percentiles and HTML generation |
 | web/tactics.js | Unique-player assignment, formation comparisons and previews |
-| web/insights.js | Similarity, radar, themes and league symbols |
+| web/insights.js | Similarity, radar, themes and league logos |
 | web/report.js | One-page PDF generation |
 | web/ | Page structure, discovery, financial planning and visual styles |
 | test_scout.py | Snapshot and calculation checks |
@@ -152,7 +160,7 @@ Edit the source files, then run python app.py to regenerate BlueScout.html. Chan
 
 ### Optional browser checks
 
-After the build, run the following commands in the same environment. These checks use a temporary browser profile with networking disabled. They check 1,728 lineups across 288 club-seasons, 69 role-season pairs, 344 stat labels, PDF and CSV downloads, budget arithmetic, previews, chart selection, theme persistence and phone layouts.
+After the build, run the following commands in the same environment. These checks use a temporary browser profile with networking disabled. They check 1,728 lineups across 288 club-seasons, 69 role-season pairs, 344 stat labels, PDF and CSV downloads, budget arithmetic, previews, chart selection, theme persistence, offline league logos, tier cutoffs and phone layouts.
 
 ```sh
 python -m pip install playwright

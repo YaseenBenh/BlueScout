@@ -1,15 +1,9 @@
-// Original small competition marks. They are independent of club branding.
-const leagueBadges = [
-  ["#552593", "PL", "M3 7l4 3 5-6 5 6 4-3-2 10H5z"],
-  ["#ed5037", "LL", "M5 4h5v12h9v4H5zm8 0h5v7h3v3h-8z"],
-  ["#0867da", "A", "M3 20 10 3h4l7 17h-6l-3-9-3 9z"],
-  ["#cd2435", "BL", "m3 7 13-3-3 7 7-2-10 11 2-7-9 1z"],
-  ["#142858", "L1", "M4 4h5v12h5v4H4zm9 3 5-3h2v16h-4V10h-3z"],
-];
+// Competition artwork is embedded so league filters also work offline.
 function leagueMark(name) {
-  const item = leagueBadges[leagues.indexOf(name)];
-  if (!item) return "";
-  return `<svg class="leagueLogo" viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="${h(name)}"><rect x="0" y="0" width="24" height="24" rx="6" fill="${item[0]}"/><path fill="#fff" d="${item[2]}"/></svg>`;
+  const src = data.leagueMarks[name];
+  return src
+    ? `<img class="leagueLogo" src="${src}" alt="" width="24" height="24">`
+    : "";
 }
 function nationality(p) {
   const url = data.flags[p.country];
@@ -45,8 +39,6 @@ function setTheme(value) {
   const dark = next === "dark";
   $("theme").setAttribute("aria-pressed", String(dark));
   $("theme").title = dark ? "Use light theme" : "Use dark theme";
-  $("theme").innerHTML =
-    `<svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.7" aria-hidden="true">${dark ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>' : '<path d="M20 14A9.5 9.5 0 0 1 10 3 9 9 0 1 0 20 14Z"/>'}</svg>`;
   try {
     localStorage.setItem("bluescout.theme", next);
   } catch {}

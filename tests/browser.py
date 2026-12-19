@@ -78,9 +78,9 @@ def check_budget(page):
     assert page.evaluate("shortlistPool().long.some(p=>p.name==='Kylian Mbappé')")
     assert page.evaluate("shortlistPool().unknown.every(p=>!validPrice(p))")
     assert page.evaluate("shortlistPool().over.every(p=>p.eur>remaining())")
-    page.get_by_role("button", name="Long shots").click()
+    page.get_by_role("button", name="Long shot").click()
     assert not page.get_by_text("Plan signing", exact=True).count()
-    page.get_by_role("button", name="Matches", exact=False).first.click()
+    page.get_by_role("button", name="Long shot").click()
     submit(page, "£12m striker, goals 109")
     assert page.locator("#briefHint.warn").count() == 1
     assert page.evaluate("money(ledger().euros)") == "£50m"
@@ -245,19 +245,27 @@ def check_squad(page):
     page.evaluate("go('budget')")
     page.locator(".allocated button").click()
     assert page.evaluate("remaining()") == balance
+    assert page.locator("[data-tier]").count() == 3
+    assert page.evaluate("""() => {
+        const price=(eur, cash=50e6, age=0)=>spendBand({eur,price_age:age},cash);
+        return price(17.5e6)==="low" && price(17.5e6+1)==="mid" &&
+            price(50e6)==="mid" && price(50e6+1)==="high" &&
+            price(100e6,200e6)==="high" && price(0)==null &&
+            price(1e6,50e6,366)==null && price(10e6,20e6)==="mid";
+    }""")
     for band in ["low", "mid", "high"]:
-        page.select_option("#band", band)
-        assert page.locator(".optionRow .band." + band).count() > 0
-        assert page.evaluate(
-            "id=>shortlistPool().matches.every(p=>spendBand(p,remaining())===id)", band
-        )
+        page.locator(f"[data-tier={band}]").click()
+        assert page.locator(".optionRow").count() > 0
+        assert page.locator(".optionRow .band." + band).count() == page.locator(".optionRow").count()
+        assert page.locator(f"[data-tier={band}]").get_attribute("aria-pressed") == "true"
+    page.locator("[data-tier=high]").click()
+    assert page.evaluate("budgetTab==='matches'")
     page.locator(".optionRow").first.get_by_text("Try in XI").click()
     assert page.evaluate(
         "state.view==='squad' && pitch.trial!=null && remaining()===ledger().euros"
     )
     page.get_by_text("End preview", exact=True).click()
     page.evaluate("go('budget')")
-    page.select_option("#band", "")
 
 
 def check_reports(page):
@@ -265,7 +273,24 @@ def check_reports(page):
     page.locator("#theme").click()
     page.reload()
     assert page.evaluate("document.documentElement.dataset.theme==='dark'")
-    assert page.locator(".flag").count() and page.locator(".leagueLogo").count()
+    assert page.locator(".flag").count()
+    assert page.locator("#theme svg").count() == 2
+    assert page.locator("#theme").get_attribute("aria-pressed") == "true"
+    assert page.locator(".leagueRail img").count() == 5
+    assert page.evaluate("""Array.from(document.querySelectorAll(".leagueRail img"))
+        .every(img=>img.complete && img.naturalWidth > 0)""")
+    for name in page.evaluate("leagues"):
+        page.locator(".leagueRail").get_by_role("button", name=name).click()
+        assert page.evaluate("n=>visible.length && visible.every(p=>p.league===n)", name)
+    page.locator(".leagueRail").get_by_role("button", name="All leagues").click()
+    assert not page.locator("#refine").is_visible()
+    page.locator("#filterBtn").click()
+    page.select_option("#age", "23")
+    assert page.evaluate("visible.length && visible.every(p=>p.age<=23)")
+    page.locator("#refine .reset").click()
+    assert not page.locator(".statHead").is_visible()
+    page.locator(".statDetails summary").click()
+    assert page.locator(".statHead").is_visible()
     with page.expect_download() as doc:
         page.get_by_text("PDF", exact=True).first.click()
     assert doc.value.suggested_filename.endswith(".pdf")
