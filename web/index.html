@@ -11,11 +11,20 @@
 <body>
 <header><div class="wrap mast">
 <button class="brand" onclick="go('discover')" aria-label="BlueScout home">
-<svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40" fill="none">
-<path d="M20 1 36.8 6v12.5C36.8 27.7 30 34.8 20 39 10 34.8 3.2 27.7 3.2 18.5V6Z" fill="#1958dd"/>
-<path d="M12 10.2h9.2c6.7 0 7.1 8.5.5 8.5H12m0-8.5v15.3l5.5 4.2h4.2a5.5 5.5 0 0 0 4-9.2" stroke="white" stroke-width="3.45" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="26.8" cy="18.9" r="4.1" stroke="#1958dd" stroke-width="1.9" fill="#58f2d0"/>
-</svg>Blue<span>Scout</span></button>
+<svg aria-hidden="true" width="44" height="35" viewBox="0 0 80 64" fill="none">
+  <path fill="var(--eye-top,#1958dd)" d="M0 32C9 24 22 7 40 7S71 24 80 32H68Q53 14 40 14T12 32Z"/>
+  <path fill="var(--eye-base,#0c264a)" d="M0 32H12Q27 50 40 50T68 32H80C71 40 58 57 40 57S9 40 0 32Z"/>
+  <path fill="var(--eye-tip,#00b99a)" d="M54.877 10.888C65.44 16.39 73.7 26.4 80 32H68Q59 21.2 50.72 16.88Z"/>
+  <g transform="translate(40 32) rotate(12)" fill="#164fc6">
+    <circle r="14.4" fill="white" stroke="#164fc6" stroke-width="2.4"/>
+    <path d="M0-6.5 6.18-2 3.82 5.26H-3.82L-6.18-2Z"/>
+    <path id="ball-panel" d="M-.75-5H.75V-9.8L5-13.1Q0-16.3-5-13.1L-.75-9.8Z"/>
+    <use href="#ball-panel" transform="rotate(72)"/>
+    <use href="#ball-panel" transform="rotate(144)"/>
+    <use href="#ball-panel" transform="rotate(216)"/>
+    <use href="#ball-panel" transform="rotate(288)"/>
+  </g>
+</svg><span class="brandBlue">Blue</span><span>Scout</span></button>
 <nav id="nav"></nav>
 <div class="toptools">
 <button onclick="about()" class="sourceBtn aboutBtn" aria-label="About BlueScout"><i data-icon="info"></i></button>

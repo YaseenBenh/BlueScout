@@ -282,11 +282,31 @@ def check_squad(page):
     page.evaluate("go('budget')")
 
 
+def check_wordmark(page):
+    # Read rendered colors so a change in inherited styles cannot hide half the name.
+    assert page.get_by_role("button", name="BlueScout home").is_visible()
+    contrast = page.evaluate(r"""() => {
+        function luminance(color) {
+            const [r,g,b] = color.match(/\d+/g).map(n => Number(n)/255)
+                .map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+            return .2126*r + .7152*g + .0722*b;
+        }
+        const bg = luminance(getComputedStyle(document.querySelector("header")).backgroundColor);
+        return Array.from(document.querySelectorAll(".brand span"), el => {
+            const fg = luminance(getComputedStyle(el).color);
+            return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);
+        });
+    }""")
+    assert len(contrast) == 2 and min(contrast) >= 4.5, contrast
+
+
 def check_reports(page):
     page.evaluate("go('discover')")
+    check_wordmark(page)
     page.locator("#theme").click()
     page.reload()
     assert page.evaluate("document.documentElement.dataset.theme==='dark'")
+    check_wordmark(page)
     assert page.locator(".flag").count()
     assert page.locator("#theme svg").count() == 2
     assert page.locator("#theme").get_attribute("aria-pressed") == "true"

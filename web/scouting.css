@@ -1,5 +1,6 @@
 /* Shared surface and interaction treatment. Preserve the table and pitch grids. */
 :root:not([data-theme="dark"]) {
+  color-scheme: only light;
   --pale: #f2f5f9;
   --ink: #101f38;
   --blue: #1552ce;
@@ -31,8 +32,18 @@ body button {
   letter-spacing: -0.052em;
   white-space: nowrap;
 }
+.mast .brandBlue {
+  color: var(--ink);
+}
+:root[data-theme="dark"] .brand {
+  --eye-top: #71a6ff;
+  --eye-base: #bedaff;
+  --eye-tip: #55e9c3;
+}
 .brand svg {
-  margin-right: 8px;
+  width: 1.92em;
+  height: auto;
+  margin-right: 0.31em;
 }
 .mast nav button {
   border-radius: 9px;
