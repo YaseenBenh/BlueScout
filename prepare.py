@@ -4,6 +4,7 @@ import argparse
 import os
 import shutil
 from pathlib import Path
+from urllib.error import URLError
 from urllib.request import urlopen
 import pandas as pd
 import pyarrow.parquet as pq
@@ -32,17 +33,24 @@ totalClearance outfielderBlock aerialWon aerialLost duelWon duelLost saves goals
 goodHighClaim accurateKeeperSweeper""".split()
 
 
-def fetch(cache):
+def fetch(cache, sources=URLS):
     cache.mkdir(exist_ok=True, parents=True)
-    for name, url in URLS.items():
+    for name, url in sources.items():
         dest = cache / name
         if dest.exists():
             continue
         print("Downloading", name)
         tmp = dest.with_suffix(".part")
-        with urlopen(url, timeout=180) as src, tmp.open("wb") as out:
-            shutil.copyfileobj(src, out)
-        os.replace(tmp, dest)
+        try:
+            with urlopen(url, timeout=180) as src, tmp.open("wb") as out:
+                shutil.copyfileobj(src, out)
+            os.replace(tmp, dest)
+        except (URLError, TimeoutError):
+            if name != "bridges":
+                raise
+            print(
+                "Reep bridges unavailable. Using the Reep v0 ID table for this import."
+            )
 
 
 def lineup(row):
@@ -69,7 +77,7 @@ def lineup(row):
     return ""
 
 
-def ids(cache, wanted):
+def current_ids(cache, wanted):
     # Keep only unambiguous ID bridges. No fuzzy name joins.
     chunks = pd.read_csv(
         cache / "bridges", compression="gzip", dtype=str, chunksize=250000
@@ -85,19 +93,33 @@ def ids(cache, wanted):
     keys = keys.drop_duplicates(["reep_id", "provider"], keep=False)
     keys = keys.drop_duplicates(["provider", "external_id"], keep=False)
     ref = keys.pivot(index="reep_id", columns="provider", values="external_id")
-    ref = ref.loc[ref.opta.isin(wanted)].set_index("opta")
+    return ref.loc[ref.opta.isin(wanted)].set_index("opta")
+
+
+def ids(cache, wanted):
     old = pd.read_csv(
         cache / "people.csv",
         dtype=str,
-        usecols="key_opta date_of_birth position_detail key_sofascore".split(),
+        usecols="key_opta date_of_birth position_detail key_sofascore key_fotmob key_opta_numeric key_transfermarkt".split(),
     )
     old = (
         old.dropna(subset=["key_opta"])
         .drop_duplicates("key_opta", keep=False)
         .set_index("key_opta")
     )
-    ref = ref.join(old, how="outer").loc[lambda d: d.index.isin(wanted)]
-    ref["sofascore"] = ref.sofascore.fillna(ref.key_sofascore)
+    if (cache / "bridges").exists():
+        ref = current_ids(cache, wanted)
+        ref = ref.join(old, how="outer").loc[lambda d: d.index.isin(wanted)]
+        ref["sofascore"] = ref.sofascore.fillna(ref.key_sofascore)
+    else:
+        ref = old.loc[old.index.isin(wanted)].copy()
+        for name, provider in {
+            "fotmob": "key_fotmob",
+            "sofascore": "key_sofascore",
+            "numeric": "key_opta_numeric",
+            "transfermarkt": "key_transfermarkt",
+        }.items():
+            ref[name] = ref[provider].mask(ref[provider].duplicated(keep=False))
     bio = pd.read_csv(
         cache / "play.gz",
         dtype=str,

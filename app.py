@@ -16,6 +16,9 @@ def totals(folder):
     games = pd.read_csv(folder / "appearances.csv.gz")
     expected = pd.read_csv(folder / "expected.csv.gz")
     players = pd.read_csv(folder / "players.csv", dtype=str)
+    market = pd.read_csv(folder / "recruitment.csv.gz", dtype={"tm": str})
+    if market.duplicated(["season", "player_id"]).any() or market.price_age.lt(0).any():
+        raise ValueError("Duplicate recruitment rows or future price")
     if (
         games.duplicated(["match_id", "player_id"]).any()
         or players.player_id.duplicated().any()
@@ -35,6 +38,7 @@ def totals(folder):
     try:
         for name, frame in [
             ("games", games),
+            ("recruitment", market),
             ("players", players),
             ("expected", expected),
         ]:
@@ -106,15 +110,21 @@ def score(frame):
             )
         weights = pd.Series(spec["weights"]) / 100
         for year, group in frame[eligible].groupby("season"):
-            sample = group.loc[group.mins >= MIN_PEER, weights.index]
+            sample = group.loc[group.mins >= MIN_PEER, spec["screen"]]
             # Average tied ranks. The lowest and highest unique values score 0 and 100.
             pct = (
                 100
                 * (sample.rank(method="average") - 1)
                 / (sample.count() - 1).replace(0, float("nan"))
             )
-            fit = pct.fillna(50).dot(weights)
-            result = pct.round().astype("Int64")
+            # Errors are a ceiling. Rank by the share with strictly fewer errors,
+            # so every zero qualifies for a 2nd-percentile maximum, even with ties.
+            if "errors" in sample:
+                pct["errors"] = (
+                    100 * (sample.errors.rank(method="min") - 1) / len(sample)
+                )
+            fit = pct[weights.index].fillna(50).dot(weights)
+            result = pct.round(2)
             result.insert(0, "fit", fit.round(1))
             result = result.reindex(group.index)
             output.setdefault(str(year), {})[name] = {
@@ -128,6 +138,10 @@ def build(folder=ROOT / "data"):
     frame, coverage = totals(folder)
     roles = score(frame)
     data = {
+        "market": json.loads((folder / "market.json").read_text(encoding="utf-8")),
+        "crests": json.loads(
+            (ROOT / "web" / "crests.json").read_text(encoding="utf-8")
+        ),
         "profiles": PROFILES,
         "metrics": METRICS,
         "percent": PERCENT,
@@ -146,9 +160,17 @@ def render(data, dest):
     content = json.dumps(
         data, ensure_ascii=False, separators=(",", ":"), allow_nan=False
     ).replace("<", "\\u003c")
+
+    def bundle(names):
+        return "\n".join((web / name).read_text(encoding="utf-8") for name in names)
+
     dest.write_text(
-        page.replace("/*STYLE*/", (web / "style.css").read_text(encoding="utf-8"))
-        .replace("/*SCRIPT*/", (web / "ui.js").read_text(encoding="utf-8"))
+        page.replace("/*STYLE*/", bundle(["style.css", "recruitment.css"]))
+        .replace(
+            "/*SCRIPT*/",
+            bundle(["ui.js", "graph.js", "brief.js", "planner.js", "squad.js"])
+            + "\nrender();",
+        )
         .replace("/*DATA*/", content),
         encoding="utf-8",
     )

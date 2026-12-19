@@ -2,6 +2,11 @@
 
 # key: label, short column, description. Rates use 90 minutes of league play.
 METRICS = {
+    "errors": (
+        "Errors leading to goals",
+        "Errors",
+        "Mistakes that directly led to a goal against the team. Fewer is better. Players with zero share the lowest error percentile",
+    ),
     "np": ("Non-penalty goals", "NPG", "Goals excluding penalties"),
     "xg": (
         "Non-penalty xG",
@@ -257,3 +262,15 @@ role(
     dict(save=35, claims=20, sweep=20, accuracy=15, stops=10),
     "Review shot difficulty, handling and decisions off the line. Save volume depends on the defense.",
 )
+
+
+# A scout can screen on extra measures without altering the five scoring weights.
+for profile in PROFILES.values():
+    slots = set(profile["slots"])
+    if "GK" in slots:
+        extra = ["errors"]
+    elif slots.intersection({"CB", "RB", "LB", "RWB", "LWB", "DM"}):
+        extra = ["errors", "duel", "accuracy", "tack", "int"]
+    else:
+        extra = ["np", "xg", "xa", "key", "drib"]
+    profile["screen"] = list(dict.fromkeys([*profile["weights"], *extra]))

@@ -28,10 +28,12 @@ WITH year_totals AS (
   FROM games
 )
 SELECT y.*, e.xg, e.xa, r.club, r.league, p.name, p.dob, p.foot,
-       p.listed, p.fotmob, p.numeric, p.sofascore
+       p.listed, p.fotmob, p.numeric, p.sofascore,
+       m.errors, m.errors AS error_count, m.tm, m.eur, m.priced, m.price_age
 FROM year_totals y
 JOIN estimates e USING(season,player_id)
 JOIN recent r USING(season,player_id)
 JOIN players p USING(player_id)
-WHERE r.rn=1
+JOIN recruitment m USING(season,player_id)
+WHERE r.rn=1 AND m.verified_mins=y.mins
 ORDER BY y.season DESC, y.player_id;

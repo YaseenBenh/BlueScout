@@ -4,6 +4,7 @@ import unittest
 import pandas as pd
 from app import ROOT, MIN_PEER, PROFILES, totals, score
 from prepare import lineup
+from market import transfer_ids, valuations
 
 
 class SnapshotTests(unittest.TestCase):
@@ -52,7 +53,11 @@ class SnapshotTests(unittest.TestCase):
                 self.assertEqual(len(PROFILES[role]["weights"]), 5)
                 self.assertEqual(sum(PROFILES[role]["weights"].values()), 100)
                 self.assertGreater(spec["peers"], 1)
+                fields = PROFILES[role]["screen"]
+                self.assertEqual(fields[:5], list(PROFILES[role]["weights"]))
+                self.assertEqual(len(fields), len(set(fields)))
                 for i, fit, *ranks in spec["rows"]:
+                    self.assertEqual(len(ranks), len(fields))
                     self.assertEqual(self.frame.at[i, "season"], int(year))
                     self.assertEqual(fit is None, self.frame.at[i, "mins"] < MIN_PEER)
                     if fit is not None:
@@ -71,6 +76,81 @@ class SnapshotTests(unittest.TestCase):
                 {"left": "RW", "right": "LW"}[self.frame.at[i, "foot"]],
                 self.frame.at[i, "slot"].split(),
             )
+
+    def test_errors_have_low_percentiles_for_zero_events(self):
+        for season in self.ranks.values():
+            rows = season["Goalkeeper"]["rows"]
+            idx = PROFILES["Goalkeeper"]["screen"].index("errors")
+            ranked = [
+                (self.frame.at[i, "errors"], pct[idx])
+                for i, fit, *pct in rows
+                if fit is not None
+            ]
+            self.assertTrue(any(rate > 0 for rate, _ in ranked))
+            for rate, rank in ranked:
+                lower = sum(value < rate for value, _ in ranked)
+                self.assertAlmostEqual(rank, 100 * lower / len(ranked), delta=0.0051)
+        totals = self.frame.errors * self.frame.mins / 90
+        self.assertTrue((totals - self.frame.error_count).abs().lt(1e-6).all())
+
+    def test_dated_estimates(self):
+        cutoffs = self.coverage.groupby("season").date.max()
+        rows = self.frame.loc[self.frame.eur.notna()]
+        age = (
+            pd.to_datetime(rows.season.map(cutoffs)) - pd.to_datetime(rows.priced)
+        ).dt.days
+        self.assertTrue(age.ge(0).all() and age.eq(rows.price_age).all())
+        self.assertTrue(rows.eur.gt(0).all() and rows.tm.notna().all())
+        self.assertFalse(rows.duplicated(["season", "tm"]).any())
+        self.assertEqual(len(rows[(rows.season == 2026) & age.le(365)]), 1842)
+
+    def test_price_as_of_season_cutoff(self):
+        data = pd.DataFrame(
+            {
+                "tm": ["42", "42", "42", "99", None],
+                "cutoff": pd.to_datetime(
+                    [
+                        "2025-01-01",
+                        "2025-01-10",
+                        "2025-01-11",
+                        "2025-01-15",
+                        "2025-01-16",
+                    ]
+                ),
+            }
+        )
+        archive = pd.DataFrame(
+            {
+                "player_id": ["42", "42", "99", "99"],
+                "date": ["2025-01-10", "2025-01-12", "2025-01-02", "2025-01-02"],
+                "market_value_in_eur": [80, 90, 60, 70],
+            }
+        )
+        result = valuations(data, archive)
+        self.assertEqual(result.eur.dropna().tolist(), [80, 80])
+        self.assertEqual(result.price_age.dropna().tolist(), [0, 1])
+
+    def test_id_resolution_rejects_collisions_and_mismatched_dates(self):
+        ref = pd.DataFrame(
+            {
+                "key_opta": ["a", "b", "c", "d", "e"],
+                "key_opta_numeric": list("12345"),
+                "key_fotmob": list("ABCDE"),
+                "key_sofascore": list("67890"),
+                "date_of_birth": ["2000-01-01"] * 5,
+                "key_transfermarkt": list("12344"),
+            }
+        )
+        players = pd.DataFrame(
+            {
+                "player_id": list("abcde"),
+                "numeric": list("12345"),
+                "fotmob": list("AACDE"),
+                "sofascore": list("67890"),
+                "dob": ["2000-01-01", None, "2001-01-01", None, None],
+            }
+        )
+        self.assertEqual(transfer_ids(players, ref).dropna().to_dict(), {0: "1"})
 
     def test_formations(self):
         self.assertEqual(lineup(("Striker", "Centre/Right", "433")), "RW")
