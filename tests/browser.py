@@ -78,9 +78,9 @@ def check_budget(page):
     assert page.evaluate("shortlistPool().long.some(p=>p.name==='Kylian Mbappé')")
     assert page.evaluate("shortlistPool().unknown.every(p=>!validPrice(p))")
     assert page.evaluate("shortlistPool().over.every(p=>p.eur>remaining())")
-    page.get_by_role("button", name="Long shot").click()
+    page.get_by_role("button", name="Long Shot").click()
     assert not page.get_by_text("Plan signing", exact=True).count()
-    page.get_by_role("button", name="Long shot").click()
+    page.get_by_role("button", name="Long Shot").click()
     submit(page, "£12m striker, goals 109")
     assert page.locator("#briefHint.warn").count() == 1
     assert page.evaluate("money(ledger().euros)") == "£50m"
@@ -352,6 +352,98 @@ def check_views(page):
             )
 
 
+def check_update(page):
+    page.goto(PAGE.as_uri())
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    page.click("#club")
+    page.fill("#menuSearch", "Arsnal")
+    assert "Did you mean" in page.locator("#picker").text_content()
+    page.press("#menuSearch", "Enter")
+    assert page.evaluate("state.club") == "Arsenal"
+    page.click("#role")
+    page.fill("#menuSearch", "striekr")
+    assert "Striker" in page.inner_text("#picker")
+    page.keyboard.press("Escape")
+    page.focus("#year")
+    page.keyboard.press("Enter")
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("Enter")
+    assert page.evaluate("state.year") == 2025
+    page.click("#role")
+    page.fill("#menuSearch", "goalkeeper")
+    page.click("#pickList [role=option]")
+    assert page.evaluate("state.role") == "Goalkeeper"
+    page.reload()
+    page.fill("#query", "Mbape")
+    page.locator(".hintPill").first.click()
+    assert "Mbappé" in page.locator("#detail").inner_text()
+    page.fill("#query", "Malen")
+    page.get_by_text("Tactical profile", exact=True).click()
+    assert "Poacher" in page.inner_text(".roleLead")
+    page.locator(".profileMore").last.locator("summary").click()
+    assert "rank correlation" in page.inner_text(".profileContent")
+    page.click(".rankBar:nth-of-type(2)")
+    assert "Striker" in page.inner_text(".roleLead")
+    page.click(".profileTabs button:nth-child(2)")
+    assert "3-4-2-1" in page.inner_text(".profileContent")
+    page.locator(".slotLine").nth(1).click()
+    assert "Right winger starts only" in page.locator(".profileContent").text_content()
+    page.keyboard.press("Escape")
+    count = page.evaluate("""()=>{
+        let rated=0;
+        for(const p of players){
+          const ranks=tacticalRanks(p);
+          if(p.mins>=270&&!ranks.length)throw Error("No tactical role for "+p.name);
+          for(const r of ranks){
+            if(!(r.fit>=0 && r.fit<=100) || r.rows.some(x=>x.player.season>p.season || x.player.mins<270))
+              throw Error("Invalid role score or future data for "+p.name);
+            if(r.rows.length===1 && (r.spread!==null||r.confidence==="Strong"))
+              throw Error("Overconfident single season");
+          }
+          if(ranks.length)rated++;
+        }
+        return rated;
+    }""")
+    assert count == 6392
+    print("Checked every player-season, including", count, "with historical evidence.")
+    page.evaluate("go('budget')")
+    for value in ["£50 million", "50m", "50 million", "50,000,000", "50 000 000", "50 milion"]:
+        page.fill("#cap", value)
+        assert page.locator("#cap").evaluate("el=>el.checkValidity()"), value
+        assert page.evaluate("money(ledger().euros)") == "£50m"
+        submit(page, value + " striker")
+        assert page.locator("#briefHint").get_attribute("class") in ["", None], value
+        assert page.evaluate("money(ledger().euros)") == "£50m"
+        assert page.locator(".peerValue").count() == 1
+    for tier in ["Attainable Target", "Realistic Target", "Long Shot"]:
+        button = page.locator(".groupButtons").get_by_text(tier, exact=True)
+        button.hover()
+        assert page.locator("#tierTip").inner_text()
+        page.keyboard.press("Escape")
+        assert not page.locator("#tierTip").count()
+    submit(page,"50m striker for Chelsea")
+    assert page.evaluate("state.club==='Chelsea' && !request.entity")
+    submit(page, "35m stiker")
+    assert page.evaluate("money(ledger().euros)") == "£50m"
+    page.locator(".hintPill").first.click()
+    assert page.evaluate("money(ledger().euros)") == "£35m"
+    submit(page, "70m goalkeeper or striker")
+    assert page.locator(".hintPill").count() == 2
+    for query in ["£10m €20m","50m or 75m","striker 120th percentile goals","-50m"]:
+        submit(page, query)
+        assert page.evaluate("money(ledger().euros)") == "£35m"
+    submit(page,"50m striker Mbape")
+    page.locator(".hintPill").first.click()
+    assert page.evaluate("request.entity.name") == "Kylian Mbappé"
+    submit(page,"50m striker from Arsnal")
+    page.locator(".hintPill").first.click()
+    assert page.evaluate("request.entity.club") == "Arsenal"
+    assert page.evaluate("state.club") == "Chelsea"
+    page.evaluate("localStorage.clear()")
+    page.reload()
+
+
 if __name__ == "__main__":
     errors = []
     with sync_playwright() as pw:
@@ -359,7 +451,8 @@ if __name__ == "__main__":
         page = browser.new_page(offline=True)
         page.set_default_timeout(5000)
         page.on("pageerror", lambda err: errors.append(str(err)))
-        page.goto(PAGE.as_uri())
+        print("Checking menus, profiles and budget interpretation", flush=True)
+        check_update(page)
         print("Checking formations", flush=True)
         check_lineups(page)
         check_squad(page)

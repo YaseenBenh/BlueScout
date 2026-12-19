@@ -25,6 +25,69 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(current.clubs.sum(), 96)
         self.assertEqual(len(self.frame.query("season==2026")), 2343)
 
+    def test_evidence_matches_event_totals(self):
+        records = self.frame.explode("usage", ignore_index=True).dropna(subset=["usage"])
+        evidence = pd.DataFrame.from_records(records.usage.tolist())
+        evidence[["season", "player_id"]] = records[["season", "player_id"]].to_numpy()
+        self.assertEqual(evidence.starts.sum(), 92532)
+        self.assertEqual(evidence.loc[evidence["shape"] == "Other", "starts"].sum(), 4818)
+        games = pd.read_csv(ROOT / "data" / "appearances.csv.gz").dropna(subset=["slot"])
+        by = ["season", "player_id", "slot"]
+        raw = games.groupby(by).agg(
+            minutes=("minsPlayed", "sum"), goals=("goals", "sum"),
+            assists=("goalAssist", "sum"), starts=("match_id", "size"),
+            completed=("accuratePass", "sum"), attempts=("totalPass", "sum"),
+            saves=("saves", "sum"), conceded=("goalsConceded", "sum"),
+        )
+        new = evidence.groupby(by)[list(raw.columns)].sum()
+        pd.testing.assert_frame_equal(new, raw, check_dtype=False)
+
+    def test_specialist_roles(self):
+        from profiles import SPECIALISTS
+
+        ranks = score(self.frame, SPECIALISTS, vectors=False)
+        for year, groups in ranks.items():
+            for name, spec in SPECIALISTS.items():
+                self.assertEqual(sum(spec["weights"].values()), 100)
+                for i, fit, *features in groups[name]["rows"]:
+                    player = self.frame.loc[i]
+                    self.assertEqual(player.season, int(year))
+                    self.assertTrue(set(player.slot.split()) & set(spec["slots"]))
+                    if player.mins < MIN_PEER:
+                        self.assertIsNone(fit)
+                        continue
+                    weighted = sum(
+                        w * (50 if val is None else val)
+                        for w, val in zip(spec["weights"].values(), features)
+                    ) / 100
+                    self.assertAlmostEqual(fit, weighted, delta=0.056)
+
+    def test_formation_sources(self):
+        from usage import starting_evidence
+
+        sample = pd.read_csv(ROOT / "data" / "appearances.csv.gz", nrows=120)
+        starters = sample.dropna(subset=["slot"]).groupby(["match_id", "team_id"])
+        team = next(df.copy() for _, df in starters if len(df) == 11)
+        team["team_formation"] = "41212"
+        self.assertEqual(starting_evidence(team).iloc[0][0]["shape"], "4-1-2-1-2")
+        team.loc[team.index[0], "team_formation"] = "433"
+        unreported = team.drop(columns="team_formation")
+        self.assertTrue(starting_evidence(team).equals(starting_evidence(unreported)))
+        self.assertEqual(starting_evidence(unreported.iloc[:9]).iloc[0][0]["shape"], "Other")
+
+    def test_returning_player_stability(self):
+        from validate_roles import stability
+
+        table = stability(self.frame, self.ranks)
+        self.assertEqual(len(table), 46)
+        self.assertTrue(table.rho.between(-1, 1).all())
+        sample = table.query('role == "Striker" and second_season == 2025').iloc[0]
+        self.assertEqual(sample.players, 113)
+        self.assertAlmostEqual(sample.rho, 0.590, places=3)
+        through = self.frame[self.frame.season < 2026]
+        previous = stability(through, {k: v for k, v in self.ranks.items() if k < "2026"})
+        pd.testing.assert_frame_equal(table[table.second_season == 2025], previous)
+
     def test_similarity_inputs(self):
         pct = pd.DataFrame(
             [[100, 50, 30, 20, None], [None, 100, None, 20, 60], [0, 0, 0, 0, 0]],

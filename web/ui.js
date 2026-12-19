@@ -275,16 +275,20 @@ function refresh() {
       a.name.localeCompare(b.name),
   );
 }
-function filter() {
-  const s = state;
-  visible = pool.filter(
+function eligibleSearch(s) {
+  return pool.filter(
     (p) =>
       p.club !== s.club &&
       (!s.league || p.league === s.league) &&
       p.mins >= s.min &&
       (!s.age || (p.age != null && p.age <= s.age)) &&
-      (!s.query || norm(p.name + " " + p.club).includes(norm(s.query))) &&
       (!s.rising || (p.gain >= 10 && p.prev.mins >= s.min)),
+  );
+}
+function filter() {
+  const s = state;
+  visible = eligibleSearch(s).filter(
+    (p) => !s.query || norm(p.name + " " + p.club).includes(norm(s.query)),
   );
   if (s.sort === "mins") visible.sort((a, b) => b.mins - a.mins);
   if (s.sort === "age") visible.sort((a, b) => (a.age ?? 100) - (b.age ?? 100));
@@ -301,6 +305,7 @@ function setFilter(k, v) {
   if (["club", "year", "window"].includes(k)) {
     // Each plan has a separate wallet. A previous text brief can have a different cap.
     request.text = request.feedback = "";
+    request.entity = null;
     budgetTab = "matches";
     limit = 6;
   }
@@ -347,6 +352,8 @@ function nav() {
     .join("");
 }
 function render() {
+  dismissPicker(false);
+  hideDefinition();
   chartObserver?.disconnect();
   refresh();
   filter();
@@ -487,7 +494,7 @@ function rows() {
   const growth = state.rising || state.sort === "growth";
   $("rows").innerHTML =
     (!slice.length
-      ? `<div class="empty"><h3>No matches for these filters</h3><p>Try more leagues, fewer minutes or another role.</p><button class="primary" onclick="reset()">Clear filters</button></div>`
+      ? `<div class="empty"><h3>No matches for these filters</h3>${searchHints(state.query, eligibleSearch(state), "query")}<p>Try more leagues, fewer minutes or another role.</p><button class="primary" onclick="reset()">Clear filters</button></div>`
       : `<div class="line headings"><span>Player</span><span>${growth ? "Change" : "Age"}</span><span><span class="longLabel">Minutes</span><span class="shortLabel">Min</span></span><span><span class="longLabel">Role fit</span><span class="shortLabel">Fit</span></span><span></span></div>` +
         slice
           .map(
@@ -608,7 +615,7 @@ function report(p) {
  ${bars}${isGK() ? keeperExtra(p) : ""}<p class="tiny">${footnote()}</p></details>
  <div class="ctas"><button class="primary" onclick="go('compare')">${icon("compare")}Compare</button><button class="secondary" onclick="toggleSave(${p.i},${roles.indexOf(state.role)})">${icon(own ? "check" : "list")}${own ? "Saved" : "Shortlist"}</button></div>
  <div class="reportLinks"><button class="textbtn" onclick="similar(${p.i})">Find similar</button>
- <button class="textbtn" onclick="historyReport(${p.i})">History</button>
+ <button class="textbtn" onclick="historyReport(${p.i})">Tactical profile</button>
  <button class="textbtn" onclick="downloadReport(${p.i})">${icon("download", 15)} PDF</button></div></div>`;
 }
 function compare() {
@@ -635,10 +642,10 @@ function compare() {
     key,
   ) => `<div class="side ${key}">${photo(p, "compareFace")}<div class="person"><span>${crest(p.club)}${h(p.club)} · ${h(p.league)}</span>
  <button class="playerSwap" title="Change player" onclick="choose('${key}')">${h(p.name)} ${icon("chev")}</button>
- <div>${nationality(p)}${h(attributes(p))}</div><button class="change" onclick="similar(${p.i})">Find similar</button></div></div>`;
+ <div>${nationality(p)}${h(attributes(p))}</div><div class="sideTools"><button class="change" onclick="similar(${p.i})">Find similar</button><button class="change" onclick="historyReport(${p.i})">Tactical profile</button></div></div></div>`;
   const price = (p) =>
     p.eur
-      ? `${money(p.eur)}<small class="dateLine">${when(p.priced)}${validPrice(p) ? (p.club === state.club ? "" : " · " + tierLabel(p)) : " · Older estimate"}</small>`
+      ? `${money(p.eur)}<small class="dateLine" ${p.club !== state.club && validPrice(p) ? `tabindex="0" data-tip="${tierLabel(p) === "Planned" ? "Included in your plan" : bandInfo[spendBand(p)]}"` : ""}>${when(p.priced)}${validPrice(p) ? (p.club === state.club ? "" : " · " + tierLabel(p)) : " · Older estimate"}</small>`
       : "Unpriced";
   const errorCell = (p) =>
     `${fmt(p, "errors")}<small class="dateLine">${ordinal(p.pct[data.profiles[s.role].screen.indexOf("errors")])} ↓</small>`;
@@ -701,7 +708,13 @@ function choose(side) {
                 .join("")
             : "",
         )
-        .join("") || "<p>No players found for this role.</p>";
+        .join("") ||
+      searchHints(
+        q,
+        pool.filter((p) => p.i !== other),
+        "matchSearch",
+      ) ||
+      "<p>No players found for this role.</p>";
     if (away.length > 35)
       $("choices").innerHTML +=
         '<p class="tiny">Showing the first 35 external players. Type a name to narrow the list.</p>';
@@ -811,6 +824,7 @@ function exportRows(savedOnly) {
       "Estimated value (EUR)",
       "Value date",
       "Market group",
+      "Signing Probability",
       "Planned",
       ...(!savedOnly
         ? data.profiles[state.role].screen.map(
@@ -837,7 +851,8 @@ function exportRows(savedOnly) {
       savedOnly ? p.status || "Monitor" : getSaved(p)?.status || "",
       p.eur,
       p.priced,
-      longShot(p) ? "Long shot" : validPrice(p) ? "Priced" : "No recent value",
+      longShot(p) ? "Long Shot" : validPrice(p) ? "Priced" : "No recent value",
+      tierLabel(p),
       ledger().ids.includes(p.player_id) ? "Yes" : "No",
       ...(!savedOnly ? p.pct : []),
       ...keys.map((k) => p[k]),
@@ -889,8 +904,7 @@ $("modal").addEventListener("click", (e) => {
       closeModal();
   }
 });
-function historyReport(i) {
-  const p = byId[i];
+function minutesHistory(p) {
   const hist = years
     .filter((y) => y <= state.year)
     .map((y) =>
@@ -898,9 +912,7 @@ function historyReport(i) {
     )
     .filter(Boolean);
   const first = metrics()[0];
-  openModal(
-    p.name,
-    `${who(p)}<h4>Minutes in recent appearances</h4>
+  return `<h4>Minutes in recent appearances</h4>
  <div class="recent">${p.last.map((m) => `<div><b>${m}</b><span style="height:${Math.max(1, m)}px"></span></div>`).join("")}</div>
  <div class="tiny">Oldest to newest · Only games played, up to five.</div>
  <h4>By season</h4><table><thead><tr><th>Season</th><th>Minutes</th><th>${metric(first)} ${isPct(first) ? "" : "/90"}</th><th>Role fit</th></tr></thead><tbody>
@@ -910,8 +922,7 @@ function historyReport(i) {
    .split(" ")
    .map((v) => positions[v])
    .join(" · ")}
- <h4>Watch on film</h4><p>${h(data.profiles[state.role].review)}</p><button class="textbtn" onclick="method()">See scoring details ${icon("right")}</button>`,
-  );
+ <h4>Watch on film</h4><p>${h(data.profiles[state.role].review)}</p><button class="textbtn" onclick="method()">See scoring details ${icon("right")}</button>`;
 }
 function method() {
   const profile = data.profiles[state.role];

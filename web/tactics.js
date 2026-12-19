@@ -400,7 +400,7 @@ function squad() {
  ${
    trial
      ? `<div class="previewTools"><button class="textbtn" onclick="endTrial()">End preview</button>
- ${canPlan(trial) ? `<button class="primary" onclick="allocate(${trial.i})">Plan signing · ${money(trial.eur)}</button>` : `<span>${!validPrice(trial) ? "No recent value" : longShot(trial) ? "Long shot" : "Over budget"}</span>`}</div>`
+ ${canPlan(trial) ? `<button class="primary" onclick="allocate(${trial.i})">Plan signing · ${money(trial.eur)}</button>` : `<span>${!validPrice(trial) ? "No recent value" : longShot(trial) ? "Long Shot" : "Over budget"}</span>`}</div>`
      : ""
  }
  <div class="shapeHint"><span>★ Best automatic fit</span>${best.f === b.shape && !modified ? `<strong>${best.f} · ${best.score.toFixed(1)}</strong>` : `<button type="button" class="textbtn" title="Switch formation and reset picks" onclick="setBoard({shape:'${best.f}'})">${best.f} · ${best.score.toFixed(1)} ${icon("right", 14)}</button>`}</div>
@@ -517,7 +517,13 @@ function pickSlot(j) {
             const from = xi.lineup.find((x) => x.p === p);
             return `<button class="swapPick" onclick="${external ? "tryPlayer(" + p.i + "," + j + ")" : "pinStarter(" + j + "," + p.i + ")"}">${photo(p)}<span><b>${h(p.name)}</b><small>${external ? h(p.club) + " · " + money(p.eur) : from ? "Starts at " + from.k : comma(p.mins) + " min"}</small></span><strong>${fitLabel(f)}</strong></button>`;
           })
-          .join("") || "<p>No eligible players found.</p>";
+          .join("") ||
+        searchHints(
+          query,
+          options.map((o) => o.p),
+          "swapSearch",
+        ) ||
+        "<p>No eligible players found.</p>";
     }
     $("inClub").onclick = () => show(false);
     $("outside").onclick = () => show(true);

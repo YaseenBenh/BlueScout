@@ -1206,9 +1206,6 @@ header {
 .aboutBtn:hover {
   color: var(--blue);
 }
-:root:not([data-theme="dark"]) .brand svg path:nth-of-type(2) {
-  fill: #214dba;
-}
 .mast .aboutBtn,
 nav button {
   color: var(--muted);

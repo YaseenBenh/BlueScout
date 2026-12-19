@@ -9,7 +9,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from profiles import METRICS, PROFILES, PERCENT
+from profiles import METRICS, PROFILES, PERCENT, SPECIALISTS
+from usage import starting_evidence
+from validate_roles import stability
 
 ROOT = Path(__file__).resolve().parent
 MIN_PEER = 270
@@ -68,7 +70,7 @@ def totals(folder):
         "n", ascending=False
     )
     positions = slots.groupby(group).slot.agg(" ".join)
-    frame = frame.join(positions, on=group)
+    frame = frame.join(positions, on=group).join(starting_evidence(games), on=group)
     frame["slot"] = frame.slot.fillna(frame.listed).fillna("")
     recent = games.sort_values("match_date").groupby(group).tail(5)
     frame = frame.join(
@@ -93,6 +95,7 @@ def totals(folder):
     for col in METRICS:
         if col not in PERCENT:
             frame[col] = 90 * frame[col] / frame.mins
+    frame.attrs["reported_shapes"] = "team_formation" in games
     return frame, coverage
 
 
@@ -117,10 +120,10 @@ def fingerprints(pct, weights):
     }
 
 
-def score(frame):
+def score(frame, profiles=PROFILES, *, vectors=True):
     # Same reference population regardless of age, team and league filters.
     output = {}
-    for name, spec in PROFILES.items():
+    for name, spec in profiles.items():
         eligible = frame.slot.str.split().apply(
             lambda slots: bool(set(slots) & set(spec["slots"]))
         )
@@ -153,7 +156,7 @@ def score(frame):
             result = result.reindex(group.index)
             output.setdefault(str(year), {})[name] = {
                 "peers": len(sample),
-                "vectors": fingerprints(pct, weights),
+                "vectors": fingerprints(pct, weights) if vectors else {},
                 "rows": json.loads(result.reset_index().to_json(orient="values")),
             }
     return output
@@ -162,6 +165,10 @@ def score(frame):
 def build(folder=ROOT / "data"):
     frame, coverage = totals(folder)
     roles = score(frame)
+    extra = score(frame, SPECIALISTS, vectors=False)
+    combined = {y: {**spec, **extra.get(y, {})} for y, spec in roles.items()}
+    for year, name, count, rho in stability(frame, combined).dropna().itertuples(index=False):
+        combined[str(year)][name]["stability"] = {"n": count, "rho": round(rho, 3)}
     countries = (
         pd.read_csv(folder / "countries.csv", dtype=str).set_index("player_id").country
     )
@@ -175,9 +182,12 @@ def build(folder=ROOT / "data"):
             (ROOT / "web" / "crests.json").read_text(encoding="utf-8")
         ),
         "profiles": PROFILES,
+        "specialists": SPECIALISTS,
+        "extraRanks": extra,
         "metrics": METRICS,
         "percent": PERCENT,
         "minimum": MIN_PEER,
+        "reportedShapes": frame.attrs["reported_shapes"],
         "coverage": json.loads(coverage.to_json(orient="records")),
         "headers": list(frame.columns),
         "players": json.loads(frame.to_json(orient="values", double_precision=3)),
@@ -206,7 +216,7 @@ def render(data, dest):
     dest.write_text(
         page.replace(
             "/*STYLE*/",
-            bundle(["style.css", "recruitment.css", "studio.css"]).replace(
+            bundle(["style.css", "recruitment.css", "studio.css", "scouting.css"]).replace(
                 "INTER_WOFF", font
             ),
         )
@@ -222,6 +232,8 @@ def render(data, dest):
                     "tactics.js",
                     "insights.js",
                     "report.js",
+                    "menus.js",
+                    "profile.js",
                 ]
             )
             + "\nrender();",

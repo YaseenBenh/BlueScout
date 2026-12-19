@@ -1,0 +1,714 @@
+/* Shared surface and interaction treatment. Preserve the table and pitch grids. */
+:root:not([data-theme="dark"]) {
+  --pale: #f2f5f9;
+  --ink: #101f38;
+  --blue: #1552ce;
+  --tone: #1752d7;
+  --light: #eaf2ff;
+  --card:
+    0 2px 3px rgba(12, 34, 76, 0.02), 0 7px 22px -14px rgba(22, 52, 96, 0.16);
+}
+:root[data-theme="dark"] {
+  --pale: #091421;
+  --panel: #112236;
+  --ink: #edf4fd;
+  --edge: #263b52;
+  --light: #183659;
+}
+body {
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+body button {
+  transition:
+    background-color 0.16s,
+    color 0.16s,
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.mast .brand {
+  font-weight: 810;
+  letter-spacing: -0.052em;
+  white-space: nowrap;
+}
+.brand svg {
+  margin-right: 8px;
+}
+.mast nav button {
+  border-radius: 9px;
+  font-weight: 600;
+}
+.mast nav button:not(.active):hover,
+.line:not(.selected, .headings):hover,
+.optionRow:hover {
+  background: var(--plot);
+}
+nav button.active svg {
+  background: none;
+}
+.club,
+.rolePick,
+.field,
+.sorting,
+.line,
+.optionRow {
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.club,
+.rolePick,
+.field,
+.sorting,
+.statusField,
+.plotPick {
+  cursor: pointer;
+}
+.club:is(.picking, :hover),
+.rolePick:is(.picking, :hover),
+#planning .field.picking,
+#refine .field.picking,
+#filters.compare .field.picking {
+  background: var(--light);
+  border-color: var(--stroke);
+}
+:is(.club, .field, .rolePick, .sorting) svg:last-child {
+  transition: transform 0.16s;
+}
+.picking:is(.club, .field, .rolePick, .sorting) > svg:last-child,
+.club.picking i:last-child svg {
+  transform: rotate(180deg);
+}
+:is(.boardTop, .plotPick, .amount, .miniFields, .statusField) select {
+  appearance: none;
+  padding-right: 28px;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg width='15' height='15' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%236f86a2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-position: right 9px center;
+  background-repeat: no-repeat;
+}
+:is(.boardTop, .plotPick, .amount, .miniFields, .statusField)
+  select:is(:hover, :focus, .picking) {
+  border-color: var(--blue);
+}
+.leagueRail button {
+  font-weight: 610;
+}
+.leagueRail button img {
+  transition: transform 0.2s;
+}
+.leagueRail button:hover img {
+  transform: translateY(-2px);
+}
+.line:not(.headings) .bio b {
+  font-weight: 640;
+}
+.line.selected .bio b {
+  color: var(--blue);
+}
+.line .score {
+  border-radius: 7px;
+}
+.hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 90% 100%, #3475fb 0%, transparent 58%),
+    linear-gradient(117deg, #051933 0%, #103371 62%, #17429b);
+}
+.hero:before {
+  background: linear-gradient(165deg, #bfdcff23, transparent 72%);
+  border-left: 1px solid #add4ff47;
+}
+.hero:after {
+  border: 1px solid #a6d9ff38;
+  transform: none;
+  background: none;
+  border-radius: 50%;
+  width: 78%;
+  aspect-ratio: 1;
+  height: auto;
+  right: -20%;
+  top: 8%;
+  box-shadow:
+    0 0 0 27px #9cd3ff0a,
+    0 0 0 58px #9cd3ff09;
+  z-index: -1;
+}
+.heroText h2 {
+  text-wrap: balance;
+}
+.fitLine span,
+.rankBar .track b {
+  transform-origin: left;
+  animation: reveal 0.36s ease-out;
+}
+@keyframes reveal {
+  from {
+    transform: scaleX(0.1);
+  }
+}
+.reportBody .reportLinks .textbtn:nth-child(2) {
+  color: var(--blue);
+  font-weight: 650;
+}
+#picker {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  z-index: 1500;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  color: var(--ink);
+  padding: 5px;
+  border-radius: 14px;
+  box-shadow:
+    0 14px 44px -8px #091f4240,
+    0 2px 6px #091f4210;
+  font-size: 13px;
+  line-height: 1.35;
+  animation: appear 0.13s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.25;
+    transform: translateY(3px);
+  }
+}
+#pickList {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--stroke) transparent;
+  outline: none;
+}
+.findOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  margin: 3px 3px 6px;
+  border-radius: 9px;
+  background: var(--plot);
+  border: 1px solid var(--edge);
+  padding: 10px 12px;
+}
+.findOption:focus-within {
+  border-color: var(--blue);
+}
+#menuSearch {
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+#picker [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 39px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: 540;
+  padding: 9px 11px;
+  margin: 1px;
+  transition: background 0.1s;
+}
+#picker [role="option"] > span:not(.clubMarker) {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#picker [role="option"] small {
+  font-size: 10px;
+  color: var(--muted);
+}
+#picker [aria-selected="true"] {
+  color: var(--blue);
+  font-weight: 675;
+  background: var(--light);
+}
+#picker .cursor {
+  background: var(--track);
+}
+#picker .cursor[aria-selected="true"] {
+  background: var(--light);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.clubMarker {
+  height: 21px;
+  width: 21px;
+  display: grid;
+  place-content: center;
+}
+.clubMarker:empty:before {
+  content: "";
+  height: 11px;
+  width: 11px;
+  border-radius: 50%;
+  background: var(--clubColor);
+}
+.menuEmpty {
+  color: var(--muted);
+  padding: 17px;
+}
+.pickGroup,
+.profileLabel,
+.roleMeta > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 720;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.pickGroup {
+  padding: 12px 11px 5px;
+}
+.pickGroup .leagueLogo {
+  width: 18px;
+  height: 18px;
+}
+[data-theme="dark"] #picker .leagueLogo {
+  background: white;
+  padding: 1px;
+}
+.question,
+.corrections {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.corrections {
+  margin: 15px auto;
+  justify-content: center;
+}
+button.hintPill,
+.hints button.hintPill {
+  max-width: 100%;
+  font-size: 12px;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 6px 10px;
+  background: var(--light);
+  color: var(--blue);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  font-weight: 600;
+}
+button.hintPill:hover,
+.hints button.hintPill:hover {
+  border-color: var(--blue);
+}
+.targets .groupButtons {
+  grid-template-columns: 1.1fr 1.05fr 0.85fr;
+}
+.targets button[data-tier] {
+  align-items: center;
+  gap: 6px;
+  padding: 12px 6px;
+  white-space: normal;
+  line-height: 1.3;
+}
+.targets button[data-tier] b {
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--ink);
+  background: var(--plot);
+  padding: 2px 6px;
+}
+.band[data-tip] {
+  cursor: help;
+}
+#tierTip {
+  position: fixed;
+  z-index: 1600;
+  max-width: min(268px, 94vw);
+  padding: 10px 13px;
+  border-radius: 10px;
+  box-shadow: var(--card);
+  font-size: 12.5px;
+  line-height: 1.5;
+  background: var(--ink);
+  color: var(--panel);
+  pointer-events: none;
+  animation: appear 0.16s;
+}
+.openBrief {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  justify-content: flex-start;
+}
+.openBrief:hover .bio b {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.openBrief .id {
+  width: 100%;
+}
+.priceReason {
+  display: block;
+  margin-top: 3px;
+}
+.peerValue button.info {
+  vertical-align: middle;
+  min-width: 19px;
+  min-height: 19px;
+}
+.targets .explanation {
+  background: var(--plot);
+}
+/* The scouting report opens in place. Show details on demand. */
+dialog:has(.tactical) {
+  width: min(560px, 95vw);
+  max-height: 92dvh;
+}
+dialog:has(.tactical) .inside {
+  padding: 15px 23px 20px;
+}
+.profileId,
+.roleMeta,
+.profileTabs,
+.slotLine,
+.roleEvidence {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.profileId > .id {
+  min-width: 0;
+}
+.profileId > span:last-child,
+.sample,
+.startMap small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.profileTabs {
+  gap: 3px;
+  padding: 4px;
+  background: var(--track);
+  border-radius: 11px;
+  margin: 15px 0;
+}
+.profileTabs button {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 8px 3px;
+  justify-content: center;
+}
+.profileTabs button[aria-pressed="true"],
+.profileTabs button:hover {
+  background: var(--panel);
+  color: var(--blue);
+  box-shadow: var(--card);
+}
+.roleLead {
+  border-radius: 13px;
+  padding: 16px 18px;
+  background: linear-gradient(120deg, var(--light), var(--plot));
+  border: 1px solid var(--edge);
+}
+.roleMeta b {
+  color: var(--good);
+  font-weight: 640;
+  font-size: 12px;
+}
+.roleMeta b.limited,
+.caution {
+  color: var(--warm);
+}
+.roleLead h3 {
+  font-size: 24px;
+  margin: 6px 0;
+  font-weight: 730;
+}
+.roleEvidence {
+  gap: 12px;
+  margin: 16px 0 4px;
+  justify-content: flex-start;
+  font-size: 12px;
+}
+.roleEvidence span {
+  flex: 1;
+}
+.roleEvidence span + span {
+  border-left: 1px solid var(--stroke);
+  padding-left: 15px;
+}
+.roleEvidence b {
+  color: var(--blue);
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  margin-right: 3px;
+}
+.roleEvidence + .sample {
+  font-size: 11px;
+}
+.profileLabel {
+  margin: 16px 0 6px;
+  justify-content: space-between;
+}
+.profileLabel span {
+  font-weight: 540;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+}
+.rankBar {
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr) 42px;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 10px 10px;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.012em;
+}
+.rankBar strong {
+  text-align: right;
+}
+.rankBar[aria-pressed="true"],
+.rankBar:hover {
+  background: var(--light);
+  color: var(--blue);
+}
+.rankBar .track {
+  height: 6px;
+  display: block;
+  background: var(--track);
+}
+.rankBar .track b {
+  display: block;
+  height: 100%;
+  background: var(--muted);
+  border-radius: 8px;
+}
+.rankBar[aria-pressed="true"] .track {
+  background: var(--stroke);
+}
+.rankBar[aria-pressed="true"] .track b {
+  background: var(--tone);
+}
+.profileMore {
+  border-top: 1px solid var(--edge);
+  margin-top: 10px;
+  font-size: 13px;
+}
+.profileMore summary {
+  padding: 12px 0 5px;
+  color: var(--blue);
+  cursor: pointer;
+  font-weight: 600;
+}
+.profileContent p,
+.inside .profileContent p {
+  font-size: 13px;
+  line-height: 1.55;
+  margin-top: 11px;
+}
+.inside .profileContent p.tiny {
+  color: var(--muted);
+  font-size: 12px;
+}
+.profileFilm strong {
+  color: var(--ink);
+  margin-right: 4px;
+}
+.profileContent table {
+  width: 100%;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.profileContent :is(th, td) {
+  padding: 9px 4px;
+  text-align: right;
+  font-size: 12px;
+}
+.profileContent :is(th, td):first-child {
+  text-align: left;
+}
+.startMap {
+  background: var(--plot);
+  border-radius: 13px;
+  border: 1px solid var(--edge);
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  gap: 22px;
+  padding: 15px 22px;
+}
+.startPitch {
+  width: 100%;
+  color: #a3e2d9;
+  background: linear-gradient(145deg, #0c444a, #0d3343);
+  border-radius: 10px;
+}
+.startMap .profileLabel {
+  margin-top: 0;
+}
+.slotLine {
+  border-bottom: 1px solid var(--edge);
+  padding: 6px 0;
+  font-size: 13px;
+}
+.startMap small {
+  display: block;
+  margin-top: 10px;
+}
+@media (max-width: 650px) {
+  dialog:has(.tactical) .inside {
+    padding: 12px 14px;
+  }
+  .startMap {
+    grid-template-columns: 33% 1fr;
+    padding: 12px;
+    gap: 14px;
+  }
+  .roleLead {
+    padding: 13px;
+  }
+  .roleLead h3 {
+    font-size: 21px;
+  }
+  .rankBar {
+    grid-template-columns: 47% minmax(0, 1fr) 35px;
+    padding: 10px 7px;
+    font-size: 12px;
+  }
+  .profileContent :is(td, th) {
+    font-size: 11px;
+    padding: 9px 2px;
+    white-space: normal;
+  }
+  #menuSearch {
+    font-size: 16px;
+  }
+  .roleEvidence b {
+    display: block;
+  }
+  .targets .groupButtons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .targets button[data-tier] {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 11px;
+    padding: 8px 4px;
+  }
+  .targets button[data-tier] span {
+    max-width: 9ch;
+    min-height: 2.6em;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .targets button[data-tier]:before {
+    display: none;
+  }
+  .targets button[data-tier] b {
+    display: block;
+    color: var(--tier);
+    background: var(--tint);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+#picker [role="option"] small {
+  color: var(--muted);
+  background: var(--plot);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.startMap small {
+  background: none;
+  padding: 0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.startMap .slotLine {
+  display: flex;
+  width: 100%;
+  gap: 4px;
+  justify-content: space-between;
+  text-align: left;
+  border-radius: 6px;
+  padding: 6px 8px;
+  border-bottom: none;
+}
+.slotLine[aria-pressed="true"],
+.slotLine:hover {
+  background: var(--light);
+  color: var(--blue);
+}
+.profileContent .profileReason {
+  color: var(--ink);
+}
+.sideTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+}
+.right .sideTools {
+  justify-content: flex-end;
+}
+#cap:invalid {
+  color: var(--bad);
+}
+@media (max-width: 640px) {
+  .sideTools,
+  .right .sideTools {
+    align-items: center;
+    justify-content: center;
+    gap: 6px 14px;
+  }
+  .sideTools .change {
+    margin: 4px 0 0;
+  }
+  .profileId > .id {
+    flex: 1;
+  }
+}
+
+.profileReason span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+#picker [role="option"] span {
+  min-width: 0;
+}
+#picker .clubMarker {
+  flex-shrink: 0;
+}
+
+.amount:focus-within > b {
+  visibility: hidden;
+}

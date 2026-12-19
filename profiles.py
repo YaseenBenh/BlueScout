@@ -274,3 +274,35 @@ for profile in PROFILES.values():
     else:
         extra = ["np", "xg", "xa", "key", "drib"]
     profile["screen"] = list(dict.fromkeys([*profile["weights"], *extra]))
+
+
+# Additional lenses in the player report only. Existing search roles stay stable.
+SPECIALISTS = {
+    "Sweeper Keeper": dict(
+        slots=["GK"],
+        weights=dict(sweep=35, accuracy=20, passes=20, claims=15, save=10),
+        review="Check decisions outside the box and the quality of passes under pressure.",
+    ),
+    "Shot Stopper": dict(
+        slots=["GK"],
+        weights=dict(save=45, stops=25, claims=15, accuracy=10, sweep=5),
+        review="Check shot quality and rebound control. A busy goalkeeper has more save opportunities.",
+    ),
+    "Poacher": dict(
+        slots=["ST"],
+        weights=dict(np=30, xg=25, sot=20, box=15, shots=10),
+        review="Check movement between center backs and timing on rebounds.",
+    ),
+    "Advanced Playmaker": dict(
+        slots=["AM", "CM"],
+        weights=dict(key=30, xa=25, big=15, entry=15, passes=15),
+        review="Watch for passes into the box under pressure between the lines.",
+    ),
+    "Inverted Fullback": dict(
+        slots=["LB", "RB"],
+        weights=dict(entry=25, passes=20, accuracy=20, rec=20, int=15),
+        review="Confirm movement into midfield on video. Passing volume alone cannot locate a player.",
+    ),
+}
+for profile in SPECIALISTS.values():
+    profile["screen"] = list(profile["weights"])

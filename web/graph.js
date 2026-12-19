@@ -17,7 +17,7 @@ function graph() {
     all = pool.filter((p) => p.club !== state.club && p.fit != null);
   if (!plotted.length) {
     $("rows").innerHTML =
-      '<div class="empty"><h3>No scored players</h3>Change the filters or use the list to see players under 270 minutes.</div>';
+      `<div class="empty"><h3>No scored players</h3>${searchHints(state.query, eligibleSearch(state), "query")}Change the filters or use the list to see players under 270 minutes.</div>`;
     return;
   }
   if (!plotted.some((p) => p.i === state.pick)) state.pick = plotted[0].i;

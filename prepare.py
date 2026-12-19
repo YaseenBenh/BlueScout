@@ -209,7 +209,7 @@ def build(cache, out):
         df["competition"] = df.competition.map(LEAGUES)
     out.mkdir(parents=True, exist_ok=True)
     people.to_csv(out / "players.csv")
-    games[k + ["team_name", "match_date", "match_id", "slot"] + EVENTS].to_csv(
+    games[k + ["team_name", "match_date", "match_id", "slot", "team_formation"] + EVENTS].to_csv(
         out / "appearances.csv.gz", index=False
     )
     x.to_csv(out / "expected.csv.gz", index=False, float_format="%.6f")
