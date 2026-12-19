@@ -8,7 +8,8 @@ from xml.etree import ElementTree
 import pandas as pd
 import pyarrow.parquet as pq
 
-from prepare import HERE, LEAGUES, SEASONS, URLS, fetch
+from . import ROOT
+from .prepare import LEAGUES, SEASONS, URLS, fetch
 
 EXTRA_SOURCES = {
     "stats": URLS["stats"],
@@ -185,8 +186,8 @@ def enrich(cache, folder):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cache", type=Path, default=HERE / "raw")
-    parser.add_argument("--data", type=Path, default=HERE / "new_data")
+    parser.add_argument("--cache", type=Path, default=ROOT / "raw")
+    parser.add_argument("--data", type=Path, default=ROOT / "new_data")
     args = parser.parse_args()
     fetch(args.cache, EXTRA_SOURCES)
     enrich(args.cache, args.data)

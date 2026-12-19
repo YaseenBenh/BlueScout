@@ -35,7 +35,7 @@ Club badges and player portraits still load from their existing external URLs wh
 
 ## Do the rankings carry over?
 
-Run `python validate_roles.py` to reproduce the check. For each profile, take returning players with at least 900 minutes in each consecutive season and four measured inputs. Match on player ID and role, rank tied scores with average ranks and calculate Spearman’s correlation. A role needs 20 pairs. The app shows only comparisons available by the selected season.
+Run `python -m bluescout.validate_roles` to reproduce the check. For each profile, take returning players with at least 900 minutes in each consecutive season and four measured inputs. Match on player ID and role, rank tied scores with average ranks and calculate Spearman’s correlation. A role needs 20 pairs. The app shows only comparisons available by the selected season.
 
 | Score | 2024/25 to 2025/26 | 2025/26 to partial 2026/27 |
 | --- | ---: | ---: |

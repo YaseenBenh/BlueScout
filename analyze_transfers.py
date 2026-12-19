@@ -9,8 +9,9 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
 
-from app import ROOT, score, totals
-from lineups import FORMATIONS, position_fits
+from bluescout import ROOT
+from bluescout.analytics import score, totals
+from bluescout.lineups import FORMATIONS, position_fits
 
 SLOTS = " ".join(FORMATIONS["4-3-3"]).split()
 

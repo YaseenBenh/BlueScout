@@ -1,40 +1,45 @@
 # BlueScout
 
-Football recruitment analysis across five European leagues. Compare players in **23 roles**, test a signing in six formations and see how much of a transfer budget remains.
+Find players who fit your tactics and budget across **23 roles and five European leagues**.
 
-[Python analysis](analyze_transfers.py) · [SQL query](scouting.sql) · [Squad view](docs/squad.jpg) · [User guide](docs/guide.md) · [Validation](docs/research.md)
+Built by [Yaseen Benharrats](https://github.com/YaseenBenh), a University of Pittsburgh data science student and Chelsea fan.
 
-## Chelsea's choice under £15.04 million
+| Discover · Compare role fit and minutes played | Squad · Preview signings in your formation |
+| --- | --- |
+| [![Borna Sosa’s left-back profile and a scatter plot of playing time against role fit](docs/screenshots/discover.jpg)](docs/screenshots/discover.jpg) | [![Chelsea’s 4-3-3 with Sosa and Aït Boudlal highlighted on the pitch](docs/screenshots/squad.jpg)](docs/screenshots/squad.jpg) |
 
-In the partial 2026/27 season, left back was Chelsea's biggest gap in a 4-3-3. Could two defenders improve the starting lineup more than the highest-rated affordable left back?
+## Should Chelsea sign one defender or two?
 
-The [Python study](docs/guide.md#reproduce-the-transfer-study) compared **81 single signings and 10,288 pairs** under the same spending limit. Of those pairs, 265 beat the single-player benchmark.
+Left back was Chelsea’s biggest gap in a 4-3-3. I tested [10,288 pairs](docs/guide.md#reproduce-the-transfer-study) against the highest-rated left back under £50m, Maximilian Mittelstädt. Pairing **Borna Sosa and Abdelhamid Aït Boudlal** raised the lineup score from **70.2 to 72.7** for an estimated **£2.51m less**. Both played under 900 minutes, so I’d review them on film.
 
-| Transfer plan | Estimated cost | Starting XI fit / 100 |
-| --- | ---: | ---: |
-| Current squad | £0 | 65.9 |
-| Maximilian Mittelstädt | £15.04m | 70.2 |
-| Borna Sosa | £2.51m | 69.9 |
-| **Borna Sosa + Abdelhamid Aït Boudlal** | **£12.53m** | **72.7** |
+<details>
+<summary>See Budget, Compare and Shortlist</summary>
 
-![Best achievable lineup scores at each spending limit. The two-defender plan reaches 72.7 at £12.53m. The single signing reaches 70.2 at £15.04m.](docs/chelsea.png)
+**Budget** · Set a spending limit and filter targets by role and performance.
 
-**Scouting decision.** Review Sosa and Aït Boudlal on video. Their combined estimate is £2.51m lower and their lineup scores 2.5 points higher than Mittelstädt's. Both played fewer than 900 minutes, so a stricter playing-time filter changes the recommendation. XI fit measures positional coverage. Actual fees, wages and match outcomes remain unknown.
+![Chelsea searching for a left back with a £50m starting budget](docs/screenshots/budget.jpg)
 
-## Run it with Python 3.12
+**Compare** · See where two players rank against others in the same role.
+
+![Mittelstädt and Sosa compared on five left-back statistics](docs/screenshots/compare.jpg)
+
+**Shortlist** · Prioritize targets, add notes and export scouting reports.
+
+![Three saved defenders with example scouting notes and priorities](docs/screenshots/shortlist.jpg)
+
+</details>
+
+## Run locally · Python 3.12
 
 ```sh
 python -m pip install -r requirements.txt
-python analyze_transfers.py
 python app.py
 ```
 
-The first script prints the study. The second builds and opens the dashboard. New plans start at £0.
+[SQLite](bluescout/scouting.sql) aggregates 130,641 appearances. [Python and pandas](bluescout/analytics.py) rank players by role, [SciPy](analyze_transfers.py) optimizes lineups and [JavaScript](web/) runs the dashboard.
 
-## How it works
+**Data** · [Pannadata](https://github.com/peteowen1/pannadata) match stats, [Reep](https://reep.football/downloads) player IDs, [Transfermarkt via dcaribou](https://github.com/dcaribou/transfermarkt-datasets) valuations and [ECB](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml) exchange rates.
 
-- [SQL](scouting.sql) aggregates 130,641 appearances from 4,133 players. [Python and pandas](app.py) check the joins and calculate per-90 statistics and role percentiles.
-- [Position scoring](lineups.py) supplies the dashboard and the SciPy lineup analysis. [Validation](validate_roles.py) checks how well player rankings carry over between seasons.
-- [JavaScript](web/tactics.js) recalculates the lineup as you change formation or try a signing in the browser.
+Private snapshot · Matches through Dec 14, 2026 · Valuations through Jun 12, 2026
 
-[Data sources and limits](docs/guide.md#scope-and-sources) · Private snapshot through December 14, 2026. Market estimates through June 12, 2026.
+[User guide](docs/guide.md) · [Sources and image credits](docs/guide.md#scope-and-sources) · [Model validation](docs/research.md#do-the-rankings-carry-over)

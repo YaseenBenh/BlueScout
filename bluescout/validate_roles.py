@@ -28,8 +28,9 @@ def stability(frame, groups, min_minutes=900):
 
 
 if __name__ == "__main__":
-    from app import ROOT, score, totals
-    from profiles import PROFILES, SPECIALISTS
+    from . import ROOT
+    from .analytics import score, totals
+    from .profiles import PROFILES, SPECIALISTS
 
     players, _ = totals(ROOT / "data")
     ranks = score(players, {**PROFILES, **SPECIALISTS}, vectors=False)

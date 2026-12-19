@@ -6,10 +6,12 @@ import shutil
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import urlopen
+
 import pandas as pd
 import pyarrow.parquet as pq
 
-HERE = Path(__file__).resolve().parent
+from . import ROOT
+
 BASE = "https://github.com/peteowen1/pannadata/releases/download/opta-latest/"
 URLS = {
     "stats": BASE + "opta_player_stats.parquet",
@@ -223,8 +225,8 @@ def build(cache, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cache", type=Path, default=HERE / "raw")
-    parser.add_argument("--output", type=Path, default=HERE / "new_data")
+    parser.add_argument("--cache", type=Path, default=ROOT / "raw")
+    parser.add_argument("--output", type=Path, default=ROOT / "new_data")
     args = parser.parse_args()
     fetch(args.cache)
     build(args.cache, args.output)

@@ -15,8 +15,6 @@ Every new club, season and transfer window starts with **£0 and no signings**. 
 3. Change formation, or select a player on the pitch to try someone else. The star marks the strongest automatic lineup.
 4. Select **Plan signing** to deduct the estimate. Toggle **Include planned signings** for a before-and-after comparison. Remove a signing in **Budget** to release the money.
 
-![Chelsea with a proposed left back highlighted on the pitch, the projected change in fit and three other positions to review](squad.jpg)
-
 ## Run locally
 
 With Python 3.12 installed, run these commands in the project folder.
@@ -46,7 +44,11 @@ The default question is whether Chelsea should split the price of one left back 
 4. **Compare alternatives.** Under the cap, the script evaluates 81 single signings and 10,288 pairs. Of those pairs, 265 beat the single benchmark of 70.2. The script ranks plans by the displayed XI fit, breaking ties by lower cost. The [chart](chelsea.png) steps up only when more money buys a better score.
 5. **Check sensitivity.** Borna Sosa played 809 minutes and Abdelhamid Aït Boudlal played 630. Requiring 900 minutes excludes both. It also changes the top left back to Gabriel Suazo and the comparison limit to £5.01m. Under the new cap, Yuri Berchiche and James Tarkowski score 71.8 together versus 69.6 for Suazo alone. The budget changes with the benchmark, so the difference between runs cannot be attributed to playing time alone.
 
+![Estimated costs and best achievable lineup scores for one defender and for two](chelsea.png)
+
 To check the first result in the app, start with an empty Chelsea plan for January 2027 and enter £50m. Open **Squad → Starting XI → Left Back → Affordable targets**, find Borna Sosa and choose **Plan signing**. Preview Aït Boudlal from **Center Back**. The projected XI scores 72.7. Remove the planned signing in Budget to restore the balance.
+
+![Chelsea with Sosa planned at left back and Aït Boudlal in the center-back preview](screenshots/squad.jpg)
 
 For a spreadsheet, add `--csv plans.csv`. To regenerate the chart, install Matplotlib and use `--chart`. Keep exports private with the snapshot.
 
@@ -73,7 +75,7 @@ The local text parser recognizes one role, a budget, a league, age, minutes, a p
 - **Squad** optimizes a starting XI and shows a bench, positional gaps and alternatives. **Role review** checks all 23 roles. Select a row to open a focused search in Budget.
 - **Shortlist** saves priorities and notes. Download a one-page PDF from a saved report or Discover. Its chart, notes and video prompt are rendered locally as an image, so the PDF text is not searchable. Use CSV for analysis. Only **Plan signing** spends money. Shortlists and budgets are separate for each club, season and transfer window. Use the same browser and file path. Export notes as CSV before switching devices or clearing storage. Private browsing or local file restrictions can prevent saving.
 
-![Radar view of the same striker profile for Donyell Malen and João Pedro](radar.jpg)
+![Compare two left backs using their ranks for tackling, crossing, recoveries, attacking third entries and duels](screenshots/compare.jpg)
 
 ## What fits this player?
 
@@ -109,7 +111,7 @@ Missing and stale estimates receive no tier.
 A market estimate is a starting point for scouting. It cannot establish a fee, player availability, wages or a club’s willingness to sell. BlueScout applies three transparent rules.
 
 1. Match provider IDs using unambiguous Reep identifiers and check dates of birth when available. For each season, use the latest estimate at its cutoff if positive, excluding ambiguous dates. The [Transfermarkt archive](https://github.com/dcaribou/transfermarkt-datasets) [paused updates](https://github.com/dcaribou/transfermarkt-datasets/discussions/383). Its latest player valuation is June 12, 2026. Of 2,343 players with minutes in 2026/27, 1,842 have a value within 365 days of the cutoff. A missing or older value excludes a player from recommendations. It never becomes a zero price.
-2. Players valued at €100m or more appear in **Long Shot**, even with a bigger budget. This is an adjustable price threshold in `market.py`. Actual transfer feasibility is unknown.
+2. Players valued at €100m or more appear in **Long Shot**, even with a bigger budget. This is an adjustable price threshold in [the valuation importer](../bluescout/market.py). Actual transfer feasibility is unknown.
 3. The plan stores euros. GBP and USD use the last [ECB reference rates](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml) on or before that season’s last recorded match. Changing currency preserves the total. Planning a player deducts the full estimate once across all roles. Lowering a budget below the planned spend flags the shortfall.
 
 ## What powers the dashboard
@@ -151,10 +153,19 @@ Match snapshot collected December 17, 2026. Error events and valuations aligned 
 | 2025/26 | 380 | 380 | 380 | 306 | 305 |
 | 2026/27 partial | 150 | 162 | 150 | 117 | 126 |
 
-- [Pannadata](https://github.com/peteowen1/pannadata) and [its release files](https://github.com/peteowen1/pannadata/releases/tag/opta-latest) provide Opta player match statistics and Panna model estimates for non-penalty expected goals and expected assists.
-- [Reep](https://reep.football/downloads) connects provider IDs. [Reep v0](https://github.com/withqwerty/reep) connects Transfermarkt IDs and fills gaps for profiles and photo IDs. [Transfermarkt via dcaribou](https://github.com/dcaribou/transfermarkt-datasets) supplies preferred foot, birth dates and registered positions where available.
-- Club crests use FotMob team IDs. External photos link to [FotMob](https://www.fotmob.com/), [Premier League](https://www.premierleague.com/) and [Sofascore](https://www.sofascore.com/). The generated app links to photos at runtime. The two private screenshots illustrate an earlier version of the interface. Image rights and data rights remain with their owners. Review provider permissions before publishing or redistributing data and images.
-- Listed countries come from Transfermarkt citizenship or Reep nationality, with 3,727 of 4,133 profiles matched. They can differ from the national side a player represents. Unknowns remain blank. Competition logos from [FotMob](https://www.fotmob.com/) are embedded in `web/assets/leagues.json` for private review. The respective leagues own their marks. [Inter](https://github.com/rsms/inter) and [flag-icons](https://github.com/lipis/flag-icons) include licenses in `web/assets/`.
+| Contribution | Source |
+| --- | --- |
+| Match events, minutes and starting positions | Opta player statistics via [Pannadata by peteowen1](https://github.com/peteowen1/pannadata), including errors leading to goals. |
+| Expected goals and assists | Panna models from the [Pannadata release](https://github.com/peteowen1/pannadata/releases/tag/opta-latest). Expected goals exclude penalties. |
+| Player identity | [Reep](https://reep.football/downloads) links player IDs across providers. [Reep v0](https://github.com/withqwerty/reep) supplies additional ID links, photo IDs and missing profile details. |
+| Valuations and player attributes | [Transfermarkt via dcaribou](https://github.com/dcaribou/transfermarkt-datasets) provides historical values in euros, preferred foot, birth date, registered position and citizenship where available. Values run through June 12, 2026. |
+| Currency conversion | [European Central Bank reference rates](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml) for GBP and USD, as of each season’s last match in the snapshot. |
+| Portraits and badges | The app requests portraits from [FotMob](https://www.fotmob.com/), the [Premier League](https://www.premierleague.com/) and [Sofascore](https://www.sofascore.com/) at runtime. FotMob provides club crests and the competition marks bundled for private review. |
+| Type and flags | [Inter](https://github.com/rsms/inter) ([font license](../web/assets/inter-LICENSE.txt)) and [flag-icons by Panayiotis Lipiridis](https://github.com/lipis/flag-icons) ([icon license](../web/assets/flags-LICENSE.txt)). |
+
+The listed country comes from Transfermarkt citizenship or Reep nationality. We matched 3,727 of 4,133 profiles. Unknowns stay blank. A flag may differ from the national side a player represents.
+
+The [screenshots](screenshots/) show the local dashboard with example scouting notes, initials in place of player photos and competition artwork omitted. Data and image rights remain with their respective owners. Keep the snapshot private and review each provider’s terms, including [FotMob’s terms](https://www.fotmob.com/tos.txt), before redistributing any data or artwork.
 
 Position eligibility comes from formation, side and starting slot. A slot qualifies at 20% of starts. Wide forwards in a 4-3-3 are wingers. Wide midfielders in a back three are treated as wing-backs. With no starts we use the listed position when available. Inverted Winger requires an opposite-foot flank. A tactical role is a hypothesis to check on film. All minutes count, including minutes in other roles. Team and league follow the latest appearance in scope. Age is as of the season's last recorded match. Profiles and headshots can differ from what was known at that time.
 
@@ -173,32 +184,23 @@ python -m venv .venv
 
 If an existing environment has pandas installed, use its Python executable to run app.py. PyArrow is used in the optional import and the formation tests. On macOS or Linux use python3 and .venv/bin/python.
 
-| File | Purpose |
-| --- | --- |
-| data/appearances.csv.gz | One row per player-match with positive minutes |
-| data/expected.csv.gz | Expected totals per player, team, league and season |
-| data/players.csv | One record per provider player ID |
-| data/recruitment.csv.gz | Errors, matched minutes and dated estimates per player-season |
-| data/countries.csv | Matched player IDs and listed countries |
-| data/market.json | Exchange rates, valuation cutoff and price rules |
-| analyze_transfers.py | Compare defender combinations under a common spending limit and chart results |
-| lineups.py | Formations, position eligibility and related-position cover shared across both analyses |
-| market.py | ID matching, date-aware valuation joins and error verification |
-| scouting.sql | Aggregations, latest team and player joins |
-| profiles.py | Metric definitions, weights and video prompts |
-| usage.py | Starting positions, formation templates and counts by player and season |
-| validate_roles.py | Year-to-year ranking stability for returning players |
-| web/profile.js | Tactical fit, starting-position evidence and consistency |
-| web/menus.js | Searchable filters, keyboard controls and tier definitions |
-| app.py | Validation, eligibility, percentiles and HTML generation |
-| web/tactics.js | Unique-player assignment, formation comparisons and previews |
-| web/insights.js | Similarity, radar, themes and league logos |
-| web/report.js | One-page PDF generation |
-| web/ | Page structure, discovery, financial planning and visual styles |
-| test_scout.py | Snapshot and calculation checks |
-| tests/browser.py | Optional integration checks for the built site |
+### Project layout
 
-Edit the source files, then run python app.py to regenerate BlueScout.html. Changes made directly to the generated file are overwritten. Git ignores the generated file by default.
+| Location | Purpose |
+| --- | --- |
+| [app.py](../app.py) | Build and open the local dashboard. Regenerating `BlueScout.html` replaces any edits to it. |
+| [analyze_transfers.py](../analyze_transfers.py) | Compare defender combinations under the same cap using SciPy. |
+| [bluescout/](../bluescout/) | [SQL aggregation](../bluescout/scouting.sql), [scoring](../bluescout/analytics.py), [role weights](../bluescout/profiles.py), [starting positions](../bluescout/starts.py), [lineups](../bluescout/lineups.py) and [validation](../bluescout/validate_roles.py). |
+| [data/](../data/) | Match appearances, expected stats, player profiles, countries, recruitment estimates and exchange rates. [Match](../bluescout/prepare.py) and [market](../bluescout/market.py) importers rebuild these files separately. |
+| [web/](../web/) | Dashboard HTML, styles, JavaScript, local assets and licenses. |
+| [tests/](../tests/) | [Python tests](../tests/test_scout.py) for the inputs and calculations, and [browser checks](../tests/browser.py) for the dashboard. |
+
+Run these checks from the project root. The second command prints the [ranking stability study](research.md#do-the-rankings-carry-over).
+
+```sh
+python -m unittest -v
+python -m bluescout.validate_roles
+```
 
 ### Optional browser checks
 
@@ -215,8 +217,8 @@ python tests/browser.py
 The bundled snapshot is sufficient to run the dashboard. For a new snapshot, run all three commands together.
 
 ```sh
-python prepare.py
-python market.py
+python -m bluescout.prepare
+python -m bluescout.market
 python app.py --data new_data --no-open
 ```
 

@@ -1,14 +1,18 @@
-"""Run with python -m unittest -v from this directory."""
+"""Run with python -m unittest -v from the project root."""
 
 import json
 import unittest
+
 import numpy as np
 import pandas as pd
-from app import ROOT, MIN_PEER, PROFILES, totals, score, fingerprints
-from prepare import lineup
-from market import transfer_ids, valuations
-from lineups import position_fits, with_cover
+
 from analyze_transfers import best_by_spend, compare_plans, xi_fit
+from bluescout import ROOT
+from bluescout.analytics import MIN_PEER, fingerprints, score, totals
+from bluescout.lineups import position_fits, with_cover
+from bluescout.market import transfer_ids, valuations
+from bluescout.prepare import lineup
+from bluescout.profiles import PROFILES
 
 
 class SnapshotTests(unittest.TestCase):
@@ -85,7 +89,7 @@ class SnapshotTests(unittest.TestCase):
         pd.testing.assert_frame_equal(new, raw, check_dtype=False)
 
     def test_specialist_roles(self):
-        from profiles import SPECIALISTS
+        from bluescout.profiles import SPECIALISTS
 
         ranks = score(self.frame, SPECIALISTS, vectors=False)
         for year, groups in ranks.items():
@@ -105,7 +109,7 @@ class SnapshotTests(unittest.TestCase):
                     self.assertAlmostEqual(fit, weighted, delta=0.056)
 
     def test_formation_sources(self):
-        from usage import starting_evidence
+        from bluescout.starts import starting_evidence
 
         sample = pd.read_csv(ROOT / "data" / "appearances.csv.gz", nrows=120)
         starters = sample.dropna(subset=["slot"]).groupby(["match_id", "team_id"])
@@ -118,7 +122,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(starting_evidence(unreported.iloc[:9]).iloc[0][0]["shape"], "Other")
 
     def test_returning_player_stability(self):
-        from validate_roles import stability
+        from bluescout.validate_roles import stability
 
         table = stability(self.frame, self.ranks)
         self.assertEqual(len(table), 46)
