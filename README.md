@@ -1,8 +1,9 @@
 <h1 align="center">⚽ BlueScout</h1>
 
 <p align="center">
-  <strong>Who would you sign with £50 million?</strong><br>
-  Scout players across Europe, spot gaps in your starting eleven and test signings before you spend.
+  <strong>Plan transfers within your club’s budget.</strong><br>
+  Compare players across Europe’s top five leagues and test signings in your starting eleven.<br>
+  <a href="https://bluescout.basic-calf-3387.chatgpt.site">Open BlueScout</a>
 </p>
 
 💙 I’m [Yaseen Benharrats](https://github.com/YaseenBenh), a data science student at the University of Pittsburgh and a Chelsea fan. I’ve said *“We need to sign someone”* so often that I figured I owed the club a shortlist.
@@ -16,7 +17,7 @@ I built BlueScout for Chelsea’s **2026/27** squad. Now you can scout for **all
 | [![Borna Sosa’s portrait, left-back stats and a chart comparing 137 players by minutes and role fit](docs/screenshots/discover.jpg)](docs/screenshots/discover.jpg) | [![Chelsea’s starting eleven and bench with Sosa and Aït Boudlal highlighted on the pitch](docs/screenshots/squad.jpg)](docs/screenshots/squad.jpg) |
 
 <details>
-<summary>💰 <strong>Budget</strong> · Type <code>£50m left back</code> to see who fits your budget.</summary>
+<summary>💰 <strong>Budget</strong> · Set your spending limit and filter players by role and performance.</summary>
 
 ![Chelsea’s budget search with six left backs, their portraits and estimated values](docs/screenshots/budget.jpg)
 
