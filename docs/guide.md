@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-The build generates `BlueScout.html` and opens it in your browser. The stats and controls run locally. The app opens with a zero budget for each new plan. The browser requests player photos and club crests from external providers. Initials appear if a photo cannot load. Use the sun and moon switch to change themes. It remembers the setting on this browser. This build and its data are for private review.
+The build generates `BlueScout.html` and opens it in your browser. The stats and controls run locally. The app opens with a zero budget for each new plan. The browser requests player photos and club crests from external providers. Initials appear if a photo cannot load. Use the sun and moon switch to change themes. It remembers the setting on this browser. The [public demo](https://bluescout.basic-calf-3387.chatgpt.site) and this repository use a fixed snapshot. See [sources and usage terms](#scope-and-sources) before sharing exports.
 
 ## Reproduce the transfer study
 
@@ -50,7 +50,7 @@ To check the first result in the app, start with an empty Chelsea plan for Janua
 
 ![Chelsea with Sosa planned at left back and Aït Boudlal in the center-back preview](screenshots/squad.jpg)
 
-For a spreadsheet, add `--csv plans.csv`. To regenerate the chart, install Matplotlib and use `--chart`. Keep exports private with the snapshot.
+For a spreadsheet, add `--csv plans.csv`. To regenerate the chart, install Matplotlib and use `--chart`. Keep exports for your own analysis unless you have permission to share the underlying data.
 
 ```sh
 python -m pip install "matplotlib>=3.7"
@@ -160,12 +160,20 @@ Match snapshot collected December 17, 2026. Error events and valuations aligned 
 | Player identity | [Reep](https://reep.football/downloads) links player IDs across providers. [Reep v0](https://github.com/withqwerty/reep) supplies additional ID links, photo IDs and missing profile details. |
 | Valuations and player attributes | [Transfermarkt via dcaribou](https://github.com/dcaribou/transfermarkt-datasets) provides historical values in euros, preferred foot, birth date, registered position and citizenship where available. Values run through June 12, 2026. |
 | Currency conversion | [European Central Bank reference rates](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml) for GBP and USD, as of each season’s last match in the snapshot. |
-| Portraits and badges | The app requests portraits from [FotMob](https://www.fotmob.com/), the [Premier League](https://www.premierleague.com/) and [Sofascore](https://www.sofascore.com/) at runtime. FotMob provides club crests and the competition marks bundled for private review. |
+| Portraits and badges | The app requests portraits from [FotMob](https://www.fotmob.com/), the [Premier League](https://www.premierleague.com/) and [Sofascore](https://www.sofascore.com/) at runtime. FotMob provides the club crests and the five league logos bundled in the dashboard. |
 | Type and flags | [Inter](https://github.com/rsms/inter) ([font license](../web/assets/inter-LICENSE.txt)) and [flag-icons by Panayiotis Lipiridis](https://github.com/lipis/flag-icons) ([icon license](../web/assets/flags-LICENSE.txt)). |
 
 The listed country comes from Transfermarkt citizenship or Reep nationality. We matched 3,727 of 4,133 profiles. Unknowns stay blank. A flag may differ from the national side a player represents.
 
-The [screenshots](screenshots/) show BlueScout running locally with sample scouting notes. The player portraits and club crests in these captures loaded from [FotMob](https://www.fotmob.com/). The app shows initials if a portrait cannot load. Data and image rights remain with their respective owners. Keep the snapshot private and review each provider’s terms, including [FotMob’s terms](https://www.fotmob.com/tos.txt), before redistributing any data or artwork.
+The [screenshots](screenshots/) show BlueScout running locally with sample scouting notes. The player portraits and club crests in these captures loaded from [FotMob](https://www.fotmob.com/). The app shows initials if a portrait cannot load.
+
+### Reuse of data and images
+
+BlueScout is an independent student project. The clubs, leagues and data providers do not sponsor or endorse it. The [data files](../data/) include match and player records, and the [league logos](../web/assets/leagues.json) are embedded in the app.
+
+Public access does not grant a license to redistribute these materials. [FotMob’s terms](https://www.fotmob.com/tos.txt) require express written consent for reuse of its content. Check each provider’s terms and obtain the necessary permissions before republishing data, exports, artwork or screenshots.
+
+### Position eligibility
 
 Position eligibility comes from formation, side and starting slot. A slot qualifies at 20% of starts. Wide forwards in a 4-3-3 are wingers. Wide midfielders in a back three are treated as wing-backs. With no starts we use the listed position when available. Inverted Winger requires an opposite-foot flank. A tactical role is a hypothesis to check on film. All minutes count, including minutes in other roles. Team and league follow the latest appearance in scope. Age is as of the season's last recorded match. Profiles and headshots can differ from what was known at that time.
 

@@ -54,8 +54,10 @@ The dashboard opens in your browser. Pick your club and set a budget to start.
 
 **📚 Data** · [Pannadata](https://github.com/peteowen1/pannadata) match stats, [Reep](https://reep.football/downloads) player IDs, [Transfermarkt via dcaribou](https://github.com/dcaribou/transfermarkt-datasets) valuations and [ECB](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml) exchange rates.
 
-Private snapshot · Matches through Dec 14, 2026 · Valuations through Jun 12, 2026
+**Data snapshot** · Matches through Dec 14, 2026 · Estimated values through Jun 12, 2026
 
-[User guide](docs/guide.md) · [Data and photo credits](docs/guide.md#scope-and-sources) · [Model validation](docs/research.md#do-the-rankings-carry-over)
+**📷 Images** · FotMob, Premier League and Sofascore. Third-party data and artwork remain subject to their owners’ terms.
+
+[User guide](docs/guide.md) · [Credits and usage terms](docs/guide.md#scope-and-sources) · [Model validation](docs/research.md#do-the-rankings-carry-over)
 
 **Does your team need help too?** [Try a scouting brief](docs/guide.md#try-a-chelsea-scouting-brief) and see who makes your shortlist. ⚽

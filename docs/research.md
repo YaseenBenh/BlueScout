@@ -1,6 +1,6 @@
 # BlueScout design and data notes
 
-Reviewed December 19, 2026. The app works from a private snapshot and needs no account or data service to score a player.
+Reviewed December 19, 2026. The app works from a fixed snapshot and needs no account or data service to score a player.
 
 ## What informed the design
 
@@ -23,7 +23,7 @@ The Scout Eye mark frames a football with two curved lines. The same mark appear
 | [StatsBomb Open Data](https://github.com/hudl/open-data) | The competition list identifies available seasons. Match files include events and lineups, with 360 data for selected games. | A useful source to prototype event maps for covered fixtures. Partial coverage and different IDs prevent a direct join across this entire snapshot. |
 | [API-Football](https://www.api-football.com/pricing) and [documentation](https://www.api-football.com/documentation-v3) | Account plans list lineups and player statistics. Season coverage, quotas, field availability and redistribution terms need checking before use. | A potential source for matched fixture ratings after verifying coverage. No API key is embedded. |
 
-Club badges and player portraits still load from their existing external URLs when available. The scouting calculations work offline. Verify rights separately before sharing data or pictures beyond private review.
+Club badges and player portraits still load from their existing external URLs when available. The scouting calculations work offline. See [source credits and usage terms](guide.md#scope-and-sources) before reusing the data or images.
 
 ## How to read the analysis
 
